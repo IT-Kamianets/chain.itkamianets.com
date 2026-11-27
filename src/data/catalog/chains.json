@@ -1,0 +1,72 @@
+[
+	{
+		"slug": "uag",
+		"name": "UAG",
+		"icon": "planet",
+		"tagline": "An independent Cosmos SDK blockchain",
+		"status": "planned",
+		"description": "UAG is a separate product: an independent blockchain with its own validators and native coin, built on Cosmos SDK and CometBFT from the Sovereign chain constructor. Accounts on UAG can issue additional tokens with blockchain-token, and applications connect to it through blockchain-client.",
+		"constructorSlug": "chain",
+		"packages": ["blockchain-core", "blockchain-chain", "blockchain-token", "blockchain-testing", "blockchain-client"],
+		"parts": [
+			{
+				"name": "uag-chain",
+				"text": "The chain itself: the Cosmos SDK application, its chain spec and the uagd binary."
+			}
+		],
+		"features": [
+			"Its own native coin for fees and staking.",
+			"Additional tokens issued by accounts on the chain.",
+			"Applications connect through the TypeScript client SDK.",
+			"Upgrades through governance proposals, rehearsed in CI."
+		],
+		"openDecisions": [
+			"Native coin name, units and initial supply",
+			"Validator set and staking parameters",
+			"Who may create tokens and the creation fee",
+			"Launch date of the public testnet"
+		],
+		"roadmap": [
+			"Chain spec and repository from the Sovereign chain constructor",
+			"Local network with additional tokens",
+			"Public testnet",
+			"Security review",
+			"Mainnet genesis"
+		]
+	},
+	{
+		"slug": "wcoin",
+		"name": "wCoin",
+		"icon": "transfer-horizontal",
+		"tagline": "An independent Cosmos SDK blockchain",
+		"status": "planned",
+		"description": "wCoin is a separate product: an independent blockchain with its own validators and native coin, built on Cosmos SDK and CometBFT from the Sovereign chain constructor. Accounts on wCoin can issue additional tokens with blockchain-token, and applications connect to it through blockchain-client.",
+		"constructorSlug": "chain",
+		"packages": ["blockchain-core", "blockchain-chain", "blockchain-token", "blockchain-testing", "blockchain-client"],
+		"parts": [
+			{
+				"name": "wcoin-chain",
+				"text": "The chain itself: the Cosmos SDK application, its chain spec and the wcoind binary."
+			}
+		],
+		"features": [
+			"Its own native coin for fees and staking.",
+			"Additional tokens issued by accounts on the chain.",
+			"Applications connect through the TypeScript client SDK.",
+			"Upgrades through governance proposals, rehearsed in CI."
+		],
+		"openDecisions": [
+			"Native coin name, units and initial supply",
+			"Validator set and staking parameters",
+			"Who may create tokens and the creation fee",
+			"Launch date of the public testnet"
+		],
+		"roadmap": [
+			"Chain spec and repository from the Sovereign chain constructor",
+			"Local network with additional tokens",
+			"Public testnet",
+			"Security review",
+			"Mainnet genesis"
+		]
+	}
+]

@@ -1,0 +1,178 @@
+{
+	"_id": "itkamianets-chain",
+	"name": "IT Kamianets Chain Framework",
+	"title": "IT Kamianets Chain Framework: фреймворк для незалежних блокчейнів на Cosmos SDK",
+	"description": "Документація відкритого фреймворку для незалежних блокчейнів на Cosmos SDK. Заплановані модулі, специфікація ланцюга, тестування, TypeScript-клієнт і конструктори.",
+	"image": "/social/home.jpg",
+	"siteUrl": "https://chain.itkamianets.com",
+	"locale": "uk_UA",
+	"logo": "/chain-mark-512.png",
+	"defaultSeo": {
+		"title": "IT Kamianets Chain Framework: фреймворк для незалежних блокчейнів на Cosmos SDK",
+		"description": "Документація відкритого фреймворку для незалежних блокчейнів на Cosmos SDK. Заплановані модулі, специфікація ланцюга, тестування, TypeScript-клієнт і конструктори.",
+		"author": "IT Kamianets",
+		"image": "/social/home.jpg",
+		"twitterCard": "summary_large_image"
+	},
+	"pageSeo": {
+		"/packages": {
+			"title": "Пакети фреймворку",
+			"description": "Заплановані Go-модулі й TypeScript-клієнт Chain ITKP для Cosmos SDK. Призначення, залежності, команди встановлення й етапи випуску.",
+			"image": "/social/packages.jpg"
+		},
+		"/packages/blockchain-core": {
+			"title": "blockchain-core",
+			"description": "Запланований Go-модуль спільних домовленостей для Cosmos SDK. Префікси адрес, метадані нативної монети, реєстрація оновлень і сумісність.",
+			"image": "/social/packages-blockchain-core.jpg"
+		},
+		"/packages/blockchain-chain": {
+			"title": "blockchain-chain",
+			"description": "Запланований інструмент для підготовки блокчейну на Cosmos SDK. Перевірка chain.yaml, генерація конфігурації Ignite і даних genesis.",
+			"image": "/social/packages-blockchain-chain.jpg"
+		},
+		"/packages/blockchain-token": {
+			"title": "blockchain-token",
+			"description": "Запланований модуль Cosmos SDK для додаткових токенів. Створення деномінацій, випуск, спалювання, ліміти й передавання керування.",
+			"image": "/social/packages-blockchain-token.jpg"
+		},
+		"/packages/blockchain-testing": {
+			"title": "blockchain-testing",
+			"description": "Запланований Go-модуль для тестування Cosmos SDK. Фікстури кіперів, тестові мережі, перевірка genesis і репетиції оновлень.",
+			"image": "/social/packages-blockchain-testing.jpg"
+		},
+		"/packages/blockchain-client": {
+			"title": "blockchain-client",
+			"description": "Запланований TypeScript SDK на CosmJS для застосунків і гаманців. Підключення до мережі, запити балансів і токенів, підпис транзакцій.",
+			"image": "/social/packages-blockchain-client.jpg"
+		},
+		"/packages/blockchain-rewards": {
+			"title": "blockchain-rewards",
+			"description": "Багаторазові програми винагород для ланцюгів на Cosmos SDK: пули з бюджетом і виплати за правилами за розкладом. Заплановано після першого випуску.",
+			"image": "/social/packages-blockchain-rewards.jpg"
+		},
+		"/packages/blockchain-identity": {
+			"title": "blockchain-identity",
+			"description": "Ідентичність і дозволи для ланцюгів на Cosmos SDK: ролі акаунтів, які перевіряють інші модулі. Заплановано після першого випуску.",
+			"image": "/social/packages-blockchain-identity.jpg"
+		},
+		"/packages/blockchain-ibc": {
+			"title": "blockchain-ibc",
+			"description": "Міжланцюгова взаємодія для ланцюгів Chain ITKP: підключення IBC, перекази токенів і налаштування релеєрів. Заплановано після перших тестнетів.",
+			"image": "/social/packages-blockchain-ibc.jpg"
+		},
+		"/constructors": {
+			"title": "Конструктори",
+			"description": "Заплановані стартові репозиторії Chain ITKP: сам ланцюг на Cosmos SDK, застосунок на Angular, що ним користується, і гра на Unity на основі 3D ITKP.",
+			"image": "/social/constructors.jpg"
+		},
+		"/constructors/chain": {
+			"title": "Конструктор суверенного ланцюга",
+			"description": "План стартового репозиторію незалежного блокчейну з нативною монетою, специфікацією chain.yaml, модулями Cosmos SDK і локальним запуском через Ignite CLI.",
+			"image": "/social/constructors-chain.jpg"
+		},
+		"/constructors/dapp": {
+			"title": "Конструктор dApp на Angular",
+			"description": "План стартового застосунку на Angular, підключеного до ланцюга на Cosmos SDK: гаманець, баланси, токени і перекази. Основа для магазину, маркетплейсу чи гри.",
+			"image": "/social/constructors.jpg"
+		},
+		"/constructors/unity": {
+			"title": "Конструктор Unity dApp",
+			"description": "План стартового проєкту гри на Unity і IT Kamianets 3D Engine, валюта або предмети якої живуть на ланцюзі як токени.",
+			"image": "/social/constructors.jpg"
+		},
+		"/chains": {
+			"title": "Незалежні блокчейни",
+			"description": "UAG і wCoin заплановані як окремі незалежні блокчейни на Cosmos SDK. Огляд їхніх цілей, майбутніх репозиторіїв і відкритих рішень.",
+			"image": "/social/chains.jpg"
+		},
+		"/chains/uag": {
+			"title": "UAG",
+			"description": "Проєкт незалежного блокчейну UAG на Cosmos SDK і CometBFT. Нативна монета, додаткові токени, заплановані компоненти й відкриті параметри мережі.",
+			"image": "/social/chains-uag.jpg"
+		},
+		"/chains/wcoin": {
+			"title": "wCoin",
+			"description": "Проєкт незалежного блокчейну wCoin на Cosmos SDK і CometBFT. Заплановані репозиторії, роль нативної монети й рішення, які ще належить ухвалити.",
+			"image": "/social/chains-wcoin.jpg"
+		},
+		"/docs": {
+			"title": "Документація Chain ITKP",
+			"description": "Посібники з архітектури, створення, тестування й оновлення незалежного блокчейну на Cosmos SDK. Огляд запланованих інструментів Chain ITKP.",
+			"image": "/social/docs.jpg"
+		},
+		"/docs/architecture": {
+			"title": "Архітектура",
+			"description": "Архітектура Chain ITKP: шари від загального до конкретного, що де працює і як транзакція проходить через ланцюг на Cosmos SDK.",
+			"image": "/social/docs-architecture.jpg"
+		},
+		"/docs/requirements": {
+			"title": "Вимоги до розробки",
+			"description": "Інструменти для роботи з Chain ITKP і Cosmos SDK: Go, Ignite CLI, buf, Docker та Node.js. Перелік запланованих пакетів і назви їхніх модулів.",
+			"image": "/social/docs-requirements.jpg"
+		},
+		"/docs/create-a-chain": {
+			"title": "Створення незалежного блокчейну",
+			"description": "Запланований робочий процес Chain ITKP: від стартового репозиторію і специфікації chain.yaml до генерації конфігурації та локального запуску через Ignite CLI.",
+			"image": "/social/docs-create-a-chain.jpg"
+		},
+		"/docs/coins-and-tokens": {
+			"title": "Монети і токени",
+			"description": "Нативна монета блокчейну на Cosmos SDK і додаткові токени: деномінації, експонента, емісія, ліміт і правила випуску.",
+			"image": "/social/docs-coins-and-tokens.jpg"
+		},
+		"/docs/modules": {
+			"title": "Модулі Cosmos SDK",
+			"description": "Роль стандартних модулів Cosmos SDK і запланованих модулів Chain ITKP. Підключення модулів та підготовка власного модуля для ланцюга.",
+			"image": "/social/docs-modules.jpg"
+		},
+		"/docs/client-sdk": {
+			"title": "Клієнтський SDK",
+			"description": "Як вебзастосунки, мобільні й серверні застосунки підключаються до ланцюга на Cosmos SDK: ендпоінти, підпис транзакцій і TypeScript-клієнт.",
+			"image": "/social/docs-client-sdk.jpg"
+		},
+		"/docs/local-development": {
+			"title": "Локальні мережі і тестнети",
+			"description": "Локальна розробка блокчейну на Cosmos SDK: один валідатор через Ignite, кілька валідаторів у Docker і публічний тестнет.",
+			"image": "/social/docs-local-development.jpg"
+		},
+		"/docs/testing": {
+			"title": "Тестування блокчейну",
+			"description": "Як тестувати кіпери, застосунок, мережу й оновлення Cosmos SDK. Симуляції, перевірки CI і заплановані інструменти blockchain-testing.",
+			"image": "/social/docs-testing.jpg"
+		},
+		"/docs/upgrades": {
+			"title": "Підтримка і оновлення",
+			"description": "Зміна параметрів через управління, програмні оновлення через x/upgrade і Cosmovisor, міграції модулів і робота вузлів.",
+			"image": "/social/docs-upgrades.jpg"
+		},
+		"/docs/security": {
+			"title": "Безпека блокчейну",
+			"description": "Практики безпеки для блокчейнів на Cosmos SDK: ключі валідаторів, дозволи модулів, детермінованість коду і підготовка до мейннету.",
+			"image": "/social/docs-security.jpg"
+		},
+		"/docs/ibc": {
+			"title": "Міжланцюгова взаємодія IBC",
+			"description": "Як IBC з’єднує незалежні блокчейни. Заплановані перекази токенів, роль релеєрів і місце IBC в архітектурі Chain ITKP.",
+			"image": "/social/docs-ibc.jpg"
+		},
+		"/development": {
+			"title": "Розробка і дорожня карта",
+			"description": "Етапи розробки Chain ITKP, від першого випуску до модулів винагород, ідентичності й IBC. Ліцензія MIT, вимоги до тестів та участь у проєкті.",
+			"image": "/social/development.jpg"
+		},
+		"/404": {
+			"title": "Сторінку не знайдено",
+			"description": "Ця сторінка відсутня або її переміщено. Перейдіть на головну сторінку Chain ITKP, щоб знайти документацію чи каталог.",
+			"robots": "noindex, nofollow",
+			"image": "/social/404.jpg"
+		}
+	},
+	"structuredData": {
+		"type": "Organization",
+		"addressLocality": "Kamianets-Podilskyi",
+		"addressCountry": "UA",
+		"sameAs": [
+			"https://github.com/IT-Kamianets"
+		]
+	}
+}

@@ -1,0 +1,30 @@
+<div
+	class="container-x grid grid-cols-[minmax(0,1fr)] gap-10 py-12 sm:py-16 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16"
+>
+	<aside class="hidden lg:sticky lg:top-28 lg:block lg:self-start">
+		<nav [attr.aria-label]="'On this page' | tr">
+			<p class="section-label">{{ 'On this page' | tr }}</p>
+			<ul class="mt-3 flex list-none flex-col gap-3 p-0 text-sm leading-6">
+				@for (section of content.sections; track section.title) {
+					<li>
+						<a
+							class="ds-muted"
+							[routerLink]="[]"
+							[fragment]="sectionId(section.title)"
+							>{{ section.title | tr }}</a
+						>
+					</li>
+				}
+			</ul>
+		</nav>
+	</aside>
+
+	<article class="min-w-0">
+		<header class="reference-header">
+			<h1 class="ds-page-title">{{ content.title | tr }}</h1>
+			<p class="ds-lead mt-4 max-w-[44ch]">{{ content.lead | tr }}</p>
+		</header>
+
+		<app-doc-blocks [sections]="content.sections" />
+	</article>
+</div>

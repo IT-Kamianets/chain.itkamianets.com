@@ -1,0 +1,226 @@
+[
+	{
+		"slug": "chain",
+		"name": "Sovereign chain",
+		"icon": "layers",
+		"tagline": "An independent Cosmos SDK blockchain with its own coin",
+		"status": "planned",
+		"repo": "blockchain-constructor-chain",
+		"description": "The starter repository for an independent Cosmos SDK chain: the chain code with CometBFT consensus, a native coin and standard modules, blockchain-token for additional tokens and a chain spec. The same repository holds the chain's website in /docs, with a block explorer, and a kit for running validator nodes. Binaries are released on GitHub, the way Unity projects are.",
+		"useCases": [
+			"A new public chain with its own validators and native coin",
+			"A chain for one product or community that issues its own tokens",
+			"A test chain to try modules before a launch"
+		],
+		"examples": [
+			"UAG",
+			"wCoin"
+		],
+		"packages": [
+			"blockchain-core",
+			"blockchain-chain",
+			"blockchain-token",
+			"blockchain-testing"
+		],
+		"optional": [
+			"blockchain-client",
+			"blockchain-rewards",
+			"blockchain-identity",
+			"blockchain-ibc"
+		],
+		"sdkModules": [
+			"auth",
+			"bank",
+			"staking",
+			"distribution",
+			"slashing",
+			"mint",
+			"gov",
+			"upgrade",
+			"consensus",
+			"authz",
+			"feegrant"
+		],
+		"features": [
+			"Chain ID, address prefix and native coin from chain.yaml",
+			"Local single-validator chain through Ignite, and a multi-validator network in Docker",
+			"Module parameters per network: local, testnet, mainnet",
+			"Upgrade handlers registered through blockchain-core",
+			"The chain's website on GitHub Pages: network endpoints, genesis, how to run a node, and a block explorer",
+			"A validator kit: node and sentry in Docker, Cosmovisor for upgrades, Prometheus and Grafana for monitoring",
+			"Binaries for Linux, macOS and Windows built on every version tag and attached to a GitHub Release",
+			"CI that runs the tests and validates the chain spec"
+		],
+		"contents": [
+			{
+				"path": "app/",
+				"text": "the Cosmos SDK application: module wiring, address prefix, native coin and upgrades"
+			},
+			{
+				"path": "cmd/<chain>d/",
+				"text": "the chain binary: node, CLI and key management"
+			},
+			{
+				"path": "proto/, x/",
+				"text": "the chain's own modules and their protobuf files, scaffolded with Ignite; empty at the start"
+			},
+			{
+				"path": "chain.yaml",
+				"text": "the chain spec read by blockchain-chain"
+			},
+			{
+				"path": "config.yml",
+				"text": "the Ignite config, written from chain.yaml"
+			},
+			{
+				"path": "docs/",
+				"text": "the chain's website for GitHub Pages: landing, endpoints, genesis, node guide and block explorer"
+			},
+			{
+				"path": "deploy/",
+				"text": "the validator kit: Docker Compose for the node and sentry, Cosmovisor, Prometheus and Grafana"
+			},
+			{
+				"path": ".github/workflows/",
+				"text": "tests, chain spec validation, the website, and binaries for each GitHub Release"
+			},
+			{
+				"path": "AGENTS.md",
+				"text": "the guide for you and your AI agent: what to decide first and the framework's rules"
+			},
+			{
+				"path": "README.md",
+				"text": "a short start for people"
+			}
+		],
+		"steps": [
+			"Clone the starter repository under your chain's name and follow its AGENTS.md.",
+			"Rename the module path and the binary, then set the chain ID, address prefix and native coin in chain.yaml.",
+			"Write config.yml with blockchain-chain ignite and start the local chain with ignite chain serve.",
+			"Create a test token with blockchain-token and run the tests.",
+			"Fill in the website in docs/ and prepare a testnet genesis with blockchain-chain genesis when the parameters are reviewed.",
+			"Tag a version: CI builds the binaries, and validators run them with the kit in deploy/."
+		],
+		"externalPackages": []
+	},
+	{
+		"slug": "dapp",
+		"name": "dApp",
+		"icon": "code",
+		"tagline": "An Angular app connected to a chain",
+		"status": "planned",
+		"repo": "blockchain-constructor-dapp",
+		"description": "The starter repository for a decentralized application: an Angular app, prerendered like the ITKP sites, that is already connected to a chain built with the framework. It connects a wallet, shows balances and tokens, and sends transactions through blockchain-client. It has no product of its own: it becomes a shop, a marketplace, a coin exchange page, a game front end or anything else that uses the chain.",
+		"useCases": [
+			"An online shop or marketplace that takes the chain's coin or tokens",
+			"A wallet page for a chain: balances, transfers, staking and governance votes",
+			"A page where a project issues and manages its own token",
+			"The web front end of a game whose items live on the chain"
+		],
+		"examples": [],
+		"packages": [
+			"blockchain-client"
+		],
+		"optional": [],
+		"sdkModules": [],
+		"externalPackages": [],
+		"features": [
+			"Wallet connection through a browser wallet such as Keplr, which signs every transaction",
+			"Balances of the native coin and of tokens, in display units",
+			"Sending coins and tokens, with the transaction status",
+			"Chain info from the chain spec, so the wallet can add the chain",
+			"Angular 22 with SSR prerendering, Tailwind CSS and the @wawjs packages, like the ITKP sites",
+			"Deployed to GitHub Pages; no backend"
+		],
+		"contents": [
+			{
+				"path": "src/app/feature/chain/",
+				"text": "the chain connection: client, wallet and chain info"
+			},
+			{
+				"path": "src/app/pages/",
+				"text": "a wallet page to start from; your product's pages go next to it"
+			},
+			{
+				"path": "src/environments/",
+				"text": "the chain's RPC and REST endpoints for local, testnet and mainnet"
+			},
+			{
+				"path": "AGENTS.md",
+				"text": "the guide for you and your AI agent: what to build first and the rules for keys and signing"
+			},
+			{
+				"path": "README.md",
+				"text": "a short start for people"
+			}
+		],
+		"steps": [
+			"Clone the starter repository under your app's name and follow its AGENTS.md.",
+			"Point the environments at a chain: a local chain from the Sovereign chain constructor, or a public testnet.",
+			"Connect a wallet and send a test transaction.",
+			"Build your product's pages on top of the wallet page."
+		]
+	},
+	{
+		"slug": "unity",
+		"name": "Unity dApp",
+		"icon": "gamepad",
+		"tagline": "A Unity game connected to a chain, built on 3D ITKP",
+		"status": "planned",
+		"repo": "blockchain-constructor-unity",
+		"description": "The starter repository for a game whose currency or items live on a chain built with the framework. It is a Unity project on the IT Kamianets 3D Engine: it starts from one of the 3D ITKP game constructors for the camera style and adds the chain connection: the player's account, balances, and items as tokens that can be traded in a dApp.",
+		"useCases": [
+			"A game with its currency on the chain",
+			"A game whose items are tokens that players own and trade",
+			"A game that pays rewards in a chain's coin or tokens"
+		],
+		"examples": [],
+		"packages": [],
+		"optional": [],
+		"sdkModules": [],
+		"externalPackages": [
+			{
+				"name": "3D ITKP game constructors",
+				"text": "the camera and controls the game starts from: Character View, Top-Down, Isometric, Side View, Fixed Camera or God / Free Camera"
+			},
+			{
+				"name": "3d-unity-core, 3d-unity-account",
+				"text": "the 3D ITKP base and player accounts"
+			},
+			{
+				"name": "3d-unity-chain",
+				"text": "planned name of the 3D ITKP package that reads the chain from C# and sends transactions; it does not exist yet"
+			}
+		],
+		"features": [
+			"Reads balances and tokens from the chain's REST and gRPC endpoints",
+			"Items and currency as tokens created with blockchain-token",
+			"Signing through the player's wallet; how a desktop or mobile game reaches the wallet is still an open design question",
+			"The same chain and tokens as the Angular dApp, so items can be traded on the web"
+		],
+		"contents": [
+			{
+				"path": "Assets/",
+				"text": "the game, started from a 3D ITKP constructor, with a sample scene that shows a balance"
+			},
+			{
+				"path": "Packages/manifest.json",
+				"text": "the 3D ITKP packages and the chain package"
+			},
+			{
+				"path": "AGENTS.md",
+				"text": "the guide for you and your AI agent: what to build first and the rules for keys and signing"
+			},
+			{
+				"path": "README.md",
+				"text": "a short start for people"
+			}
+		],
+		"steps": [
+			"Clone the starter repository under your game's name and follow its AGENTS.md.",
+			"Choose the 3D ITKP constructor for your camera style.",
+			"Point the game at a chain and show the player's balance.",
+			"Create the game's tokens with blockchain-token and give them to players."
+		]
+	}
+]

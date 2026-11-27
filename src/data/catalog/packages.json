@@ -1,0 +1,455 @@
+[
+	{
+		"slug": "blockchain-core",
+		"name": "blockchain-core",
+		"group": "Core",
+		"status": "planned",
+		"milestone": "MVP",
+		"language": "go",
+		"summary": "Shared conventions for every chain and module: address prefixes, native coin metadata, upgrade registration and the supported Cosmos SDK versions.",
+		"purpose": "Every chain built with the framework makes the same early decisions: the address prefix, the native coin and its units, where module code and protobuf files live, who may change parameters, and how upgrades are registered. blockchain-core writes these decisions down once, as a small Go library and a set of conventions, so chains and modules agree with each other. It wraps Cosmos SDK APIs and never replaces them: the application itself is still a normal Cosmos SDK app.",
+		"buildsOn": [
+			"Cosmos SDK: app wiring, the bank module's denom metadata, x/upgrade",
+			"Protobuf and buf for module interfaces"
+		],
+		"dependencies": [],
+		"version": "",
+		"license": "MIT",
+		"moduleId": "github.com/IT-Kamianets/blockchain-core",
+		"requirements": [
+			"Go 1.23 or later; the exact minimum follows the pinned Cosmos SDK release",
+			"A Cosmos SDK application, usually created by a constructor"
+		],
+		"usage": "Import it in the chain's app package. Call SetAddressPrefixes once at startup, describe the native coin with NativeCoin to get consistent bank metadata, and register upgrade handlers through RegisterUpgrade. Framework modules use the same helpers, so a module never guesses the chain's denom or prefix.",
+		"current": [],
+		"features": [
+			"Address prefixes: one call sets the account, validator and consensus Bech32 prefixes.",
+			"Native coin: base denom, display denom and exponent in one place, converted to bank denom metadata and used for amounts.",
+			"Upgrades: a small registry of named upgrade handlers and store changes for x/upgrade.",
+			"Module conventions: x/<name> layout, protobuf package itkamianets.<name>.v1, the governance module as the default authority.",
+			"Compatibility table: the Cosmos SDK, CometBFT and Ignite CLI versions each release is tested with."
+		],
+		"examples": [
+			"A new chain sets its address prefix and its native coin with exponent 6 in two calls.",
+			"blockchain-token reads the native coin from core to charge the denom creation fee."
+		],
+		"roadmap": [
+			"Module and protobuf conventions written down",
+			"Address prefix and native coin helpers",
+			"Upgrade handler registry",
+			"Compatibility table with the first pinned Cosmos SDK release",
+			"Version 0.1 together with the chain constructor"
+		],
+		"related": ["blockchain-chain", "blockchain-token", "blockchain-testing"],
+		"api": [
+			{
+				"name": "SetAddressPrefixes(prefix string)",
+				"text": "Sets the account, validator and consensus Bech32 prefixes from one value, such as demo."
+			},
+			{
+				"name": "NativeCoin{Base, Display, Exponent}",
+				"text": "Describes the native coin; Metadata() returns the bank denom metadata and Parse(\"1.5\") returns the amount in base units."
+			},
+			{
+				"name": "RegisterUpgrade(app, Upgrade{Name, Handler, StoreUpgrades})",
+				"text": "Registers a named software upgrade with x/upgrade, with its migrations and store changes."
+			},
+			{
+				"name": "DefaultAuthority()",
+				"text": "Returns the governance module account address, the default authority for parameter changes."
+			}
+		],
+		"example": "import core \"github.com/IT-Kamianets/blockchain-core\"\n\nvar Coin = core.NativeCoin{Base: \"udemo\", Display: \"demo\", Exponent: 6}\n\nfunc init() {\n\tcore.SetAddressPrefixes(\"demo\")\n}"
+	},
+	{
+		"slug": "blockchain-chain",
+		"name": "blockchain-chain",
+		"group": "Tooling",
+		"status": "planned",
+		"milestone": "MVP",
+		"language": "go",
+		"summary": "Chain creation and configuration: one chain spec file for the chain ID, address prefix, native coin, accounts and module parameters, applied to Ignite and genesis.",
+		"purpose": "A Cosmos SDK chain keeps its configuration in many places: the address prefix in Go code, the native denom in the bank, staking, mint and gov sections of genesis, accounts and validators in the Ignite config, minimum gas prices in app.toml. A mistake in one of them, such as a staking denom that does not match the bank metadata, shows up only when the chain starts. blockchain-chain keeps all of it in one chain spec file, checks it, and writes the Ignite config and the genesis sections from it. Ignite still scaffolds and runs the chain.",
+		"buildsOn": [
+			"Ignite CLI: scaffolding, config.yml and chain serve",
+			"Cosmos SDK genesis of the auth, bank, staking, mint and gov modules"
+		],
+		"dependencies": ["blockchain-core"],
+		"version": "",
+		"license": "MIT",
+		"moduleId": "github.com/IT-Kamianets/blockchain-chain",
+		"requirements": [
+			"Go 1.23 or later",
+			"Ignite CLI for local development",
+			"A chain created from the chain constructor, or an existing Cosmos SDK chain"
+		],
+		"usage": "Describe the chain in chain.yaml at the root of its repository. Run blockchain-chain validate in CI, blockchain-chain ignite to write config.yml for local development, and blockchain-chain genesis to apply the spec to a genesis file for a testnet or mainnet launch.",
+		"current": [],
+		"features": [
+			"One chain spec: chain ID, name, address prefix, native coin, genesis accounts, development validators and module parameters.",
+			"Validation: the native denom is the same in bank metadata, staking, mint and gov; amounts and addresses are well formed.",
+			"Network profiles: local, testnet and mainnet values in the same file, such as a short governance voting period only for local.",
+			"Writes the Ignite config.yml for local development.",
+			"Applies the spec to a genesis file, so a launch genesis is reproducible."
+		],
+		"examples": [
+			"UAG and wCoin keep their chain ID, prefix and native coin in chain.yaml.",
+			"CI fails when someone changes the mint denom without changing the bank metadata."
+		],
+		"roadmap": [
+			"Chain spec format, version 1",
+			"validate command",
+			"ignite command for local development",
+			"genesis command for testnets",
+			"Network profiles"
+		],
+		"related": ["blockchain-core", "blockchain-testing"],
+		"api": [
+			{
+				"name": "blockchain-chain validate",
+				"text": "Checks chain.yaml and exits with an error that names the field to fix."
+			},
+			{
+				"name": "blockchain-chain ignite --network local",
+				"text": "Writes the Ignite config.yml: accounts, validators and genesis overrides from the spec."
+			},
+			{
+				"name": "blockchain-chain genesis --network testnet genesis.json",
+				"text": "Applies the spec to an exported genesis file: denom metadata, module parameters and accounts."
+			},
+			{
+				"name": "chainspec.Load(path)",
+				"text": "Reads a chain spec in Go, for tests and custom tools."
+			}
+		],
+		"example": "# chain.yaml (planned format)\nname: Demo\nchain_id: demo-local-1\naddress_prefix: demo\nnative_coin:\n  base: udemo\n  display: demo\n  exponent: 6\naccounts:\n  - name: alice\n    coins: 1000000000udemo\nnetworks:\n  local:\n    gov:\n      voting_period: 60s"
+	},
+	{
+		"slug": "blockchain-token",
+		"name": "blockchain-token",
+		"group": "Modules",
+		"status": "planned",
+		"milestone": "MVP",
+		"language": "go",
+		"summary": "A Cosmos SDK module for additional tokens on an existing chain: create a denom, mint, burn, set metadata, cap the supply and hand over or renounce control.",
+		"purpose": "The native coin pays fees and secures the chain through staking. Projects often need more assets on the same chain: points, stable units, project tokens. blockchain-token lets an account create such a token, called a denom, and control its supply. Balances and transfers stay in the Cosmos SDK bank module, so every wallet, explorer and later IBC transfer treats these tokens like any other coin. The module follows the tokenfactory design known from the Cosmos ecosystem; where a maintained tokenfactory implementation covers a need, the package configures it rather than copying it.",
+		"buildsOn": [
+			"Cosmos SDK x/bank: balances, transfers, supply and denom metadata",
+			"The tokenfactory design: denoms named factory/{creator}/{subdenom}"
+		],
+		"dependencies": ["blockchain-core"],
+		"version": "",
+		"license": "MIT",
+		"moduleId": "github.com/IT-Kamianets/blockchain-token",
+		"requirements": [
+			"A Cosmos SDK chain built with blockchain-core",
+			"The bank module with a token module account that may mint and burn"
+		],
+		"usage": "Add the module to the chain's app wiring; the chain constructor already does. Governance sets the parameters, such as the fee for creating a denom. An account sends MsgCreateDenom and becomes the token's admin; the admin mints, burns, edits metadata, and can pass control to another account or renounce it to fix the supply forever.",
+		"current": [],
+		"features": [
+			"Create a denom under the creator's address, with display metadata: name, symbol, units and exponent.",
+			"Mint and burn by the token's admin; transfers are ordinary bank sends.",
+			"Optional supply cap set at creation, checked on every mint.",
+			"Change the admin, or renounce it so nobody can mint again.",
+			"Governance parameters: denom creation fee and whether creating denoms is open to everyone or to allowed accounts.",
+			"Events and queries for wallets and explorers: denoms by creator, admin, supply cap."
+		],
+		"examples": [
+			"A project creates a points token on wCoin with a fixed supply and renounces the admin.",
+			"A UAG application mints a token for its users and burns it when they redeem it."
+		],
+		"roadmap": [
+			"Decide between depending on an existing tokenfactory module and a small own module, and record the decision",
+			"Messages and queries in protobuf",
+			"Keeper with supply cap and admin rules",
+			"Keeper and integration tests with blockchain-testing",
+			"TypeScript messages in blockchain-client",
+			"Security review before the first public testnet"
+		],
+		"related": ["blockchain-core", "blockchain-client", "blockchain-testing"],
+		"api": [
+			{
+				"name": "MsgCreateDenom{creator, subdenom, metadata, max_supply}",
+				"text": "Creates factory/{creator}/{subdenom}; the creator becomes the admin. max_supply is optional."
+			},
+			{
+				"name": "MsgMint{admin, amount, recipient}",
+				"text": "Mints new tokens to a recipient, within the supply cap."
+			},
+			{
+				"name": "MsgBurn{admin, amount}",
+				"text": "Burns tokens from the admin's own balance."
+			},
+			{
+				"name": "MsgChangeAdmin{admin, denom, new_admin}",
+				"text": "Passes control to another account; an empty new_admin renounces it."
+			},
+			{
+				"name": "MsgSetDenomMetadata{admin, metadata}",
+				"text": "Updates the display name, symbol and units in the bank module."
+			},
+			{
+				"name": "Query/DenomsFromCreator",
+				"text": "Lists the denoms an account has created."
+			}
+		],
+		"example": "# planned CLI; demod is the chain binary\ndemod tx token create-denom points \\\n  --symbol PTS --exponent 0 --max-supply 1000000 \\\n  --from alice\n\ndemod tx token mint 1000factory/demo1.../points demo1bob... --from alice"
+	},
+	{
+		"slug": "blockchain-testing",
+		"name": "blockchain-testing",
+		"group": "Tooling",
+		"status": "planned",
+		"milestone": "MVP",
+		"language": "go",
+		"summary": "Testing for chains and modules: keeper fixtures, in-process test networks, funded accounts, genesis checks and upgrade tests.",
+		"purpose": "A chain moves real value, so every module change needs tests at three levels: the keeper alone, the whole application, and a running network. The Cosmos SDK ships the pieces, such as its integration test framework and in-process test network; blockchain-testing puts them together for chains built with the framework, reads the chain spec, and adds the checks every chain needs, such as genesis validation and a rehearsal of each software upgrade.",
+		"buildsOn": [
+			"Cosmos SDK testutil: the integration test framework and testutil/network",
+			"Go's testing package"
+		],
+		"dependencies": ["blockchain-core"],
+		"version": "",
+		"license": "MIT",
+		"moduleId": "github.com/IT-Kamianets/blockchain-testing",
+		"requirements": ["Go 1.23 or later", "Docker, only for the multi-validator local network"],
+		"usage": "Use it from Go tests in a chain or module repository. NewApp builds the application in memory with the modules you list, Fund gives test accounts coins, and Network starts validators in the test process. For upgrades, UpgradeTest starts the chain from the old version, passes the upgrade proposal and checks the state after the migration.",
+		"current": [],
+		"features": [
+			"Keeper fixtures: one module with its real dependencies, in memory.",
+			"Application tests: the full app from the chain spec, funded accounts, sending messages and reading events.",
+			"In-process networks with several validators for CLI and gRPC tests.",
+			"Genesis checks: export, validate and import the chain state.",
+			"Upgrade rehearsal: from the old version through a governance proposal to the new handler.",
+			"A local multi-validator network in Docker for manual testing."
+		],
+		"examples": [
+			"blockchain-token tests that minting above the supply cap fails.",
+			"UAG rehearses every upgrade in CI before it is proposed on the testnet."
+		],
+		"roadmap": [
+			"Keeper fixtures",
+			"Application tests from the chain spec",
+			"In-process networks",
+			"Genesis export and import checks",
+			"Upgrade rehearsal",
+			"Local multi-validator network"
+		],
+		"related": ["blockchain-core", "blockchain-chain", "blockchain-token"],
+		"api": [
+			{
+				"name": "NewApp(t, Options{Spec, Modules})",
+				"text": "Builds the application in memory for one test."
+			},
+			{
+				"name": "app.Fund(address, coins)",
+				"text": "Gives a test account coins through the bank module."
+			},
+			{
+				"name": "app.Deliver(msgs...)",
+				"text": "Runs messages in a block and returns the result and events."
+			},
+			{
+				"name": "Network(t, validators)",
+				"text": "Starts an in-process network with RPC, REST and gRPC."
+			},
+			{
+				"name": "UpgradeTest(t, From, To, UpgradeName)",
+				"text": "Rehearses a software upgrade and returns the migrated state."
+			}
+		],
+		"example": "func TestMintRespectsCap(t *testing.T) {\n\tapp := chaintest.NewApp(t, chaintest.Options{Spec: \"../chain.yaml\"})\n\talice := app.Account(\"alice\")\n\n\tapp.Deliver(token.NewMsgCreateDenom(alice, \"points\", 100))\n\t_, err := app.Deliver(token.NewMsgMint(alice, \"101factory/\"+alice.String()+\"/points\", alice))\n\trequire.ErrorIs(t, err, token.ErrSupplyCap)\n}"
+	},
+	{
+		"slug": "blockchain-client",
+		"name": "blockchain-client",
+		"group": "Clients",
+		"status": "planned",
+		"milestone": "MVP",
+		"language": "typescript",
+		"summary": "The TypeScript client SDK for applications: connect to a chain, read balances and tokens, build and sign messages, and give wallets the chain info.",
+		"purpose": "Web, mobile and server applications talk to a chain over CometBFT RPC, REST and gRPC, sign transactions with a wallet, and need types for every module message. CosmJS already does the connecting and signing. blockchain-client adds what is specific to chains built with the framework: generated types for the framework modules, short helpers for common tasks such as creating a token, amounts shown in display units from the chain's metadata, and chain info that wallets such as Keplr accept.",
+		"buildsOn": [
+			"CosmJS: connection, accounts and signing",
+			"Protobuf code generation with buf from the modules' .proto files"
+		],
+		"dependencies": [],
+		"version": "",
+		"license": "MIT",
+		"moduleId": "@itkamianets/blockchain-client",
+		"requirements": [
+			"Node.js 24 LTS or a modern browser",
+			"A wallet or a signer from CosmJS for transactions"
+		],
+		"usage": "Create a client with the chain's RPC address and chain info. Read-only calls work without a signer; for transactions pass a signer from a wallet or from a mnemonic on a server. Module helpers such as client.token.createDenom build the message, estimate the fee and broadcast it.",
+		"current": [],
+		"features": [
+			"Connect over CometBFT RPC, with REST and gRPC-web where the node exposes them.",
+			"Generated TypeScript types for the framework modules, versioned with them.",
+			"Token helpers: create, mint, burn, change admin, list denoms.",
+			"Amounts: convert between base and display units with the bank metadata.",
+			"Chain info for wallets, from the same chain spec as the chain.",
+			"ESM, tree-shakable, for browsers and Node.js."
+		],
+		"examples": [
+			"A web wallet for UAG shows balances in display units, not in base units.",
+			"A wCoin server issues tokens to users from a service account."
+		],
+		"roadmap": [
+			"Generated types for blockchain-token",
+			"Client with read-only queries",
+			"Signing and broadcasting through CosmJS",
+			"Token helpers",
+			"Chain info for wallets",
+			"Version 0.1 on npm with the first public testnet"
+		],
+		"related": ["blockchain-token", "blockchain-chain"],
+		"api": [
+			{
+				"name": "createChainClient({ rpc, chain, signer? })",
+				"text": "Connects to a chain; without a signer only queries are available."
+			},
+			{
+				"name": "client.balances(address)",
+				"text": "Returns every balance of an address, with display amounts."
+			},
+			{
+				"name": "client.token.createDenom({ subdenom, metadata, maxSupply })",
+				"text": "Builds, signs and broadcasts MsgCreateDenom."
+			},
+			{
+				"name": "toDisplay(coin, metadata) / toBase(amount, metadata)",
+				"text": "Converts between base units such as udemo and display units such as demo."
+			},
+			{
+				"name": "walletChainInfo(spec)",
+				"text": "Returns the chain info a wallet needs to add the chain."
+			}
+		],
+		"example": "import { createChainClient } from '@itkamianets/blockchain-client';\n\nconst client = await createChainClient({\n  rpc: 'http://localhost:26657',\n  chain: chainInfo,\n  signer,\n});\n\nconst denom = await client.token.createDenom({\n  subdenom: 'points',\n  metadata: { symbol: 'PTS', exponent: 0 },\n  maxSupply: '1000000',\n});"
+	},
+	{
+		"slug": "blockchain-rewards",
+		"name": "blockchain-rewards",
+		"group": "Modules",
+		"status": "planned",
+		"milestone": "Later",
+		"language": "go",
+		"summary": "Reusable reward programs: pools funded with any coin or token and paid out to recipients by rules, on a schedule.",
+		"purpose": "Staking rewards already come from the Cosmos SDK distribution module, and blockchain-rewards does not touch them. It is for application rewards: paying users for activity, liquidity or participation from a funded pool. Each program has a budget, a schedule and a rule for who receives how much, and pays through the bank module. It is outside the first release, and its design starts when UAG or wCoin needs it.",
+		"buildsOn": [
+			"Cosmos SDK x/bank and module accounts",
+			"Epoch hooks for scheduled payouts, where the Cosmos SDK version provides them"
+		],
+		"dependencies": ["blockchain-core"],
+		"version": "",
+		"license": "MIT",
+		"moduleId": "github.com/IT-Kamianets/blockchain-rewards",
+		"requirements": ["A Cosmos SDK chain built with blockchain-core"],
+		"usage": "Planned: an authority creates a reward program with a budget and a schedule, funds its pool, and other modules or an off-chain service report the weights that decide each payout.",
+		"current": [],
+		"features": [
+			"Reward programs with a budget, a start, an end and a payout interval.",
+			"Pools in the native coin or in tokens from blockchain-token.",
+			"Weights reported by another module through a keeper interface, or by an allowed account.",
+			"Unspent budget returned to the funder when a program ends."
+		],
+		"examples": ["A chain rewards the most active applications each week from a community budget."],
+		"roadmap": [
+			"Requirements from UAG and wCoin",
+			"Design review",
+			"Module, tests and client helpers"
+		],
+		"related": ["blockchain-token", "blockchain-identity"],
+		"api": [
+			{
+				"name": "MsgCreateProgram{authority, budget, schedule}",
+				"text": "Planned: creates a reward program with its pool."
+			},
+			{
+				"name": "MsgReportWeights{reporter, program, weights}",
+				"text": "Planned: sets who receives how much in the next payout."
+			}
+		],
+		"example": ""
+	},
+	{
+		"slug": "blockchain-identity",
+		"name": "blockchain-identity",
+		"group": "Modules",
+		"status": "planned",
+		"milestone": "Later",
+		"language": "go",
+		"summary": "Identity and permissions: named roles for accounts that other modules check, such as who may create tokens on a chain.",
+		"purpose": "Some chains need to limit actions to known accounts: token issuers, operators of a service, members of a council. The Cosmos SDK already has authz for delegating a message to another account and group for decisions by several accounts. blockchain-identity adds named roles on top of them, which any module can check through one keeper interface, and an optional public profile per account. It is outside the first release.",
+		"buildsOn": [
+			"Cosmos SDK x/authz for delegated permissions",
+			"Cosmos SDK x/group for decisions by several accounts"
+		],
+		"dependencies": ["blockchain-core"],
+		"version": "",
+		"license": "MIT",
+		"moduleId": "github.com/IT-Kamianets/blockchain-identity",
+		"requirements": ["A Cosmos SDK chain built with blockchain-core"],
+		"usage": "Planned: governance or a group defines roles and grants them to accounts; modules call HasRole before a restricted action.",
+		"current": [],
+		"features": [
+			"Roles defined by governance or by a group.",
+			"Grant and revoke roles, with an optional expiry.",
+			"One keeper interface for every module: HasRole(account, role).",
+			"Optional public profile per account."
+		],
+		"examples": ["Only accounts with the issuer role may create denoms with blockchain-token."],
+		"roadmap": ["Requirements from UAG and wCoin", "Design review", "Module, tests and client helpers"],
+		"related": ["blockchain-token", "blockchain-rewards"],
+		"api": [
+			{
+				"name": "MsgGrantRole{authority, account, role, expires}",
+				"text": "Planned: gives an account a role."
+			},
+			{
+				"name": "keeper.HasRole(ctx, account, role)",
+				"text": "Planned: the check other modules call."
+			}
+		],
+		"example": ""
+	},
+	{
+		"slug": "blockchain-ibc",
+		"name": "blockchain-ibc",
+		"group": "Modules",
+		"status": "planned",
+		"milestone": "Later",
+		"language": "go",
+		"summary": "Interchain communication: IBC wiring for chains built with the framework, token transfers to other chains and relayer configuration.",
+		"purpose": "IBC connects independent Cosmos chains so they can move tokens and messages between them. ibc-go implements the protocol; blockchain-ibc is the framework's part: adding ibc-go to a chain built from the constructor in a tested way, the ICS-20 token transfer setup, relayer configuration and the checks to run before opening a channel. It is planned after UAG and wCoin run their own testnets, and the architecture keeps room for it: tokens live in the bank module, so they can be transferred over IBC without changes.",
+		"buildsOn": [
+			"ibc-go: IBC core, the 07-tendermint light client and ICS-20 transfer",
+			"A relayer such as Hermes or the Go relayer"
+		],
+		"dependencies": ["blockchain-core"],
+		"version": "",
+		"license": "MIT",
+		"moduleId": "github.com/IT-Kamianets/blockchain-ibc",
+		"requirements": ["A Cosmos SDK chain built with blockchain-core", "A relayer for each connection"],
+		"usage": "Planned: add the IBC wiring to the app, set up the transfer module, configure a relayer between two chains and open a transfer channel.",
+		"current": [],
+		"features": [
+			"Tested ibc-go wiring for the chain constructor.",
+			"ICS-20 transfers of the native coin and of tokens from blockchain-token.",
+			"Relayer configuration from two chain specs.",
+			"A checklist for opening a channel on a public network."
+		],
+		"examples": ["Sending UAG tokens to wCoin over an IBC channel on two testnets."],
+		"roadmap": [
+			"UAG and wCoin on public testnets",
+			"ibc-go wiring and tests between two local chains",
+			"Relayer configuration",
+			"Security review"
+		],
+		"related": ["blockchain-token", "blockchain-client"],
+		"api": [],
+		"example": ""
+	}
+]

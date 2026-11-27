@@ -1,0 +1,32 @@
+# IT Kamianets Chain Framework
+
+Also called Chain ITKP.
+
+> An open-source framework for creating and maintaining independent blockchains on Cosmos SDK. It builds around Cosmos SDK, CometBFT and Ignite CLI and does not replace them: shared conventions (blockchain-core), a chain spec (blockchain-chain), a module for additional tokens (blockchain-token), testing helpers (blockchain-testing), a TypeScript client SDK (blockchain-client) and three constructors (starter repositories): Sovereign chain (the chain code, its website in /docs with a block explorer, and a validator kit), dApp (an Angular app connected to a chain) and Unity dApp (a game on the IT Kamianets 3D Engine connected to a chain). Rewards, identity and IBC modules come later. UAG and wCoin are the first chains, separate products. Status: being designed; everything is planned, the GitHub repositories are empty, and names and APIs may still change.
+
+## Packages
+
+- [packages.md](https://chain.itkamianets.com/packages.md): every package with its purpose, what it builds on in Cosmos SDK, usage, dependencies, planned API and module path, plus the constructors and chains. Read this to choose packages for a new chain.
+
+## Docs
+
+- [Architecture](https://chain.itkamianets.com/docs/architecture): layers, what runs where, how a transaction moves, extending without changing the foundation.
+- [Requirements](https://chain.itkamianets.com/docs/requirements): Go, Ignite CLI, buf, Docker, Node.js 24 for clients.
+- [Create a chain](https://chain.itkamianets.com/docs/create-a-chain): clone blockchain-constructor-chain, write chain.yaml, run it with Ignite.
+- [Coins and tokens](https://chain.itkamianets.com/docs/coins-and-tokens): the native coin, denoms and exponents, additional tokens with blockchain-token.
+- [Modules](https://chain.itkamianets.com/docs/modules): Cosmos SDK modules in the constructor, framework modules, writing your own.
+- [Client SDK](https://chain.itkamianets.com/docs/client-sdk): endpoints, blockchain-client, signing, CosmJS.
+- [Local networks and testnets](https://chain.itkamianets.com/docs/local-development): one validator, several validators, a public testnet.
+- [Testing](https://chain.itkamianets.com/docs/testing): keeper, application, network, upgrade and simulation tests.
+- [Maintenance and upgrades](https://chain.itkamianets.com/docs/upgrades): governance parameter changes, x/upgrade, Cosmovisor, migrations.
+- [Security](https://chain.itkamianets.com/docs/security): keys, authority, deterministic code, before a mainnet.
+- [IBC](https://chain.itkamianets.com/docs/ibc): planned after the first testnets.
+- [Development](https://chain.itkamianets.com/development): MIT, repositories, contributing, versions, testing requirements, roadmap.
+
+## Related
+
+- [IT Kamianets 3D Engine](https://3d.itkamianets.com) and [IT Kamianets AI Framework](https://ai.itkamianets.com): the sister frameworks.
+
+## Source
+
+- [GitHub organization](https://github.com/IT-Kamianets): one repository per package, constructor and chain.

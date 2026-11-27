@@ -1,0 +1,247 @@
+<section
+	class="container-x home-hero grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:py-16"
+>
+	<div>
+		<p class="section-label mb-4">IT Kamianets Chain Framework</p>
+		<h1 class="ds-display">{{ 'Build independent blockchains on Cosmos SDK' | tr }}</h1>
+		<p class="ds-lead mt-4 max-w-[44ch]">
+			{{
+				'Reusable modules, a chain spec, testing helpers, a TypeScript client and constructors around Cosmos SDK, CometBFT and Ignite CLI.'
+					| tr
+			}}
+		</p>
+		<div class="mt-6 flex flex-wrap items-center gap-3">
+			<a class="ds-btn ds-btn-primary ds-btn-lg" routerLink="/packages">
+				<span>{{ 'Browse packages' | tr }}</span>
+				<app-icon name="arrow-right" />
+			</a>
+			<a class="ds-btn ds-btn-ghost ds-btn-lg" routerLink="/docs">{{
+				'Read the docs' | tr
+			}}</a>
+		</div>
+		<p class="status-note ds-supporting mt-6 max-w-[49ch]">
+			{{
+				'The framework is being designed: every package here is planned, and names, commands and APIs may still change.'
+					| tr
+			}}
+		</p>
+	</div>
+
+	<figure class="hero-figure m-0">
+		<img ngSrc="chain-architecture.jpg" width="1200" height="800" priority alt="" />
+		<figcaption class="flex items-center justify-between gap-4 px-4 py-1 sm:px-6">
+			<span class="ds-supporting">{{ 'Three layers, one direction' | tr }}</span>
+			<a class="ds-btn ds-btn-ghost" routerLink="/docs/architecture">{{
+				'Architecture' | tr
+			}}</a>
+		</figcaption>
+	</figure>
+</section>
+
+<!-- How the framework relates to Cosmos SDK -->
+<section class="section-band" aria-labelledby="sdk-title">
+	<div
+		class="container-x grid grid-cols-[minmax(0,1fr)] gap-8 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-12 lg:py-16"
+	>
+		<div>
+			<h2 id="sdk-title" class="ds-section-title">
+				{{ 'Built around Cosmos SDK, not instead of it' | tr }}
+			</h2>
+			<p class="ds-lead mt-4 max-w-[34ch]">
+				{{
+					'A chain made with Chain ITKP is an ordinary Cosmos SDK application. The framework adds what every new chain would otherwise write again.'
+						| tr
+				}}
+			</p>
+		</div>
+		<div class="grid gap-4 sm:grid-cols-2">
+			<div class="ds-card p-6">
+				<h3 class="text-base">{{ 'Cosmos SDK, CometBFT, Ignite CLI' | tr }}</h3>
+				<ul
+					class="ds-supporting mt-3 list-disc pl-6 leading-7 marker:text-[var(--muted-foreground)]"
+				>
+					@for (item of upstream; track item) {
+						<li>{{ item | tr }}</li>
+					}
+				</ul>
+			</div>
+			<div class="ds-card p-6">
+				<h3 class="text-base">{{ 'Chain ITKP' | tr }}</h3>
+				<ul
+					class="ds-supporting mt-3 list-disc pl-6 leading-7 marker:text-[var(--muted-foreground)]"
+				>
+					@for (item of framework; track item) {
+						<li>{{ item | tr }}</li>
+					}
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section
+	class="container-x grid grid-cols-[minmax(0,1fr)] items-start gap-6 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-12 lg:py-16"
+	aria-labelledby="example-title"
+>
+	<div>
+		<h2 id="example-title" class="ds-section-title max-w-[21ch]">
+			{{ 'A new chain, as planned: one spec, then Ignite runs it' | tr }}
+		</h2>
+		<p class="mt-5">
+			<a routerLink="/docs/create-a-chain">{{ 'Create a chain' | tr }}</a>
+		</p>
+	</div>
+	<app-code-block class="min-w-0" [code]="session" />
+</section>
+
+<!-- Technologies -->
+<section class="border-t border-[var(--border)]" aria-labelledby="stack-title">
+	<div class="container-x py-16 lg:py-24">
+		<h2 id="stack-title" class="ds-section-title">{{ 'The stack' | tr }}</h2>
+		<dl class="m-0 mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+			@for (item of stack; track item.name) {
+				<div>
+					<dt class="font-medium">{{ item.name }}</dt>
+					<dd class="ds-supporting m-0 mt-1">{{ item.text | tr }}</dd>
+				</div>
+			}
+		</dl>
+	</div>
+</section>
+
+<!-- Layers -->
+<section class="border-t border-[var(--border)]" aria-labelledby="layers-title">
+	<div
+		class="container-x grid grid-cols-[minmax(0,1fr)] gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16 lg:py-24"
+	>
+		<div>
+			<h2 id="layers-title" class="ds-section-title">
+				{{ 'Three layers, one direction' | tr }}
+			</h2>
+			<p class="ds-lead mt-4 max-w-[30ch]">
+				{{ 'Each layer builds on the one below it.' | tr }}
+			</p>
+			<p class="mt-6">
+				<a routerLink="/docs/architecture">{{ 'Architecture' | tr }}</a>
+			</p>
+		</div>
+		<ol class="ds-card m-0 list-none p-0">
+			<li class="grid gap-1 p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-6">
+				<div>
+					<h3 class="text-base">{{ 'Framework packages' | tr }}</h3>
+					<p class="ds-supporting mt-1">
+						{{ 'Conventions, Cosmos SDK modules, tooling and the client SDK.' | tr }}
+					</p>
+				</div>
+				<span class="ds-mono ds-muted">blockchain-*</span>
+			</li>
+			<li class="ds-divider" aria-hidden="true"></li>
+			<li class="grid gap-1 p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-6">
+				<div>
+					<h3 class="text-base">{{ 'Constructors' | tr }}</h3>
+					<p class="ds-supporting mt-1">
+						{{ 'A starter repository for a chain, an Angular dApp or a Unity game on a chain.' | tr }}
+					</p>
+				</div>
+				<span class="ds-mono ds-muted">blockchain-constructor-*</span>
+			</li>
+			<li class="ds-divider" aria-hidden="true"></li>
+			<li class="grid gap-1 p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-6">
+				<div>
+					<h3 class="text-base">{{ 'Your chain' | tr }}</h3>
+					<p class="ds-supporting mt-1">
+						{{
+							'Its coin, its parameters and its own modules stay outside the framework.'
+								| tr
+						}}
+					</p>
+				</div>
+				<span class="ds-mono ds-muted">&lt;chain&gt;-*</span>
+			</li>
+		</ol>
+	</div>
+</section>
+
+<!-- Packages -->
+<section class="border-t border-[var(--border)]" aria-labelledby="packages-title">
+	<div class="container-x py-16 lg:py-24">
+		<div class="flex flex-wrap items-end justify-between gap-4">
+			<h2 id="packages-title" class="ds-section-title">{{ 'Packages' | tr }}</h2>
+			<a class="ds-btn ds-btn-ghost" routerLink="/packages">
+				<span>{{ 'All packages' | tr }}</span>
+				<app-icon name="arrow-right" />
+			</a>
+		</div>
+		<ul class="ds-card m-0 mt-8 list-none p-0">
+			@for (item of packages; track item.slug) {
+				@if (!$first) {
+					<li class="ds-divider" aria-hidden="true"></li>
+				}
+				<li>
+					<a
+						class="row-link ds-plain md:grid-cols-[12rem_minmax(0,1fr)_4.5rem_1.25rem]"
+						[routerLink]="['/packages', item.slug]"
+					>
+						<span class="ds-mono font-medium">{{ item.name }}</span>
+						<span class="ds-supporting">{{ item.summary | tr }}</span>
+						<span class="ds-supporting">{{ item.milestone | tr }}</span>
+						<app-icon
+							class="hidden text-[var(--muted-foreground)] md:inline-flex"
+							name="arrow-right"
+						/>
+					</a>
+				</li>
+			}
+		</ul>
+	</div>
+</section>
+
+<!-- Chains and constructors -->
+<section class="border-t border-[var(--border)]" aria-labelledby="chains-title">
+	<div class="container-x py-16 lg:py-24">
+		<div class="flex flex-wrap items-end justify-between gap-4">
+			<h2 id="chains-title" class="ds-section-title">{{ 'Chains and constructors' | tr }}</h2>
+			<a class="ds-btn ds-btn-ghost" routerLink="/chains">
+				<span>{{ 'All chains' | tr }}</span>
+				<app-icon name="arrow-right" />
+			</a>
+		</div>
+		<ul class="m-0 mt-8 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
+			@for (item of chains; track item.slug) {
+				<li class="ds-card">
+					<a class="tile-link ds-plain" [routerLink]="['/chains', item.slug]">
+						<span class="icon-tile"><app-icon [name]="item.icon" /></span>
+						<span class="text-base font-medium">{{ item.name }}</span>
+						<span class="ds-supporting">{{ item.tagline | tr }}</span>
+					</a>
+				</li>
+			}
+			@for (item of constructors; track item.slug) {
+				<li class="ds-card">
+					<a class="tile-link ds-plain" [routerLink]="['/constructors', item.slug]">
+						<span class="icon-tile"><app-icon [name]="item.icon" /></span>
+						<span class="text-base font-medium">{{ item.name | tr }}</span>
+						<span class="ds-supporting"
+							>{{ 'Constructor' | tr }}: {{ item.tagline | tr }}</span
+						>
+					</a>
+				</li>
+			}
+		</ul>
+	</div>
+</section>
+
+<!-- Closing action -->
+<section class="border-t border-[var(--border)]" aria-labelledby="start-title">
+	<div class="container-x flex flex-wrap items-center justify-between gap-6 py-16 lg:py-20">
+		<h2 id="start-title" class="ds-section-title">{{ 'Start with the docs' | tr }}</h2>
+		<div class="flex flex-wrap gap-3">
+			<a class="ds-btn ds-btn-primary ds-btn-lg" routerLink="/docs/create-a-chain">{{
+				'Create a chain' | tr
+			}}</a>
+			<a class="ds-btn ds-btn-outline ds-btn-lg" routerLink="/development">{{
+				'Roadmap' | tr
+			}}</a>
+		</div>
+	</div>
+</section>

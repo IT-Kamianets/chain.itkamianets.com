@@ -1,0 +1,113 @@
+<div class="container-x py-12 sm:py-16">
+	<header class="reference-header">
+		<h1 class="ds-page-title">{{ 'Packages' | tr }}</h1>
+		<p class="ds-lead mt-4 max-w-[44ch]">
+			{{
+				'Browse planned packages, check their Cosmos SDK dependencies and see how they will be installed.'
+					| tr
+			}}
+		</p>
+	</header>
+
+	<div class="catalog-toolbar mt-8 grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+		<div class="catalog-search">
+			<label for="package-search" class="block font-medium">{{
+				'Search packages' | tr
+			}}</label>
+			<input
+				id="package-search"
+				class="search-input mt-2"
+				type="search"
+				[value]="query()"
+				(input)="search($event)"
+				[placeholder]="'Name, feature, or API member' | tr"
+				aria-describedby="package-count"
+				autocomplete="off"
+			/>
+		</div>
+
+		<div
+			class="flex flex-wrap gap-2 md:min-h-12 md:items-center"
+			role="group"
+			[attr.aria-label]="'Filter by area' | tr"
+		>
+			<button
+				class="ds-chip"
+				type="button"
+				[attr.aria-pressed]="!group()"
+				(click)="select(null)"
+			>
+				{{ 'All' | tr }}
+			</button>
+			@for (name of groups; track name) {
+				<button
+					class="ds-chip"
+					type="button"
+					[attr.aria-pressed]="group() === name"
+					(click)="select(name)"
+				>
+					{{ name | tr }}
+				</button>
+			}
+		</div>
+	</div>
+
+	<div class="mt-4 flex min-h-11 flex-wrap items-center justify-between gap-3">
+		<p id="package-count" class="ds-supporting" role="status">
+			{{ visible().length }} / {{ total }} {{ 'packages' | tr }}
+		</p>
+		@if (visible().length && (query() || group())) {
+			<button type="button" class="ds-btn ds-btn-ghost" (click)="reset()">
+				{{ 'Clear filters' | tr }}
+			</button>
+		}
+	</div>
+	@if (!visible().length) {
+		<div class="ds-card mt-4 p-6 sm:p-8">
+			<h2 class="ds-section-title">{{ 'No matching packages' | tr }}</h2>
+			<p class="ds-supporting mt-3">
+				{{
+					'Try another name or clear the filters to browse every framework package.' | tr
+				}}
+			</p>
+			<button type="button" class="ds-btn ds-btn-primary mt-5 self-start" (click)="reset()">
+				{{ 'Show all packages' | tr }}
+			</button>
+		</div>
+	}
+
+	@if (visible().length) {
+		<ul class="catalog-list ds-card m-0 list-none p-0">
+			@for (item of visible(); track item.slug) {
+				<li>
+					<a class="row-link ds-plain" [routerLink]="['/packages', item.slug]">
+						<div>
+							<p class="ds-mono font-semibold">{{ item.name }}</p>
+							<p class="ds-supporting mt-1">
+								{{ item.group | tr }} <span aria-hidden="true">·</span>
+								{{ item.version || (statusLabels[item.status] | tr) }}
+								<span aria-hidden="true">·</span>
+								{{ item.milestone | tr }}
+							</p>
+						</div>
+						<div class="text-sm">
+							<p>{{ item.summary | tr }}</p>
+							<p class="ds-supporting mt-1">
+								@if (item.dependencies.length) {
+									<span>{{ 'Needs' | tr }}</span>
+									{{ item.dependencies.join(', ') }}
+								} @else {
+									<span>{{ 'No dependencies' | tr }}</span>
+								}
+							</p>
+						</div>
+						<app-icon
+							class="hidden text-[var(--figure)] md:inline-flex"
+							name="arrow-right"
+						/>
+					</a>
+				</li>
+			}
+		</ul>
+	}
+</div>

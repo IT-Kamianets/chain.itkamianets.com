@@ -1,0 +1,87 @@
+<article class="container-x py-12 sm:py-16">
+	<header class="reference-header flex max-w-[48rem] flex-col gap-5 sm:flex-row sm:gap-6">
+		<span class="icon-tile h-14 w-14"><app-icon [name]="item.icon" size="1.75rem" /></span>
+		<div>
+			<h1 class="ds-page-title">{{ item.name }}</h1>
+			<p class="ds-lead mt-3">{{ item.description | tr }}</p>
+			<p class="ds-supporting mt-5">
+				{{ status | tr }}. <span>{{ 'Constructor' | tr }}</span>:
+				<a [routerLink]="['/constructors', constructorItem.slug]">{{
+					constructorItem.name | tr
+				}}</a>
+			</p>
+		</div>
+	</header>
+
+	<div class="mt-14 grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-12 lg:grid-cols-2">
+		<section>
+			<h2 class="ds-section-title text-[1.25rem]">{{ 'What it will do' | tr }}</h2>
+			<ul class="mt-3 list-disc pl-5 leading-7 marker:text-[var(--muted-foreground)]">
+				@for (feature of item.features; track feature) {
+					<li>{{ feature | tr }}</li>
+				}
+			</ul>
+		</section>
+		<section>
+			<h2 class="ds-section-title text-[1.25rem]">{{ 'Framework packages' | tr }}</h2>
+			<ul class="mt-3 flex list-none flex-col gap-2 p-0">
+				@for (name of item.packages; track name) {
+					<li>
+						<a class="ds-mono" [routerLink]="['/packages', name]">{{ name }}</a>
+					</li>
+				}
+			</ul>
+		</section>
+		<section>
+			<h2 class="ds-section-title text-[1.25rem]">{{ 'Repositories of the chain' | tr }}</h2>
+			<p class="ds-supporting mt-2 lg:min-h-[3em]">
+				{{
+					'Owned by the chain and kept outside the framework catalog. Planned names; not published yet.'
+						| tr
+				}}
+			</p>
+			<dl class="m-0 mt-3 flex flex-col gap-3">
+				@for (part of item.parts; track part.name) {
+					<div class="grid gap-1">
+						<dt class="ds-mono text-sm font-medium">{{ part.name }}</dt>
+						<dd class="m-0 leading-7 text-[var(--muted-foreground)]">
+							{{ part.text | tr }}
+						</dd>
+					</div>
+				}
+			</dl>
+		</section>
+		<section>
+			<h2 class="ds-section-title text-[1.25rem]">{{ 'Decided by the chain' | tr }}</h2>
+			<p class="ds-supporting mt-2 lg:min-h-[3em]">
+				{{
+					'Open decisions of the team behind the chain. The framework does not make them.'
+						| tr
+				}}
+			</p>
+			<ul class="mt-3 list-disc pl-5 leading-7 marker:text-[var(--muted-foreground)]">
+				@for (entry of item.openDecisions; track entry) {
+					<li>{{ entry | tr }}</li>
+				}
+			</ul>
+		</section>
+		<section class="lg:col-span-2">
+			<details class="ds-card max-w-[40rem]">
+				<summary
+					class="flex cursor-pointer items-center justify-between gap-3 p-4 font-medium"
+				>
+					<span
+						><span>{{ 'Roadmap' | tr }}</span> ({{ item.roadmap.length }})</span
+					>
+				</summary>
+				<ol
+					class="m-0 flex list-decimal flex-col gap-1 px-4 pb-4 pl-9 leading-7 marker:text-[var(--muted-foreground)]"
+				>
+					@for (step of item.roadmap; track step) {
+						<li>{{ step | tr }}</li>
+					}
+				</ol>
+			</details>
+		</section>
+	</div>
+</article>

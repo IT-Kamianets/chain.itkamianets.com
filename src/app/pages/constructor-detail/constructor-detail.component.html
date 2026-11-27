@@ -1,0 +1,148 @@
+<article class="container-x py-12 sm:py-16">
+	<header class="reference-header flex max-w-[48rem] flex-col gap-5 sm:flex-row sm:gap-6">
+		<span class="icon-tile h-14 w-14"><app-icon [name]="item.icon" size="1.75rem" /></span>
+		<div>
+			<h1 class="ds-page-title">{{ item.name | tr }}</h1>
+			<p class="ds-lead mt-3">{{ item.description | tr }}</p>
+			<div class="mt-6">
+				@if (item.status === 'planned') {
+					<p class="ds-supporting">
+						{{ 'Planned: the starter repository is not published yet.' | tr }}
+					</p>
+				} @else {
+					<a
+						class="ds-btn ds-btn-primary ds-btn-lg"
+						[href]="repo"
+						rel="noopener"
+						target="_blank"
+					>
+						<app-icon name="git-branch" size="1.125rem" />
+						<span>{{ 'Starter repository' | tr }}</span>
+					</a>
+				}
+				<p class="ds-supporting ds-mono mt-3 [overflow-wrap:anywhere]">
+					git clone {{ repo }} &lt;name&gt;
+				</p>
+			</div>
+		</div>
+	</header>
+
+	<div class="mt-14 grid grid-cols-[minmax(0,1fr)] gap-x-16 gap-y-12 lg:grid-cols-2">
+		<section>
+			<h2 class="ds-section-title text-[1.25rem]">{{ 'Use it for' | tr }}</h2>
+			<ul class="mt-3 list-disc pl-5 leading-7 marker:text-[var(--muted-foreground)]">
+				@for (entry of item.useCases; track entry) {
+					<li>{{ entry | tr }}</li>
+				}
+			</ul>
+		</section>
+		<section>
+			<h2 class="ds-section-title text-[1.25rem]">{{ 'Built with it' | tr }}</h2>
+			@if (chains.length) {
+				<ul class="mt-3 list-disc pl-5 leading-7 marker:text-[var(--muted-foreground)]">
+					@for (chain of chains; track chain.slug) {
+						<li>
+							<a [routerLink]="['/chains', chain.slug]">{{ chain.name }}</a>
+						</li>
+					}
+				</ul>
+			} @else {
+				<p class="ds-supporting mt-3">
+					{{ 'Nothing yet. The first project built from it will be listed here.' | tr }}
+				</p>
+			}
+		</section>
+		@if (item.packages.length) {
+			<section>
+				<h2 class="ds-section-title text-[1.25rem]">{{ 'Framework packages' | tr }}</h2>
+				<p class="ds-supporting mt-2">
+					{{ 'Every project of this kind starts with these.' | tr }}
+				</p>
+				<ul class="mt-3 flex list-none flex-col gap-2 p-0">
+					@for (name of item.packages; track name) {
+						<li>
+							<a class="ds-mono" [routerLink]="['/packages', name]">{{ name }}</a>
+						</li>
+					}
+				</ul>
+			</section>
+		}
+		@if (item.optional.length) {
+			<section>
+				<h2 class="ds-section-title text-[1.25rem]">{{ 'Add when you need them' | tr }}</h2>
+				<ul class="mt-3 flex list-none flex-col gap-2 p-0">
+					@for (name of item.optional; track name) {
+						<li>
+							<a class="ds-mono" [routerLink]="['/packages', name]">{{ name }}</a>
+						</li>
+					}
+				</ul>
+			</section>
+		}
+		@if (item.externalPackages.length) {
+			<section>
+				<h2 class="ds-section-title text-[1.25rem]">{{ 'From IT Kamianets 3D Engine' | tr }}</h2>
+				<p class="ds-supporting mt-2">
+					{{ 'The game side comes from the 3D framework, not from this catalog.' | tr }}
+				</p>
+				<dl class="m-0 mt-3 flex flex-col gap-3">
+					@for (entry of item.externalPackages; track entry.name) {
+						<div class="grid gap-1">
+							<dt class="ds-mono text-sm font-medium">{{ entry.name | tr }}</dt>
+							<dd class="m-0 leading-7 text-[var(--muted-foreground)]">
+								{{ entry.text | tr }}
+							</dd>
+						</div>
+					}
+				</dl>
+				<p class="mt-3">
+					<a href="https://3d.itkamianets.com/constructors" rel="noopener" target="_blank">{{
+						'3D ITKP constructors' | tr
+					}}</a>
+				</p>
+			</section>
+		}
+		@if (item.sdkModules.length) {
+			<section>
+				<h2 class="ds-section-title text-[1.25rem]">{{ 'Cosmos SDK modules' | tr }}</h2>
+				<p class="ds-supporting mt-2">{{ 'Wired in from the start.' | tr }}</p>
+				<p class="ds-mono mt-3 leading-7">{{ item.sdkModules.join(', ') }}</p>
+				<p class="mt-3">
+					<a routerLink="/docs/modules">{{ 'What each module does' | tr }}</a>
+				</p>
+			</section>
+		}
+		<section>
+			<h2 class="ds-section-title text-[1.25rem]">{{ 'Configurable features' | tr }}</h2>
+			<ul class="mt-3 list-disc pl-5 leading-7 marker:text-[var(--muted-foreground)]">
+				@for (feature of item.features; track feature) {
+					<li>{{ feature | tr }}</li>
+				}
+			</ul>
+		</section>
+		<section>
+			<h2 class="ds-section-title text-[1.25rem]">{{ 'Starter repository' | tr }}</h2>
+			<dl class="m-0 mt-3 flex flex-col gap-3">
+				@for (entry of item.contents; track entry.path) {
+					<div class="grid gap-1">
+						<dt class="ds-mono text-sm font-medium">{{ entry.path }}</dt>
+						<dd class="m-0 leading-7 text-[var(--muted-foreground)]">
+							{{ entry.text | tr }}
+						</dd>
+					</div>
+				}
+			</dl>
+		</section>
+		<section>
+			<h2 class="ds-section-title text-[1.25rem]">{{ 'Setup guide' | tr }}</h2>
+			<ol class="mt-3 list-decimal pl-5 leading-7 marker:text-[var(--muted-foreground)]">
+				@for (step of item.steps; track step) {
+					<li>{{ step | tr }}</li>
+				}
+			</ol>
+			<p class="mt-4">
+				<a routerLink="/docs/create-a-chain">{{ 'Create a chain' | tr }}</a>
+			</p>
+		</section>
+	</div>
+</article>
