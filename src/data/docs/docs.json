@@ -13,17 +13,61 @@
 					{
 						"type": "links",
 						"items": [
-							{ "label": "Architecture", "path": "/docs/architecture", "text": "the layers, what runs where, and how a transaction moves through a chain." },
-							{ "label": "Requirements", "path": "/docs/requirements", "text": "Go, Ignite CLI and the other tools on a development computer." },
-							{ "label": "Create a chain", "path": "/docs/create-a-chain", "text": "from the starter repository to a running local chain." },
-							{ "label": "Coins and tokens", "path": "/docs/coins-and-tokens", "text": "the native coin of a chain and additional tokens on it." },
-							{ "label": "Modules", "path": "/docs/modules", "text": "Cosmos SDK modules, framework modules and your own." },
-							{ "label": "Client SDK", "path": "/docs/client-sdk", "text": "how web, mobile and server applications connect to a chain." },
-							{ "label": "Local networks and testnets", "path": "/docs/local-development", "text": "one validator on your computer, several in Docker, and a public testnet." },
-							{ "label": "Testing", "path": "/docs/testing", "text": "keeper, application, network and upgrade tests." },
-							{ "label": "Maintenance and upgrades", "path": "/docs/upgrades", "text": "parameter changes, software upgrades and running nodes." },
-							{ "label": "Security", "path": "/docs/security", "text": "the principles every package and chain follows." },
-							{ "label": "IBC", "path": "/docs/ibc", "text": "interchain communication, planned after the first testnets." }
+							{
+								"label": "Architecture",
+								"path": "/docs/architecture",
+								"text": "the layers, what runs where, and how a transaction moves through a chain."
+							},
+							{
+								"label": "Requirements",
+								"path": "/docs/requirements",
+								"text": "Go, Ignite CLI and the other tools on a development computer."
+							},
+							{
+								"label": "Create a chain",
+								"path": "/docs/create-a-chain",
+								"text": "from the starter repository to a running local chain."
+							},
+							{
+								"label": "Coins and tokens",
+								"path": "/docs/coins-and-tokens",
+								"text": "the native coin of a chain and additional tokens on it."
+							},
+							{
+								"label": "Modules",
+								"path": "/docs/modules",
+								"text": "Cosmos SDK modules, framework modules and your own."
+							},
+							{
+								"label": "Client SDK",
+								"path": "/docs/client-sdk",
+								"text": "how web, mobile and server applications connect to a chain."
+							},
+							{
+								"label": "Local networks and testnets",
+								"path": "/docs/local-development",
+								"text": "one validator on your computer, several in Docker, and a public testnet."
+							},
+							{
+								"label": "Testing",
+								"path": "/docs/testing",
+								"text": "keeper, application, network and upgrade tests."
+							},
+							{
+								"label": "Maintenance and upgrades",
+								"path": "/docs/upgrades",
+								"text": "parameter changes, software upgrades and running nodes."
+							},
+							{
+								"label": "Security",
+								"path": "/docs/security",
+								"text": "the principles every package and chain follows."
+							},
+							{
+								"label": "IBC",
+								"path": "/docs/ibc",
+								"text": "interchain communication, planned after the first testnets."
+							}
 						]
 					},
 					{
@@ -41,12 +85,27 @@
 					},
 					{
 						"type": "table",
-						"head": ["Project", "What it provides"],
+						"head": [
+							"Project",
+							"What it provides"
+						],
 						"rows": [
-							["**Cosmos SDK**", "The application framework in Go: accounts, balances, staking, governance, upgrades and the module system."],
-							["**CometBFT**", "Consensus and networking: validators agree on blocks and replicate them."],
-							["**Ignite CLI**", "Scaffolding and a local development loop: create a chain, add modules, run it."],
-							["**Chain ITKP**", "Conventions, reusable modules, a chain spec, testing helpers, a TypeScript client and constructors, so every new chain starts from the same tested base."]
+							[
+								"**Cosmos SDK**",
+								"The application framework in Go: accounts, balances, staking, governance, upgrades and the module system."
+							],
+							[
+								"**CometBFT**",
+								"Consensus and networking: validators agree on blocks and replicate them."
+							],
+							[
+								"**Ignite CLI**",
+								"Scaffolding and a local development loop: create a chain, add modules, run it."
+							],
+							[
+								"**Chain ITKP**",
+								"Conventions, reusable modules, a chain spec, testing helpers, a TypeScript client and constructors, so every new chain starts from the same tested base."
+							]
 						]
 					}
 				]
@@ -72,7 +131,7 @@
 				"blocks": [
 					{
 						"type": "p",
-						"text": "The framework is being designed. Every package, constructor and chain on this site is **planned**: the pages describe what each will do, and names, commands and APIs may still change. The GitHub repositories exist but are still empty; nothing is published on npm or as a Go module. The first release covers `blockchain-core`, `blockchain-chain`, `blockchain-token`, `blockchain-testing`, `blockchain-client` and the Sovereign chain and dApp constructors. The [Development](/development) page has the roadmap."
+						"text": "The framework is being designed. Every package, constructor and chain on this site is **planned**: the pages describe what each will do, and names, commands and APIs may still change. The GitHub repositories exist but are still empty; nothing is published on npm or as a Go module. The first release covers `blockchain-core`, `blockchain-chain`, `blockchain-token`, `blockchain-testing`, `blockchain-client` and the Sovereign chain and dApp constructors. The framework roadmap is on [Contributing](/docs/contributing); the live backlog, with votes and requests, is on [Development](/development)."
 					}
 				]
 			},
@@ -122,7 +181,9 @@
 			{
 				"title": "Package dependencies",
 				"blocks": [
-					{ "type": "graph" },
+					{
+						"type": "graph"
+					},
 					{
 						"type": "p",
 						"text": "`blockchain-client` has no framework dependencies: it is generated from the modules' protobuf files and uses CosmJS."
@@ -218,12 +279,20 @@
 			{
 				"title": "Packages",
 				"blocks": [
-					{ "type": "packages" },
+					{
+						"type": "packages"
+					},
 					{
 						"type": "p",
 						"text": "Chain packages are added with `go get`, the client with `npm install`. For example, a chain's own module that uses tokens and its tests:"
 					},
-					{ "type": "install", "packages": ["blockchain-token", "blockchain-testing"] }
+					{
+						"type": "install",
+						"packages": [
+							"blockchain-token",
+							"blockchain-testing"
+						]
+					}
 				]
 			}
 		]
@@ -290,9 +359,21 @@
 					{
 						"type": "links",
 						"items": [
-							{ "label": "Coins and tokens", "path": "/docs/coins-and-tokens", "text": "create the first additional token." },
-							{ "label": "Modules", "path": "/docs/modules", "text": "add a module or write your own." },
-							{ "label": "Testing", "path": "/docs/testing", "text": "write tests before the first change." }
+							{
+								"label": "Coins and tokens",
+								"path": "/docs/coins-and-tokens",
+								"text": "create the first additional token."
+							},
+							{
+								"label": "Modules",
+								"path": "/docs/modules",
+								"text": "add a module or write your own."
+							},
+							{
+								"label": "Testing",
+								"path": "/docs/testing",
+								"text": "write tests before the first change."
+							}
 						]
 					}
 				]
@@ -347,13 +428,31 @@
 					},
 					{
 						"type": "table",
-						"head": ["Place", "Setting"],
+						"head": [
+							"Place",
+							"Setting"
+						],
 						"rows": [
-							["bank", "denom metadata: base, display, exponent, name and symbol"],
-							["staking", "`bond_denom`, the coin validators stake"],
-							["mint", "`mint_denom`, the coin inflation creates"],
-							["gov", "the denom of the minimum deposit for proposals"],
-							["app.toml", "`minimum-gas-prices`, the fees a node accepts"]
+							[
+								"bank",
+								"denom metadata: base, display, exponent, name and symbol"
+							],
+							[
+								"staking",
+								"`bond_denom`, the coin validators stake"
+							],
+							[
+								"mint",
+								"`mint_denom`, the coin inflation creates"
+							],
+							[
+								"gov",
+								"the denom of the minimum deposit for proposals"
+							],
+							[
+								"app.toml",
+								"`minimum-gas-prices`, the fees a node accepts"
+							]
 						]
 					}
 				]
@@ -380,11 +479,23 @@
 				"blocks": [
 					{
 						"type": "table",
-						"head": ["Way", "When"],
+						"head": [
+							"Way",
+							"When"
+						],
 						"rows": [
-							["`blockchain-token`", "Accounts create tokens with standard rules: admin, mint, burn, supply cap. The default."],
-							["A chain's own module that mints through the bank keeper", "The token follows rules only that chain has, such as minting when an on-chain event happens."],
-							["Smart contracts, such as CosmWasm CW20", "Not part of the framework. Contract tokens are not bank coins, so wallets and IBC treat them differently."]
+							[
+								"`blockchain-token`",
+								"Accounts create tokens with standard rules: admin, mint, burn, supply cap. The default."
+							],
+							[
+								"A chain's own module that mints through the bank keeper",
+								"The token follows rules only that chain has, such as minting when an on-chain event happens."
+							],
+							[
+								"Smart contracts, such as CosmWasm CW20",
+								"Not part of the framework. Contract tokens are not bank coins, so wallets and IBC treat them differently."
+							]
 						]
 					}
 				]
@@ -423,19 +534,55 @@
 				"blocks": [
 					{
 						"type": "table",
-						"head": ["Module", "What it does"],
+						"head": [
+							"Module",
+							"What it does"
+						],
 						"rows": [
-							["auth", "accounts, signatures and sequence numbers"],
-							["bank", "balances, transfers, supply and denom metadata"],
-							["staking", "validators, delegation and unbonding"],
-							["distribution", "fees and inflation paid to validators and delegators"],
-							["slashing", "penalties for downtime and double signing"],
-							["mint", "inflation of the native coin"],
-							["gov", "proposals and votes; the authority for parameter changes"],
-							["upgrade", "coordinated software upgrades"],
-							["consensus", "CometBFT parameters such as the block size, changed through governance"],
-							["authz", "one account allows another to send certain messages for it"],
-							["feegrant", "one account pays fees for another"]
+							[
+								"auth",
+								"accounts, signatures and sequence numbers"
+							],
+							[
+								"bank",
+								"balances, transfers, supply and denom metadata"
+							],
+							[
+								"staking",
+								"validators, delegation and unbonding"
+							],
+							[
+								"distribution",
+								"fees and inflation paid to validators and delegators"
+							],
+							[
+								"slashing",
+								"penalties for downtime and double signing"
+							],
+							[
+								"mint",
+								"inflation of the native coin"
+							],
+							[
+								"gov",
+								"proposals and votes; the authority for parameter changes"
+							],
+							[
+								"upgrade",
+								"coordinated software upgrades"
+							],
+							[
+								"consensus",
+								"CometBFT parameters such as the block size, changed through governance"
+							],
+							[
+								"authz",
+								"one account allows another to send certain messages for it"
+							],
+							[
+								"feegrant",
+								"one account pays fees for another"
+							]
 						]
 					},
 					{
@@ -505,11 +652,27 @@
 				"blocks": [
 					{
 						"type": "table",
-						"head": ["Endpoint", "Default port", "Used for"],
+						"head": [
+							"Endpoint",
+							"Default port",
+							"Used for"
+						],
 						"rows": [
-							["CometBFT RPC", "26657", "broadcasting transactions, blocks, status, event subscriptions"],
-							["REST API", "1317", "module queries over HTTP, generated from protobuf"],
-							["gRPC", "9090", "module queries for servers and other services"]
+							[
+								"CometBFT RPC",
+								"26657",
+								"broadcasting transactions, blocks, status, event subscriptions"
+							],
+							[
+								"REST API",
+								"1317",
+								"module queries over HTTP, generated from protobuf"
+							],
+							[
+								"gRPC",
+								"9090",
+								"module queries for servers and other services"
+							]
 						]
 					},
 					{
@@ -521,7 +684,12 @@
 			{
 				"title": "Connect with blockchain-client",
 				"blocks": [
-					{ "type": "install", "packages": ["blockchain-client"] },
+					{
+						"type": "install",
+						"packages": [
+							"blockchain-client"
+						]
+					},
 					{
 						"type": "code",
 						"code": "import { createChainClient } from '@itkamianets/blockchain-client';\n\nconst client = await createChainClient({ rpc: 'http://localhost:26657', chain: chainInfo });\n\nconst balances = await client.balances('demo1...');\n// [{ denom: 'udemo', amount: '1000000', display: '1 demo' }, ...]"
@@ -625,13 +793,37 @@
 				"blocks": [
 					{
 						"type": "table",
-						"head": ["Level", "What it checks", "Tool"],
+						"head": [
+							"Level",
+							"What it checks",
+							"Tool"
+						],
 						"rows": [
-							["Keeper", "one module's rules, such as the supply cap", "`blockchain-testing` keeper fixtures"],
-							["Application", "messages through the whole app, fees, events, genesis", "`NewApp` from the chain spec"],
-							["Network", "several validators, CLI, RPC and gRPC", "in-process networks"],
-							["Upgrade", "the migration from the old version to the new one", "`UpgradeTest`"],
-							["Simulation", "random messages over many blocks, to find broken invariants", "the Cosmos SDK simulation framework"]
+							[
+								"Keeper",
+								"one module's rules, such as the supply cap",
+								"`blockchain-testing` keeper fixtures"
+							],
+							[
+								"Application",
+								"messages through the whole app, fees, events, genesis",
+								"`NewApp` from the chain spec"
+							],
+							[
+								"Network",
+								"several validators, CLI, RPC and gRPC",
+								"in-process networks"
+							],
+							[
+								"Upgrade",
+								"the migration from the old version to the new one",
+								"`UpgradeTest`"
+							],
+							[
+								"Simulation",
+								"random messages over many blocks, to find broken invariants",
+								"the Cosmos SDK simulation framework"
+							]
 						]
 					}
 				]
@@ -837,9 +1029,9 @@
 			}
 		]
 	},
-	"development": {
-		"title": "Development",
-		"lead": "How Chain ITKP is built in the open: licenses, repositories, contributions, versions and the roadmap.",
+	"contributing": {
+		"title": "Contributing",
+		"lead": "How Chain ITKP is built in the open: licenses, repositories, contributions, versions, testing and the framework roadmap.",
 		"sections": [
 			{
 				"title": "Open source",
@@ -948,12 +1140,19 @@
 							{
 								"title": "More modules",
 								"status": "planned",
-								"items": ["blockchain-rewards", "blockchain-identity", "More governance tooling when chains need it"]
+								"items": [
+									"blockchain-rewards",
+									"blockchain-identity",
+									"More governance tooling when chains need it"
+								]
 							},
 							{
 								"title": "Interchain",
 								"status": "planned",
-								"items": ["blockchain-ibc", "A transfer channel between the UAG and wCoin testnets"]
+								"items": [
+									"blockchain-ibc",
+									"A transfer channel between the UAG and wCoin testnets"
+								]
 							}
 						]
 					}

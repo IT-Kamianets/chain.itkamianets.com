@@ -66,7 +66,8 @@ npm run build      # validate, generate packages.md, prerender, write the sitema
 Content lives in data files:
 
 - `src/data/catalog/packages.json`, `constructors.json`, `chains.json`: the catalog
-- `src/data/docs/docs.json`: the docs pages and the Development page
+- `src/data/docs/docs.json`: the docs pages, including Contributing
+- `src/app/feature/development/`: the Development page, a live view of the shared Web Art Work backlog in Firestore, `blockchain` category only
 - `src/data/company/company.json`: site name and Ukrainian SEO
 - `src/i18n/ua.json`: Ukrainian translations, keyed by the English text
 

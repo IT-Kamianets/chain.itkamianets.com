@@ -21,7 +21,8 @@ Also called Chain ITKP.
 - [Maintenance and upgrades](https://chain.itkamianets.com/docs/upgrades): governance parameter changes, x/upgrade, Cosmovisor, migrations.
 - [Security](https://chain.itkamianets.com/docs/security): keys, authority, deterministic code, before a mainnet.
 - [IBC](https://chain.itkamianets.com/docs/ibc): planned after the first testnets.
-- [Development](https://chain.itkamianets.com/development): MIT, repositories, contributing, versions, testing requirements, roadmap.
+- [Contributing](https://chain.itkamianets.com/docs/contributing): MIT, repositories, contributing, versions, testing requirements, framework roadmap.
+- [Development](https://chain.itkamianets.com/development): the live backlog, with roadmaps, packages and the weekly plan; visitors vote and send requests.
 
 ## Related
 

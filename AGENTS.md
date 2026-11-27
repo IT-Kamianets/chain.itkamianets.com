@@ -17,7 +17,7 @@ APIs must be imported from `@wawjs/ngx-default`.
 - Local app source: `src/`
 - App-owned company profile: `src/data/company/company.json` and `src/app/feature/company/`
 - Catalog and docs data: `src/data/catalog/` (packages, constructors, chains) and
-  `src/data/docs/docs.json` (the documentation pages and the Development page; the page list is
+  `src/data/docs/docs.json` (the documentation pages, including Contributing; the page list is
   `src/app/feature/docs/docs-pages.ts`)
 - Reusable package: `@wawjs/ngx-default`
 - Package guidance: `node_modules/@wawjs/ngx-default/ai/` (in the source workspace only:

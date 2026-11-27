@@ -12,7 +12,8 @@ export const DOCS_PAGES = [
 	{ label: 'Maintenance and upgrades', path: '/docs/upgrades', page: 'upgrades' },
 	{ label: 'Security', path: '/docs/security', page: 'security' },
 	{ label: 'IBC', path: '/docs/ibc', page: 'ibc' },
+	{ label: 'Contributing', path: '/docs/contributing', page: 'contributing' },
 ] as const;
 
-/** A page of `src/data/docs/docs.json`: the documentation pages and the Development page. */
-export type DocsPage = (typeof DOCS_PAGES)[number]['page'] | 'development';
+/** A page of `src/data/docs/docs.json`. */
+export type DocsPage = (typeof DOCS_PAGES)[number]['page'];
