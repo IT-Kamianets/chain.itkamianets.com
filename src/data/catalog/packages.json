@@ -246,7 +246,7 @@
 		"dependencies": [
 			"blockchain-core"
 		],
-		"version": "0.1.1",
+		"version": "0.1.2",
 		"license": "MIT",
 		"moduleId": "github.com/IT-Kamianets/blockchain-testing",
 		"requirements": [
@@ -255,9 +255,9 @@
 		],
 		"usage": "Use it from Go tests in a module or chain repository. chaintest.NewApp builds an in-memory app with the real auth and bank keepers and the modules under test, optionally from chain.yaml; Deliver runs messages and returns their events. GenesisRoundTrip checks export and import, RehearseUpgrade runs a blockchain-core upgrade registry through x/upgrade, and Network starts validators in the test process.",
 		"current": [
-			"v0.1.1 on Cosmos SDK v0.55",
+			"v0.1.2 on Cosmos SDK v0.55",
 			"In-memory app, chain spec, genesis round trip, upgrade rehearsal and in-process networks",
-			"Used by the tests of blockchain-token and blockchain-identity"
+			"Used by the tests of blockchain-token, blockchain-identity and blockchain-rewards"
 		],
 		"features": [
 			"Application tests: the real auth and bank keepers with the modules under test, funded accounts, messages with their events, gRPC queries.",
@@ -393,39 +393,46 @@
 		"slug": "blockchain-rewards",
 		"name": "blockchain-rewards",
 		"group": "Modules",
-		"status": "planned",
+		"status": "released",
 		"milestone": "Later",
 		"language": "go",
 		"summary": "Reusable reward programs: pools funded with any coin or token and paid out to recipients by rules, on a schedule.",
-		"purpose": "Staking rewards already come from the Cosmos SDK distribution module, and blockchain-rewards does not touch them. It is for application rewards: paying users for activity, liquidity or participation from a funded pool. Each program has a budget, a schedule and a rule for who receives how much, and pays through the bank module. It is outside the first release, and its design starts when UAG or wCoin needs it.",
+		"purpose": "Staking rewards already come from the Cosmos SDK distribution module, and blockchain-rewards does not touch them. It is for application rewards: paying users for activity, liquidity or participation from a funded budget. Each program has a budget, a schedule and weights that decide who receives how much, and pays through the bank module.",
 		"buildsOn": [
 			"Cosmos SDK x/bank and module accounts",
-			"Epoch hooks for scheduled payouts, where the Cosmos SDK version provides them"
+			"The end blocker and the block time for the schedule"
 		],
 		"dependencies": [
 			"blockchain-core"
 		],
-		"version": "",
+		"version": "0.1.0",
 		"license": "MIT",
 		"moduleId": "github.com/IT-Kamianets/blockchain-rewards",
 		"requirements": [
-			"A Cosmos SDK chain built with blockchain-core"
+			"Cosmos SDK v0.55 and blockchain-core v0.2.0"
 		],
-		"usage": "Planned: an authority creates a reward program with a budget and a schedule, funds its pool, and other modules or an off-chain service report the weights that decide each payout.",
-		"current": [],
+		"usage": "An account creates a program with a budget, an amount per payout, a start, an end and an interval; the budget moves into the module account. The reporter, or another module through Keeper.SetWeights, reports the weights. The end blocker pays each due program in proportion to the weights, and the rest of the budget returns to the creator when the program ends.",
+		"current": [
+			"v0.1.0 on Cosmos SDK v0.55",
+			"Programs, weighted scheduled payouts, refunds, keeper interface for other modules",
+			"Tested over many blocks with the real bank module, and on an in-process network"
+		],
 		"features": [
 			"Reward programs with a budget, a start, an end and a payout interval.",
-			"Pools in the native coin or in tokens from blockchain-token.",
-			"Weights reported by another module through a keeper interface, or by an allowed account.",
-			"Unspent budget returned to the funder when a program ends."
+			"Budgets in the native coin or in tokens from blockchain-token.",
+			"Weights reported by an account or by another module through Keeper.SetWeights.",
+			"Payouts in the end blocker, in proportion to the weights; rounding dust stays in the budget.",
+			"Unspent budget returned to the creator when a program ends or is cancelled."
 		],
 		"examples": [
-			"A chain rewards the most active applications each week from a community budget."
+			"A chain rewards the most active applications each week from a community budget.",
+			"A module counts on-chain activity and reports it as weights every day."
 		],
 		"roadmap": [
-			"Requirements from UAG and wCoin",
-			"Design review",
-			"Module, tests and client helpers"
+			"Programs, weights and scheduled payouts (v0.1.0)",
+			"TypeScript helpers in blockchain-client",
+			"Payouts on x/epochs where a chain uses it",
+			"Requirements from the first chains"
 		],
 		"related": [
 			"blockchain-token",
@@ -433,15 +440,27 @@
 		],
 		"api": [
 			{
-				"name": "MsgCreateProgram{authority, budget, schedule}",
-				"text": "Planned: creates a reward program with its pool."
+				"name": "MsgCreateProgram{creator, name, reporter, budget, amount_per_payout, start_time, end_time, interval}",
+				"text": "Creates a program and moves its budget to the module."
 			},
 			{
-				"name": "MsgReportWeights{reporter, program, weights}",
-				"text": "Planned: sets who receives how much in the next payout."
+				"name": "MsgReportWeights{reporter, program_id, weights}",
+				"text": "Replaces who receives which share of the next payouts."
+			},
+			{
+				"name": "MsgFundProgram, MsgCancelProgram",
+				"text": "Add to the budget, or end the program and get the rest back."
+			},
+			{
+				"name": "keeper.SetWeights(ctx, programID, weights)",
+				"text": "The same report from another module."
+			},
+			{
+				"name": "Query/Program, Query/Programs, Query/Weights",
+				"text": "Programs with their remaining budget and schedule, and their weights."
 			}
 		],
-		"example": ""
+		"example": "demod tx rewards create-program \"weekly activity\" 1000000udemo 10000udemo \\\n  2027-01-01T00:00:00Z 2027-12-31T00:00:00Z 604800s --from alice\n\ndemod tx rewards report-weights 1 '[{\"address\":\"demo1bob...\",\"weight\":\"3\"},{\"address\":\"demo1carol...\",\"weight\":\"1\"}]' --from alice\ndemod query rewards program 1"
 	},
 	{
 		"slug": "blockchain-identity",

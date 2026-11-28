@@ -300,34 +300,46 @@ Reusable reward programs: pools funded with any coin or token and paid out to re
 | | |
 |---|---|
 | Go module | `github.com/IT-Kamianets/blockchain-rewards` |
-| Status | planned, after the first release |
+| Status | v0.1.0, after the first release |
 | Depends on | [`blockchain-core`](#blockchain-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/blockchain-rewards |
 | Page | https://chain.itkamianets.com/packages/blockchain-rewards |
 
-**Purpose.** Staking rewards already come from the Cosmos SDK distribution module, and blockchain-rewards does not touch them. It is for application rewards: paying users for activity, liquidity or participation from a funded pool. Each program has a budget, a schedule and a rule for who receives how much, and pays through the bank module. It is outside the first release, and its design starts when UAG or wCoin needs it.
+**Purpose.** Staking rewards already come from the Cosmos SDK distribution module, and blockchain-rewards does not touch them. It is for application rewards: paying users for activity, liquidity or participation from a funded budget. Each program has a budget, a schedule and weights that decide who receives how much, and pays through the bank module.
 
 **Builds on:**
 
 - Cosmos SDK x/bank and module accounts
-- Epoch hooks for scheduled payouts, where the Cosmos SDK version provides them
+- The end blocker and the block time for the schedule
 
-**Usage.** Planned: an authority creates a reward program with a budget and a schedule, funds its pool, and other modules or an off-chain service report the weights that decide each payout.
+**Usage.** An account creates a program with a budget, an amount per payout, a start, an end and an interval; the budget moves into the module account. The reporter, or another module through Keeper.SetWeights, reports the weights. The end blocker pays each due program in proportion to the weights, and the rest of the budget returns to the creator when the program ends.
 
-**Will include:**
+**Includes:**
 
-- Reward programs with a budget, a start, an end and a payout interval.
-- Pools in the native coin or in tokens from blockchain-token.
-- Weights reported by another module through a keeper interface, or by an allowed account.
-- Unspent budget returned to the funder when a program ends.
+- v0.1.0 on Cosmos SDK v0.55
+- Programs, weighted scheduled payouts, refunds, keeper interface for other modules
+- Tested over many blocks with the real bank module, and on an in-process network
 
-**API (planned names):**
+**API:**
 
 | Member | What it does |
 |---|---|
-| `MsgCreateProgram{authority, budget, schedule}` | Planned: creates a reward program with its pool. |
-| `MsgReportWeights{reporter, program, weights}` | Planned: sets who receives how much in the next payout. |
+| `MsgCreateProgram{creator, name, reporter, budget, amount_per_payout, start_time, end_time, interval}` | Creates a program and moves its budget to the module. |
+| `MsgReportWeights{reporter, program_id, weights}` | Replaces who receives which share of the next payouts. |
+| `MsgFundProgram, MsgCancelProgram` | Add to the budget, or end the program and get the rest back. |
+| `keeper.SetWeights(ctx, programID, weights)` | The same report from another module. |
+| `Query/Program, Query/Programs, Query/Weights` | Programs with their remaining budget and schedule, and their weights. |
+
+**Example:**
+
+```go
+demod tx rewards create-program "weekly activity" 1000000udemo 10000udemo \
+  2027-01-01T00:00:00Z 2027-12-31T00:00:00Z 604800s --from alice
+
+demod tx rewards report-weights 1 '[{"address":"demo1bob...","weight":"3"},{"address":"demo1carol...","weight":"1"}]' --from alice
+demod query rewards program 1
+```
 
 **Install:**
 
@@ -337,7 +349,7 @@ go get github.com/IT-Kamianets/blockchain-rewards@latest
 
 Requirements:
 
-- A Cosmos SDK chain built with blockchain-core
+- Cosmos SDK v0.55 and blockchain-core v0.2.0
 
 ### blockchain-identity
 
@@ -536,7 +548,7 @@ Testing for chains and modules: keeper fixtures, in-process test networks, funde
 | | |
 |---|---|
 | Go module | `github.com/IT-Kamianets/blockchain-testing` |
-| Status | v0.1.1, first release |
+| Status | v0.1.2, first release |
 | Depends on | [`blockchain-core`](#blockchain-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/blockchain-testing |
@@ -553,9 +565,9 @@ Testing for chains and modules: keeper fixtures, in-process test networks, funde
 
 **Includes:**
 
-- v0.1.1 on Cosmos SDK v0.55
+- v0.1.2 on Cosmos SDK v0.55
 - In-memory app, chain spec, genesis round trip, upgrade rehearsal and in-process networks
-- Used by the tests of blockchain-token and blockchain-identity
+- Used by the tests of blockchain-token, blockchain-identity and blockchain-rewards
 
 **API:**
 
