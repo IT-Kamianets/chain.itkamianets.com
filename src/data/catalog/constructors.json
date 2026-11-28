@@ -96,9 +96,9 @@
 		"steps": [
 			"Clone the starter repository under your chain's name and follow its AGENTS.md.",
 			"Rename the module path and the binary, then set the chain ID, address prefix and native coin in chain.yaml.",
-			"Write config.yml with blockchain-chain ignite and start the local chain with ignite chain serve.",
+			"Write config.yml with blockchain-chain ignite and start the local chain with ignite cosmos chain serve.",
 			"Create a test token with blockchain-token and run the tests.",
-			"Fill in the website in docs/ and prepare a testnet genesis with blockchain-chain genesis when the parameters are reviewed.",
+			"Fill in the website in docs/ and write the testnet config with blockchain-chain ignite --network testnet when the parameters are reviewed.",
 			"Tag a version: CI builds the binaries, and validators run them with the kit in deploy/."
 		],
 		"externalPackages": []

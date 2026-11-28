@@ -37,8 +37,10 @@ APIs must be imported from `@wawjs/ngx-default`.
   (`blockchain-chain`, `blockchain-testing`), clients (`blockchain-client`), constructors
   (`blockchain-constructor-*` starter repositories), chains (`<chain>-*`, outside the catalog).
   UAG and wCoin are the first chains; they are separate products, not framework packages.
-- Status: everything is planned. Nothing is published: no repositories, Go modules, npm packages or
-  releases. Keep planned, existing and conceptual clearly apart; never invent versions or releases.
+- Status: `blockchain-core` and `blockchain-chain` are released (v0.2.0, Cosmos SDK v0.55; catalog
+  `status: released` with their real API). Everything else is planned: no code, Go modules, npm
+  packages or releases yet. Keep planned, existing and conceptual clearly apart; never invent
+  versions or releases. When a package ships, copy its API from its repository README.
 - A chain's own parameters (coin name, supply, validators) are open decisions of that chain. Code
   samples use the neutral `demo` chain (`demod`, `udemo`).
 - Each package has a `milestone`: `MVP` (first release) or `Later` (rewards, identity, IBC).

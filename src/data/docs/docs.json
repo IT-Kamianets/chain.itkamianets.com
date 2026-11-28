@@ -131,7 +131,7 @@
 				"blocks": [
 					{
 						"type": "p",
-						"text": "The framework is being designed. Every package, constructor and chain on this site is **planned**: the pages describe what each will do, and names, commands and APIs may still change. The GitHub repositories exist but are still empty; nothing is published on npm or as a Go module. The first release covers `blockchain-core`, `blockchain-chain`, `blockchain-token`, `blockchain-testing`, `blockchain-client` and the Sovereign chain and dApp constructors. The framework roadmap is on [Contributing](/docs/contributing); the live backlog, with votes and requests, is on [Development](/development)."
+						"text": "The framework is being built. `blockchain-core` and `blockchain-chain` are **released** (v0.2.0, on Cosmos SDK v0.55); every other package, the constructors and the chains are still **planned**: their pages describe what each will do, and names, commands and APIs may still change. The first release covers `blockchain-core`, `blockchain-chain`, `blockchain-token`, `blockchain-testing`, `blockchain-client` and the Sovereign chain and dApp constructors. The framework roadmap is on [Contributing](/docs/contributing); the live backlog, with votes and requests, is on [Development](/development)."
 					}
 				]
 			},
@@ -240,17 +240,75 @@
 					{
 						"type": "ul",
 						"items": [
-							"**Go** 1.23 or later. The exact minimum follows the Cosmos SDK release pinned in `blockchain-core`.",
-							"**Ignite CLI** for scaffolding and the local chain.",
+							"**Go** 1.27, the version `blockchain-core` is tested with.",
+							"**Ignite CLI** v30 for scaffolding and the local chain.",
 							"**Git** and **make**.",
 							"**buf** for protobuf linting and code generation.",
 							"**Docker**, only for the multi-validator local network.",
-							"**Node.js 24 LTS**, only for applications that use `blockchain-client`."
+							"**Node.js 26 LTS**, only for applications that use `blockchain-client`."
 						]
 					},
 					{
 						"type": "p",
-						"text": "On Windows, use WSL 2 with Ubuntu: Ignite CLI and most Cosmos SDK tooling target Linux and macOS."
+						"text": "On Windows, use WSL 2 with Ubuntu 24.04: Ignite CLI and most Cosmos SDK tooling target Linux and macOS."
+					}
+				]
+			},
+			{
+				"title": "Target versions",
+				"blocks": [
+					{
+						"type": "p",
+						"text": "The framework targets the newest stable line of every dependency. `blockchain-core` pins the exact releases in its [compatibility table](https://github.com/IT-Kamianets/blockchain-core#supported-versions), also available in Go as `compat.Matrix`."
+					},
+					{
+						"type": "table",
+						"head": [
+							"Tool",
+							"Version"
+						],
+						"rows": [
+							[
+								"**Cosmos SDK**",
+								"v0.55"
+							],
+							[
+								"**CometBFT**",
+								"v0.40"
+							],
+							[
+								"**Ignite CLI**",
+								"v30, the first line that scaffolds Cosmos SDK v0.55"
+							],
+							[
+								"**Go**",
+								"1.27"
+							],
+							[
+								"**buf**",
+								"1.75 or later"
+							],
+							[
+								"**Cosmovisor**",
+								"v1.7"
+							],
+							[
+								"**CosmJS**",
+								"0.39"
+							],
+							[
+								"**Node.js**",
+								"26 LTS"
+							]
+						]
+					},
+					{
+						"type": "p",
+						"text": "Ignite CLI v30 is still a release candidate. Ignite v29 is the last stable line, but it scaffolds Cosmos SDK v0.53, so the framework skips it."
+					},
+					{
+						"type": "p",
+						"text": "In Ignite CLI v30 the Cosmos SDK commands live under `ignite cosmos`, such as `ignite cosmos scaffold chain` and `ignite cosmos chain serve`. The plain `ignite scaffold` and `ignite chain` commands are for gno.land smart contracts."
 					}
 				]
 			},
@@ -259,7 +317,7 @@
 				"blocks": [
 					{
 						"type": "code",
-						"code": "curl https://get.ignite.com/cli! | bash\nignite version\ngo version"
+						"code": "curl https://get.ignite.com/cli@v30.0.0-rc.2! | bash\nignite version\ngo version"
 					},
 					{
 						"type": "p",
@@ -323,11 +381,11 @@
 					},
 					{
 						"type": "code",
-						"code": "name: Demo\nchain_id: demo-local-1\naddress_prefix: demo\nnative_coin:\n  base: udemo\n  display: demo\n  exponent: 6\naccounts:\n  - name: alice\n    coins: 1000000000udemo\n  - name: bob\n    coins: 500000000udemo\nvalidators:\n  - name: alice\n    bonded: 100000000udemo\nnetworks:\n  local:\n    gov:\n      voting_period: 60s"
+						"code": "version: 1\n\nchain:\n  id: demo-local-1\n  name: Demo Chain\n  prefix: demo\n\ncoin:\n  name: Demo Coin\n  symbol: DEMO\n  display: demo\n  exponent: 6\n\naccounts:\n  - name: alice\n    balance: \"1000000\"\n  - name: bob\n    balance: \"500000\"\nvalidators:\n  - name: alice\n    bonded: \"100000\"\n\nmodules:\n  staking:\n    unbonding_time: 1814400s"
 					},
 					{
 						"type": "p",
-						"text": "Pick the chain ID with a network suffix and a version number, such as `demo-testnet-1`. The address prefix becomes the start of every address, such as `demo1...`, and cannot be changed after launch."
+						"text": "Balances are in display units: `\"1000000\"` is one million DEMO, stored as `udemo`. Pick the chain ID with a network suffix and a version number, such as `demo-testnet-1`. The address prefix becomes the start of every address, such as `demo1...`, and cannot be changed after launch. The full format is in the [blockchain-chain README](https://github.com/IT-Kamianets/blockchain-chain#chainyaml)."
 					}
 				]
 			},
@@ -336,11 +394,11 @@
 				"blocks": [
 					{
 						"type": "code",
-						"code": "blockchain-chain validate\nblockchain-chain ignite --network local\nignite chain serve"
+						"code": "blockchain-chain validate\nblockchain-chain ignite --network local\nignite cosmos chain serve"
 					},
 					{
 						"type": "p",
-						"text": "`ignite chain serve` builds the binary, writes a fresh genesis from `config.yml`, starts one validator and rebuilds when the code changes."
+						"text": "`ignite cosmos chain serve` builds the binary, writes a fresh genesis from `config.yml`, starts one validator and rebuilds when the code changes."
 					}
 				]
 			},
@@ -387,7 +445,7 @@
 					},
 					{
 						"type": "code",
-						"code": "ignite scaffold chain github.com/<you>/demo --address-prefix demo\ncd demo\nignite chain serve"
+						"code": "ignite cosmos scaffold chain github.com/<you>/demo --address-prefix demo\ncd demo\nignite cosmos chain serve"
 					},
 					{
 						"type": "p",
@@ -618,7 +676,7 @@
 					},
 					{
 						"type": "code",
-						"code": "ignite scaffold module loyalty\nignite scaffold message redeem amount:coin --module loyalty"
+						"code": "ignite cosmos scaffold module loyalty\nignite cosmos scaffold message redeem amount:coin --module loyalty"
 					},
 					{
 						"type": "ul",
@@ -746,7 +804,7 @@
 				"blocks": [
 					{
 						"type": "code",
-						"code": "blockchain-chain ignite --network local\nignite chain serve\nignite chain serve --reset-once"
+						"code": "blockchain-chain ignite --network local\nignite cosmos chain serve\nignite cosmos chain serve --reset-once"
 					},
 					{
 						"type": "p",
@@ -770,7 +828,7 @@
 						"type": "ol",
 						"items": [
 							"Review the testnet values in `chain.yaml`: chain ID, accounts, voting periods, staking parameters.",
-							"Write the genesis file with `blockchain-chain genesis --network testnet`.",
+							"Write the testnet config with `blockchain-chain ignite --network testnet` and create the genesis from it with `ignite cosmos chain init --config config.testnet.yml`.",
 							"Each validator creates its key and a genesis transaction with `demod genesis gentx`; the coordinator adds them with `demod genesis collect-gentxs` and publishes the final genesis.",
 							"Validators start their nodes with the published genesis, seed nodes and persistent peers.",
 							"Open the RPC, REST and gRPC endpoints, a faucet and an explorer for developers."
@@ -1051,7 +1109,7 @@
 							"One repository per package, named after it, such as `blockchain-token`.",
 							"One repository per constructor: `blockchain-constructor-<kind>`.",
 							"Each chain has its own repositories, named `<chain>-<part>`. Chains are separate products and are not part of the framework.",
-							"Everything lives in the [IT-Kamianets GitHub organization](https://github.com/IT-Kamianets). None of these repositories is published yet."
+							"Everything lives in the [IT-Kamianets GitHub organization](https://github.com/IT-Kamianets). `blockchain-core` and `blockchain-chain` have releases; the other repositories are still empty."
 						]
 					}
 				]

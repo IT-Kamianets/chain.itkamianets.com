@@ -167,7 +167,7 @@ Shared conventions for every chain and module: address prefixes, native coin met
 | | |
 |---|---|
 | Go module | `github.com/IT-Kamianets/blockchain-core` |
-| Status | planned, first release |
+| Status | v0.2.0, first release |
 | Depends on | nothing in the framework |
 | Used by | [`blockchain-chain`](#blockchain-chain), [`blockchain-token`](#blockchain-token), [`blockchain-testing`](#blockchain-testing), [`blockchain-rewards`](#blockchain-rewards), [`blockchain-identity`](#blockchain-identity), [`blockchain-ibc`](#blockchain-ibc) |
 | Repository | https://github.com/IT-Kamianets/blockchain-core |
@@ -180,34 +180,40 @@ Shared conventions for every chain and module: address prefixes, native coin met
 - Cosmos SDK: app wiring, the bank module's denom metadata, x/upgrade
 - Protobuf and buf for module interfaces
 
-**Usage.** Import it in the chain's app package. Call SetAddressPrefixes once at startup, describe the native coin with NativeCoin to get consistent bank metadata, and register upgrade handlers through RegisterUpgrade. Framework modules use the same helpers, so a module never guesses the chain's denom or prefix.
+**Usage.** Import the packages you need in the chain or module code: address for the prefix, coin for the native coin, denom for token names, conventions for module names and events, upgrade for the upgrade registry and compat for the supported versions. Framework modules use the same packages, so a module never guesses the chain's denom or prefix. The program that is built needs the replace block from the README.
 
-**Will include:**
+**Includes:**
 
-- Address prefixes: one call sets the account, validator and consensus Bech32 prefixes.
-- Native coin: base denom, display denom and exponent in one place, converted to bank denom metadata and used for amounts.
-- Upgrades: a small registry of named upgrade handlers and store changes for x/upgrade.
-- Module conventions: x/<name> layout, protobuf package itkamianets.<name>.v1, the governance module as the default authority.
-- Compatibility table: the Cosmos SDK, CometBFT and Ignite CLI versions each release is tested with.
+- v0.2.0 on Cosmos SDK v0.55, CometBFT v0.40, ibc-go v11.2 and Go 1.27
+- address, coin, denom, conventions, upgrade and compat packages
+- Unit tests with the race detector, 96 to 100% coverage
 
-**API (planned names):**
+**API:**
 
 | Member | What it does |
 |---|---|
-| `SetAddressPrefixes(prefix string)` | Sets the account, validator and consensus Bech32 prefixes from one value, such as demo. |
-| `NativeCoin{Base, Display, Exponent}` | Describes the native coin; Metadata() returns the bank denom metadata and Parse("1.5") returns the amount in base units. |
-| `RegisterUpgrade(app, Upgrade{Name, Handler, StoreUpgrades})` | Registers a named software upgrade with x/upgrade, with its migrations and store changes. |
-| `DefaultAuthority()` | Returns the governance module account address, the default authority for parameter changes. |
+| `address.Prefix("demo")` | The account prefix. Validate checks it, Apply sets all six bech32 prefixes in the SDK config, Check validates an address and Convert moves an address to another prefix. |
+| `coin.New(name, symbol, display, exponent)` | Describes the native coin and derives the base denom, such as udemo. ToBase and ToDisplay convert amounts without rounding; Bank returns the bank denom metadata. |
+| `denom.Factory(creator, subdenom)` | Names a token created by a user: factory/<creator>/<subdenom>. Parse splits it again. |
+| `conventions` | Module name rules, event type names, shared attribute keys and GovAuthority, the default authority for parameter changes. |
+| `upgrade.NewRegistry()` | The software upgrades of a chain: Add or MustAdd an upgrade, Register installs the handlers on x/upgrade, StoreLoader returns the loader for store changes. |
+| `compat.Check(component, version)` | Tells whether a Cosmos SDK, CometBFT, ibc-go, Ignite or Go version is on the supported line. compat.Matrix is the whole table. |
 
 **Example:**
 
 ```go
-import core "github.com/IT-Kamianets/blockchain-core"
+import (
+	"github.com/IT-Kamianets/blockchain-core/address"
+	"github.com/IT-Kamianets/blockchain-core/coin"
+	sdk "github.com/cosmos/cosmos-sdk/types"
+)
 
-var Coin = core.NativeCoin{Base: "udemo", Display: "demo", Exponent: 6}
+var Coin, _ = coin.New("Demo Coin", "DEMO", "demo", 6) // base denom udemo
 
 func init() {
-	core.SetAddressPrefixes("demo")
+	if err := address.Prefix("demo").Apply(sdk.GetConfig()); err != nil {
+		panic(err)
+	}
 }
 ```
 
@@ -219,8 +225,8 @@ go get github.com/IT-Kamianets/blockchain-core@latest
 
 Requirements:
 
-- Go 1.23 or later; the exact minimum follows the pinned Cosmos SDK release
-- A Cosmos SDK application, usually created by a constructor
+- Go 1.27
+- Cosmos SDK v0.55; v0.1.0 is the release for Cosmos SDK v0.53
 
 ## Modules
 
@@ -433,7 +439,7 @@ Chain creation and configuration: one chain spec file for the chain ID, address 
 | | |
 |---|---|
 | Go module | `github.com/IT-Kamianets/blockchain-chain` |
-| Status | planned, first release |
+| Status | v0.2.0, first release |
 | Depends on | [`blockchain-core`](#blockchain-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/blockchain-chain |
@@ -446,43 +452,59 @@ Chain creation and configuration: one chain spec file for the chain ID, address 
 - Ignite CLI: scaffolding, config.yml and chain serve
 - Cosmos SDK genesis of the auth, bank, staking, mint and gov modules
 
-**Usage.** Describe the chain in chain.yaml at the root of its repository. Run blockchain-chain validate in CI, blockchain-chain ignite to write config.yml for local development, and blockchain-chain genesis to apply the spec to a genesis file for a testnet or mainnet launch.
+**Usage.** Describe the chain in chain.yaml at the root of its repository. Run blockchain-chain validate in CI and blockchain-chain ignite to write config.yml and the Go constants in app/chainspec. The CLI is downloaded from the GitHub releases for Linux, macOS and Windows; go get adds the spec, ignite and gen packages to your own tools.
 
-**Will include:**
+**Includes:**
 
-- One chain spec: chain ID, name, address prefix, native coin, genesis accounts, development validators and module parameters.
-- Validation: the native denom is the same in bank metadata, staking, mint and gov; amounts and addresses are well formed.
-- Network profiles: local, testnet and mainnet values in the same file, such as a short governance voting period only for local.
-- Writes the Ignite config.yml for local development.
-- Applies the spec to a genesis file, so a launch genesis is reproducible.
+- v0.2.0 on blockchain-core v0.2.0 and Cosmos SDK v0.55
+- validate, ignite and version commands
+- Binaries for Linux, macOS and Windows on amd64 and arm64, with checksums
+- Checked against a chain scaffolded by Ignite v30: it builds, starts and produces blocks
 
-**API (planned names):**
+**API:**
 
 | Member | What it does |
 |---|---|
-| `blockchain-chain validate` | Checks chain.yaml and exits with an error that names the field to fix. |
-| `blockchain-chain ignite --network local` | Writes the Ignite config.yml: accounts, validators and genesis overrides from the spec. |
-| `blockchain-chain genesis --network testnet genesis.json` | Applies the spec to an exported genesis file: denom metadata, module parameters and accounts. |
-| `chainspec.Load(path)` | Reads a chain spec in Go, for tests and custom tools. |
+| `blockchain-chain validate` | Checks chain.yaml and every network in it, and reports every problem at once with the field to fix. |
+| `blockchain-chain ignite --network local` | Writes the Ignite config.yml (accounts, validators, coin metadata, module parameters) and app/chainspec/chainspec.go. It never overwrites a file it did not generate unless you pass -force. |
+| `blockchain-chain version` | Prints the version. |
+| `spec.Load(path), ignite.Build(r), gen.Constants(r, pkg)` | The same steps in Go, for tests and custom tools. |
 
 **Example:**
 
 ```yaml
-# chain.yaml (planned format)
-name: Demo
-chain_id: demo-local-1
-address_prefix: demo
-native_coin:
-  base: udemo
+# chain.yaml
+version: 1
+
+chain:
+  id: demo-local-1
+  name: Demo Chain
+  prefix: demo
+
+coin:
+  name: Demo Coin
+  symbol: DEMO
   display: demo
-  exponent: 6
-accounts:
+  exponent: 6          # 1 demo = 10^6 udemo
+
+accounts:              # balances in display units
   - name: alice
-    coins: 1000000000udemo
+    balance: "1000000"
+validators:
+  - name: alice
+    bonded: "100000"
+
+modules:
+  staking:
+    unbonding_time: 1814400s
+
 networks:
-  local:
-    gov:
-      voting_period: 60s
+  testnet:
+    chain_id: demo-test-1
+    accounts:
+      - { name: founder, address: demo1..., balance: "10000000" }
+    validators:
+      - { name: founder, bonded: "1000000" }
 ```
 
 **Install:**
@@ -493,8 +515,8 @@ go get github.com/IT-Kamianets/blockchain-chain@latest
 
 Requirements:
 
-- Go 1.23 or later
-- Ignite CLI for local development
+- Go 1.27, only to build it or use it as a library
+- Ignite CLI v30 for local development
 - A chain created from the chain constructor, or an existing Cosmos SDK chain
 
 ### blockchain-testing
@@ -559,7 +581,7 @@ go get github.com/IT-Kamianets/blockchain-testing@latest
 
 Requirements:
 
-- Go 1.23 or later
+- Go 1.27 or later
 - Docker, only for the multi-validator local network
 
 ## Clients
@@ -633,5 +655,5 @@ npm install @itkamianets/blockchain-client
 
 Requirements:
 
-- Node.js 24 LTS or a modern browser
+- Node.js 26 LTS or a modern browser
 - A wallet or a signer from CosmJS for transactions
