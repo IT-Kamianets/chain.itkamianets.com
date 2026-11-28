@@ -239,50 +239,47 @@ A Cosmos SDK module for additional tokens on an existing chain: create a denom, 
 | | |
 |---|---|
 | Go module | `github.com/IT-Kamianets/blockchain-token` |
-| Status | planned, first release |
+| Status | v0.1.0, first release |
 | Depends on | [`blockchain-core`](#blockchain-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/blockchain-token |
 | Page | https://chain.itkamianets.com/packages/blockchain-token |
 
-**Purpose.** The native coin pays fees and secures the chain through staking. Projects often need more assets on the same chain: points, stable units, project tokens. blockchain-token lets an account create such a token, called a denom, and control its supply. Balances and transfers stay in the Cosmos SDK bank module, so every wallet, explorer and later IBC transfer treats these tokens like any other coin. The module follows the tokenfactory design known from the Cosmos ecosystem; where a maintained tokenfactory implementation covers a need, the package configures it rather than copying it.
+**Purpose.** The native coin pays fees and secures the chain through staking. Projects often need more assets on the same chain: points, stable units, project tokens. blockchain-token lets an account create such a token, called a denom, and control its supply. Balances and transfers stay in the Cosmos SDK bank module, so every wallet, explorer and later IBC transfer treats these tokens like any other coin. It follows the tokenfactory design known from the Cosmos ecosystem and adds a supply cap; why it is its own module is written down in the repository.
 
 **Builds on:**
 
 - Cosmos SDK x/bank: balances, transfers, supply and denom metadata
 - The tokenfactory design: denoms named factory/{creator}/{subdenom}
 
-**Usage.** Add the module to the chain's app wiring; the chain constructor already does. Governance sets the parameters, such as the fee for creating a denom. An account sends MsgCreateDenom and becomes the token's admin; the admin mints, burns, edits metadata, and can pass control to another account or renounce it to fix the supply forever.
+**Usage.** Add the module to the chain's app config with a module account that may mint and burn; the chain constructor will do it for you. Governance or genesis sets the creation fee and, if needed, the accounts allowed to create denoms. An account sends MsgCreateDenom and becomes the admin; the admin mints within the cap, burns from its own balance, sets the bank metadata, and can pass control to another account or renounce it to fix the supply forever.
 
-**Will include:**
+**Includes:**
 
-- Create a denom under the creator's address, with display metadata: name, symbol, units and exponent.
-- Mint and burn by the token's admin; transfers are ordinary bank sends.
-- Optional supply cap set at creation, checked on every mint.
-- Change the admin, or renounce it so nobody can mint again.
-- Governance parameters: denom creation fee and whether creating denoms is open to everyone or to allowed accounts.
-- Events and queries for wallets and explorers: denoms by creator, admin, supply cap.
+- v0.1.0 on Cosmos SDK v0.55
+- Create, mint, burn, metadata, supply cap, hand over and renounce control
+- Keeper tests for every message, plus real transactions and the Cosmos SDK simulation in a chain scaffolded by Ignite v30
 
-**API (planned names):**
+**API:**
 
 | Member | What it does |
 |---|---|
-| `MsgCreateDenom{creator, subdenom, metadata, max_supply}` | Creates factory/{creator}/{subdenom}; the creator becomes the admin. max_supply is optional. |
-| `MsgMint{admin, amount, recipient}` | Mints new tokens to a recipient, within the supply cap. |
+| `MsgCreateDenom{creator, subdenom, max_supply}` | Creates factory/{creator}/{subdenom} and charges the creation fee; the creator becomes the admin. max_supply 0 means no cap. |
+| `MsgMint{admin, amount, recipient}` | Mints within the supply cap to a recipient, or to the admin when the recipient is empty. |
 | `MsgBurn{admin, amount}` | Burns tokens from the admin's own balance. |
-| `MsgChangeAdmin{admin, denom, new_admin}` | Passes control to another account; an empty new_admin renounces it. |
-| `MsgSetDenomMetadata{admin, metadata}` | Updates the display name, symbol and units in the bank module. |
-| `Query/DenomsFromCreator` | Lists the denoms an account has created. |
+| `MsgChangeAdmin{admin, denom, new_admin}` | Passes control to another account; an empty new_admin renounces it for good. |
+| `MsgSetDenomMetadata{admin, metadata}` | Replaces the bank metadata: name, symbol and display units. Its base must be the denom. |
+| `Query/Denom, Query/Denoms, Query/DenomsFromCreator` | The creator, admin and supply cap of a denom, every denom, and the denoms of one account. |
 
 **Example:**
 
 ```sh
-# planned CLI; demod is the chain binary
-demod tx token create-denom points \
-  --symbol PTS --exponent 0 --max-supply 1000000 \
-  --from alice
+# demod is the chain binary
+demod tx token create-denom points --max-supply 1000000 --from alice
 
-demod tx token mint 1000factory/demo1.../points demo1bob... --from alice
+demod tx token mint 1000factory/demo1alice.../points demo1bob... --from alice
+
+demod query token denom factory/demo1alice.../points
 ```
 
 **Install:**
@@ -293,8 +290,8 @@ go get github.com/IT-Kamianets/blockchain-token@latest
 
 Requirements:
 
-- A Cosmos SDK chain built with blockchain-core
-- The bank module with a token module account that may mint and burn
+- Cosmos SDK v0.55 and blockchain-core v0.2.0
+- The bank module, and a token module account that may mint and burn
 
 ### blockchain-rewards
 

@@ -6,7 +6,7 @@ Website: `chain.itkamianets.com`
 
 This repository is the website: the docs, the package catalog, the constructors and the chains built with the framework. Each package has its own repository in the [IT-Kamianets GitHub organization](https://github.com/IT-Kamianets).
 
-Status: we're building it. `blockchain-core` and `blockchain-chain` are released (v0.2.0, on Cosmos SDK v0.55). The other packages, the constructors and the chains are planned; their repositories exist but are empty, and names, commands and APIs can change.
+Status: we're building it. `blockchain-core` and `blockchain-chain` (v0.2.0) and `blockchain-token` (v0.1.0) are released, on Cosmos SDK v0.55. The other packages, the constructors and the chains are planned; their repositories exist but are empty, and names, commands and APIs can change.
 
 ## Why it exists
 
@@ -36,7 +36,7 @@ Each layer only uses the layers above it. A chain's own decisions, like its coin
 |---|---|---|
 | `blockchain-core` | Shared conventions: address prefixes, native coin metadata, upgrade registration and the Cosmos SDK versions we test with. | v0.2.0 |
 | `blockchain-chain` | One `chain.yaml` for the chain ID, prefix, native coin, accounts and parameters. It validates the file and writes the Ignite config from it. | v0.2.0 |
-| `blockchain-token` | A Cosmos SDK module for extra tokens on a chain: create, mint, burn, cap the supply, hand over or give up control. Tokens stay ordinary bank coins. | first |
+| `blockchain-token` | A Cosmos SDK module for extra tokens on a chain: create, mint, burn, cap the supply, hand over or give up control. Tokens stay ordinary bank coins. | v0.1.0 |
 | `blockchain-testing` | Keeper fixtures, in-process test networks, genesis checks and upgrade rehearsals. | first |
 | `blockchain-client` | The TypeScript client for apps, built on CosmJS. | first |
 | `blockchain-rewards` | Reward programs paid out of funded pools. | later |
