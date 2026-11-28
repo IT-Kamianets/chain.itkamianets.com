@@ -314,7 +314,7 @@
 		"slug": "blockchain-client",
 		"name": "blockchain-client",
 		"group": "Clients",
-		"status": "planned",
+		"status": "in-progress",
 		"milestone": "MVP",
 		"language": "typescript",
 		"summary": "The TypeScript client SDK for applications: connect to a chain, read balances and tokens, build and sign messages, and give wallets the chain info.",
@@ -328,30 +328,34 @@
 		"license": "MIT",
 		"moduleId": "@itkamianets/blockchain-client",
 		"requirements": [
-			"Node.js 26 LTS or a modern browser",
+			"Node.js 22 or later, or a modern browser",
 			"A wallet or a signer from CosmJS for transactions"
 		],
-		"usage": "Create a client with the chain's RPC address and chain info. Read-only calls work without a signer; for transactions pass a signer from a wallet or from a mnemonic on a server. Module helpers such as client.token.createDenom build the message, estimate the fee and broadcast it.",
-		"current": [],
+		"usage": "Read the chain info from the chain's chain.yaml with chainInfoFromSpec, or write it yourself, and connect with createChainClient. Queries work without a signer; for transactions pass the user's wallet in a browser or a signer from a mnemonic on a server. client.token builds, signs and broadcasts the token messages with a fee estimated from a simulation.",
+		"current": [
+			"v0.1.0 released on GitHub, on CosmJS 0.39; publishing to npm as @itkamianets/blockchain-client is the next step",
+			"Queries, signing, token helpers, display amounts, chain info from chain.yaml and for wallets",
+			"Unit tests and an integration test against a real chain with the token module"
+		],
 		"features": [
-			"Connect over CometBFT RPC, with REST and gRPC-web where the node exposes them.",
+			"Connect over CometBFT RPC; the client checks that the node is the expected chain.",
 			"Generated TypeScript types for the framework modules, versioned with them.",
-			"Token helpers: create, mint, burn, change admin, list denoms.",
-			"Amounts: convert between base and display units with the bank metadata.",
-			"Chain info for wallets, from the same chain spec as the chain.",
-			"ESM, tree-shakable, for browsers and Node.js."
+			"Token helpers: create (with metadata in the same transaction), mint, burn, hand over and renounce control, metadata, queries.",
+			"Amounts: exact conversion between base and display units, no floating point.",
+			"Chain info from the same chain.yaml as the chain, and the chain info wallets such as Keplr accept.",
+			"ESM with types, for browsers and Node.js."
 		],
 		"examples": [
-			"A web wallet for UAG shows balances in display units, not in base units.",
-			"A wCoin server issues tokens to users from a service account."
+			"A web wallet shows balances in display units, not in base units.",
+			"A server issues tokens to users from a service account."
 		],
 		"roadmap": [
-			"Generated types for blockchain-token",
-			"Client with read-only queries",
-			"Signing and broadcasting through CosmJS",
-			"Token helpers",
-			"Chain info for wallets",
-			"Version 0.1 on npm with the first public testnet"
+			"Generated types for blockchain-token (v0.1.0)",
+			"Queries, signing and token helpers (v0.1.0)",
+			"Chain info for wallets (v0.1.0)",
+			"Publishing on npm",
+			"Amino signing for Ledger",
+			"Types for the later framework modules"
 		],
 		"related": [
 			"blockchain-token",
@@ -359,27 +363,31 @@
 		],
 		"api": [
 			{
-				"name": "createChainClient({ rpc, chain, signer? })",
+				"name": "createChainClient({ chain, rpc?, signer? })",
 				"text": "Connects to a chain; without a signer only queries are available."
 			},
 			{
+				"name": "chainInfoFromSpec(yamlText, { network?, rpc?, gasPrice? })",
+				"text": "Reads the chain ID, prefix and native coin from chain.yaml."
+			},
+			{
 				"name": "client.balances(address)",
-				"text": "Returns every balance of an address, with display amounts."
+				"text": "Every balance of an address, with display amounts from the bank metadata."
 			},
 			{
-				"name": "client.token.createDenom({ subdenom, metadata, maxSupply })",
-				"text": "Builds, signs and broadcasts MsgCreateDenom."
+				"name": "client.token.createDenom({ subdenom, maxSupply?, metadata? })",
+				"text": "Creates a denom and returns its full name; mint, burn, changeAdmin, renounceAdmin and setMetadata work the same way."
 			},
 			{
-				"name": "toDisplay(coin, metadata) / toBase(amount, metadata)",
+				"name": "toDisplay(amount, unit) / toBase(amount, unit)",
 				"text": "Converts between base units such as udemo and display units such as demo."
 			},
 			{
-				"name": "walletChainInfo(spec)",
+				"name": "walletChainInfo(chain)",
 				"text": "Returns the chain info a wallet needs to add the chain."
 			}
 		],
-		"example": "import { createChainClient } from '@itkamianets/blockchain-client';\n\nconst client = await createChainClient({\n  rpc: 'http://localhost:26657',\n  chain: chainInfo,\n  signer,\n});\n\nconst denom = await client.token.createDenom({\n  subdenom: 'points',\n  metadata: { symbol: 'PTS', exponent: 0 },\n  maxSupply: '1000000',\n});"
+		"example": "import { chainInfoFromSpec, createChainClient, signerFromMnemonic } from '@itkamianets/blockchain-client';\n\nconst chain = chainInfoFromSpec(chainYaml, { rpc: 'http://localhost:26657', gasPrice: '0.025' });\nconst client = await createChainClient({ chain, signer: await signerFromMnemonic(mnemonic, chain) });\n\nconst { denom } = await client.token.createDenom({ subdenom: 'points', maxSupply: '1000000' });\nawait client.token.mint({ amount: { denom, amount: '1000' }, recipient: 'demo1bob...' });\nawait client.balances('demo1bob...'); // [{ denom, amount: '1000', display: ... }]"
 	},
 	{
 		"slug": "blockchain-rewards",

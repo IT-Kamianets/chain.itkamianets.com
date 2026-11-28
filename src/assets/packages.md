@@ -595,7 +595,7 @@ The TypeScript client SDK for applications: connect to a chain, read balances an
 | | |
 |---|---|
 | npm | `@itkamianets/blockchain-client` |
-| Status | planned, first release |
+| Status | in progress, first release |
 | Depends on | nothing in the framework |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/blockchain-client |
@@ -608,43 +608,36 @@ The TypeScript client SDK for applications: connect to a chain, read balances an
 - CosmJS: connection, accounts and signing
 - Protobuf code generation with buf from the modules' .proto files
 
-**Usage.** Create a client with the chain's RPC address and chain info. Read-only calls work without a signer; for transactions pass a signer from a wallet or from a mnemonic on a server. Module helpers such as client.token.createDenom build the message, estimate the fee and broadcast it.
+**Usage.** Read the chain info from the chain's chain.yaml with chainInfoFromSpec, or write it yourself, and connect with createChainClient. Queries work without a signer; for transactions pass the user's wallet in a browser or a signer from a mnemonic on a server. client.token builds, signs and broadcasts the token messages with a fee estimated from a simulation.
 
-**Will include:**
+**Includes:**
 
-- Connect over CometBFT RPC, with REST and gRPC-web where the node exposes them.
-- Generated TypeScript types for the framework modules, versioned with them.
-- Token helpers: create, mint, burn, change admin, list denoms.
-- Amounts: convert between base and display units with the bank metadata.
-- Chain info for wallets, from the same chain spec as the chain.
-- ESM, tree-shakable, for browsers and Node.js.
+- v0.1.0 released on GitHub, on CosmJS 0.39; publishing to npm as @itkamianets/blockchain-client is the next step
+- Queries, signing, token helpers, display amounts, chain info from chain.yaml and for wallets
+- Unit tests and an integration test against a real chain with the token module
 
-**API (planned names):**
+**API:**
 
 | Member | What it does |
 |---|---|
-| `createChainClient({ rpc, chain, signer? })` | Connects to a chain; without a signer only queries are available. |
-| `client.balances(address)` | Returns every balance of an address, with display amounts. |
-| `client.token.createDenom({ subdenom, metadata, maxSupply })` | Builds, signs and broadcasts MsgCreateDenom. |
-| `toDisplay(coin, metadata) / toBase(amount, metadata)` | Converts between base units such as udemo and display units such as demo. |
-| `walletChainInfo(spec)` | Returns the chain info a wallet needs to add the chain. |
+| `createChainClient({ chain, rpc?, signer? })` | Connects to a chain; without a signer only queries are available. |
+| `chainInfoFromSpec(yamlText, { network?, rpc?, gasPrice? })` | Reads the chain ID, prefix and native coin from chain.yaml. |
+| `client.balances(address)` | Every balance of an address, with display amounts from the bank metadata. |
+| `client.token.createDenom({ subdenom, maxSupply?, metadata? })` | Creates a denom and returns its full name; mint, burn, changeAdmin, renounceAdmin and setMetadata work the same way. |
+| `toDisplay(amount, unit) / toBase(amount, unit)` | Converts between base units such as udemo and display units such as demo. |
+| `walletChainInfo(chain)` | Returns the chain info a wallet needs to add the chain. |
 
 **Example:**
 
 ```ts
-import { createChainClient } from '@itkamianets/blockchain-client';
+import { chainInfoFromSpec, createChainClient, signerFromMnemonic } from '@itkamianets/blockchain-client';
 
-const client = await createChainClient({
-  rpc: 'http://localhost:26657',
-  chain: chainInfo,
-  signer,
-});
+const chain = chainInfoFromSpec(chainYaml, { rpc: 'http://localhost:26657', gasPrice: '0.025' });
+const client = await createChainClient({ chain, signer: await signerFromMnemonic(mnemonic, chain) });
 
-const denom = await client.token.createDenom({
-  subdenom: 'points',
-  metadata: { symbol: 'PTS', exponent: 0 },
-  maxSupply: '1000000',
-});
+const { denom } = await client.token.createDenom({ subdenom: 'points', maxSupply: '1000000' });
+await client.token.mint({ amount: { denom, amount: '1000' }, recipient: 'demo1bob...' });
+await client.balances('demo1bob...'); // [{ denom, amount: '1000', display: ... }]
 ```
 
 **Install:**
@@ -655,5 +648,5 @@ npm install @itkamianets/blockchain-client
 
 Requirements:
 
-- Node.js 26 LTS or a modern browser
+- Node.js 22 or later, or a modern browser
 - A wallet or a signer from CosmJS for transactions
