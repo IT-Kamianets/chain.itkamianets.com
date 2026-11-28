@@ -6,7 +6,7 @@ Website: `chain.itkamianets.com`
 
 This repository is the website: the docs, the package catalog, the constructors and the chains built with the framework. Each package has its own repository in the [IT-Kamianets GitHub organization](https://github.com/IT-Kamianets).
 
-Status: we're building it. `blockchain-core` and `blockchain-chain` (v0.2.0), `blockchain-token` (v0.2.0), `blockchain-testing` (v0.1.2), `blockchain-identity` and `blockchain-rewards` (v0.1.0) are released, and `blockchain-client` v0.1.1 is on GitHub before npm, on Cosmos SDK v0.55. The other packages, the constructors and the chains are planned; their repositories exist but are empty, and names, commands and APIs can change.
+Status: we're building it. `blockchain-core` and `blockchain-chain` (v0.2.0), `blockchain-token` (v0.2.0), `blockchain-testing` (v0.1.2), `blockchain-identity`, `blockchain-rewards` and `blockchain-ibc` (v0.1.0) are released, and `blockchain-client` v0.1.1 is on GitHub before npm, on Cosmos SDK v0.55. The other packages, the constructors and the chains are planned; their repositories exist but are empty, and names, commands and APIs can change.
 
 ## Why it exists
 
@@ -41,7 +41,7 @@ Each layer only uses the layers above it. A chain's own decisions, like its coin
 | `blockchain-client` | The TypeScript client for apps, built on CosmJS. | first |
 | `blockchain-rewards` | Reward programs paid out of funded pools. | v0.1.0 |
 | `blockchain-identity` | Roles and permissions that other modules can check. | v0.1.0 |
-| `blockchain-ibc` | IBC wiring, token transfers to other chains and relayer setup. | later |
+| `blockchain-ibc` | IBC wiring, token transfers to other chains and relayer setup. | v0.1.0 |
 
 Chain packages will be Go modules under `github.com/IT-Kamianets/`. The client will be on npm as `@itkamianets/blockchain-client`. All MIT licensed.
 

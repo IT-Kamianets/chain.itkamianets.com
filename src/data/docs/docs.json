@@ -131,7 +131,7 @@
 				"blocks": [
 					{
 						"type": "p",
-						"text": "The framework is being built. **Released** on Cosmos SDK v0.55: `blockchain-core` and `blockchain-chain` (v0.2.0), `blockchain-token` (v0.2.0), `blockchain-testing` (v0.1.2), `blockchain-identity` and `blockchain-rewards` (v0.1.0); `blockchain-client` v0.1.1 is on GitHub and comes to npm next. Every other package, the constructors and the chains are still **planned**: their pages describe what each will do, and names, commands and APIs may still change. The framework roadmap is on [Contributing](/docs/contributing); the live backlog, with votes and requests, is on [Development](/development)."
+						"text": "The framework is being built. **Released** on Cosmos SDK v0.55: `blockchain-core` and `blockchain-chain` (v0.2.0), `blockchain-token` (v0.2.0), `blockchain-testing` (v0.1.2), `blockchain-identity`, `blockchain-rewards` and `blockchain-ibc` (v0.1.0); `blockchain-client` v0.1.1 is on GitHub and comes to npm next. The constructors and the chains are still **planned**: their pages describe what each will do, and names, commands and APIs may still change. The framework roadmap is on [Contributing](/docs/contributing); the live backlog, with votes and requests, is on [Development](/development)."
 					}
 				]
 			},
@@ -1065,8 +1065,8 @@
 						"type": "ul",
 						"items": [
 							"Tokens are bank coins, so ICS-20 transfers work with the native coin and with `blockchain-token` denoms without changes.",
-							"Tokens that arrive from another chain appear as `ibc/<hash>` denoms; `blockchain-client` will show their origin.",
-							"Adding ibc-go is a wiring change and a software upgrade, not a new chain."
+							"Tokens that arrive from another chain appear as `ibc/<hash>` denoms; `blockchain-ibc` computes these names and reads their origin.",
+							"Chains scaffolded by Ignite v30 already include ibc-go v11 and the transfer module; `blockchain-ibc` writes the Hermes relayer config from two chain specs."
 						]
 					}
 				]
@@ -1109,7 +1109,7 @@
 							"One repository per package, named after it, such as `blockchain-token`.",
 							"One repository per constructor: `blockchain-constructor-<kind>`.",
 							"Each chain has its own repositories, named `<chain>-<part>`. Chains are separate products and are not part of the framework.",
-							"Everything lives in the [IT-Kamianets GitHub organization](https://github.com/IT-Kamianets). Every package except `blockchain-ibc` has releases; `blockchain-ibc` and the constructors are still empty."
+							"Everything lives in the [IT-Kamianets GitHub organization](https://github.com/IT-Kamianets). Every package has releases; the constructor repositories are still empty."
 						]
 					}
 				]

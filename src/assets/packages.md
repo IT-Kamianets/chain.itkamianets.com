@@ -417,27 +417,49 @@ Interchain communication: IBC wiring for chains built with the framework, token 
 | | |
 |---|---|
 | Go module | `github.com/IT-Kamianets/blockchain-ibc` |
-| Status | planned, after the first release |
+| Status | v0.1.0, after the first release |
 | Depends on | [`blockchain-core`](#blockchain-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/blockchain-ibc |
 | Page | https://chain.itkamianets.com/packages/blockchain-ibc |
 
-**Purpose.** IBC connects independent Cosmos chains so they can move tokens and messages between them. ibc-go implements the protocol; blockchain-ibc is the framework's part: adding ibc-go to a chain built from the constructor in a tested way, the ICS-20 token transfer setup, relayer configuration and the checks to run before opening a channel. It is planned after UAG and wCoin run their own testnets, and the architecture keeps room for it: tokens live in the bank module, so they can be transferred over IBC without changes.
+**Purpose.** IBC connects independent Cosmos chains so they can move tokens and messages between them. ibc-go implements the protocol, and chains scaffolded by Ignite already wire it with the transfer module, so tokens of blockchain-token cross chains without changes. blockchain-ibc adds what chains still need: the names tokens get on other chains, for clients and explorers, and the relayer configuration for two chains from their chain specs.
 
 **Builds on:**
 
-- ibc-go: IBC core, the 07-tendermint light client and ICS-20 transfer
-- A relayer such as Hermes or the Go relayer
+- ibc-go v11: light clients, connections, channels and ICS-20 transfer
+- The Hermes relayer
 
-**Usage.** Planned: add the IBC wiring to the app, set up the transfer module, configure a relayer between two chains and open a transfer channel.
+**Usage.** Use ibcdenom in Go to compute the ibc/<hash> denom of a token on another chain, or to read its trace. Run blockchain-ibc hermes with two chain.yaml files and their endpoints to write the Hermes config, then create the transfer channel with Hermes.
 
-**Will include:**
+**Includes:**
 
-- Tested ibc-go wiring for the chain constructor.
-- ICS-20 transfers of the native coin and of tokens from blockchain-token.
-- Relayer configuration from two chain specs.
-- A checklist for opening a channel on a public network.
+- v0.1.0: ibcdenom, the Hermes config and the blockchain-ibc tool
+- A framework token crosses two in-process chains and back with ibc-go's test framework; the denom rules match ibc-go
+- Next: a run of Hermes between two local chains
+
+**API:**
+
+| Member | What it does |
+|---|---|
+| `ibcdenom.ViaTransfer(base, channel)` | The denom of a token after it arrives on a channel. |
+| `ibcdenom.Trace(path), ibcdenom.FromPath(path)` | Reads a trace path into its base and hops, or into its ibc/<hash> denom. |
+| `hermes.FromSpec(spec, endpoints, options), hermes.Config(a, b)` | The Hermes config of two chains. |
+| `blockchain-ibc hermes -a a.yaml -b b.yaml -o hermes.toml` | The same from the command line. |
+| `blockchain-ibc denom transfer/channel-0/udemo` | Prints the denom, base and hops of a path. |
+
+**Example:**
+
+```go
+blockchain-ibc hermes -a demo/chain.yaml -b wcoin/chain.yaml \
+  -a-rpc http://127.0.0.1:26657 -a-grpc http://127.0.0.1:9090 \
+  -b-rpc http://127.0.0.1:26667 -b-grpc http://127.0.0.1:9092 -o hermes.toml
+
+hermes --config hermes.toml create channel --a-chain demo-local-1 --b-chain wcoin-local-1 \
+  --a-port transfer --b-port transfer --new-client-connection --yes
+
+blockchain-ibc denom transfer/channel-0/factory/demo1.../points
+```
 
 **Install:**
 
@@ -447,8 +469,8 @@ go get github.com/IT-Kamianets/blockchain-ibc@latest
 
 Requirements:
 
-- A Cosmos SDK chain built with blockchain-core
-- A relayer for each connection
+- Chains with ibc-go v11 and the transfer module, as Ignite v30 scaffolds them
+- The Hermes relayer v1.13 to relay packets
 
 ## Tooling
 
