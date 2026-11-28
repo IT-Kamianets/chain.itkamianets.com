@@ -239,7 +239,7 @@ A Cosmos SDK module for additional tokens on an existing chain: create a denom, 
 | | |
 |---|---|
 | Go module | `github.com/IT-Kamianets/blockchain-token` |
-| Status | v0.1.1, first release |
+| Status | v0.2.0, first release |
 | Depends on | [`blockchain-core`](#blockchain-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/blockchain-token |
@@ -256,7 +256,7 @@ A Cosmos SDK module for additional tokens on an existing chain: create a denom, 
 
 **Includes:**
 
-- v0.1.1 on Cosmos SDK v0.55
+- v0.2.0 on Cosmos SDK v0.55
 - Create, mint, burn, metadata, supply cap, hand over and renounce control
 - Keeper tests, integration tests on blockchain-testing with the real bank module, and the Cosmos SDK simulation in a chain scaffolded by Ignite v30
 
@@ -346,34 +346,47 @@ Identity and permissions: named roles for accounts that other modules check, suc
 | | |
 |---|---|
 | Go module | `github.com/IT-Kamianets/blockchain-identity` |
-| Status | planned, after the first release |
+| Status | v0.1.0, after the first release |
 | Depends on | [`blockchain-core`](#blockchain-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/blockchain-identity |
 | Page | https://chain.itkamianets.com/packages/blockchain-identity |
 
-**Purpose.** Some chains need to limit actions to known accounts: token issuers, operators of a service, members of a council. The Cosmos SDK already has authz for delegating a message to another account and group for decisions by several accounts. blockchain-identity adds named roles on top of them, which any module can check through one keeper interface, and an optional public profile per account. It is outside the first release.
+**Purpose.** Some chains need to limit actions to known accounts: token issuers, operators of a service, members of a council. The Cosmos SDK already has authz for delegating a message to another account and group for decisions by several accounts. blockchain-identity adds named roles on top of them, which any module checks through one keeper method, and an optional public profile per account.
 
 **Builds on:**
 
 - Cosmos SDK x/authz for delegated permissions
 - Cosmos SDK x/group for decisions by several accounts
 
-**Usage.** Planned: governance or a group defines roles and grants them to accounts; modules call HasRole before a restricted action.
+**Usage.** Governance defines roles with MsgSetRole and can give each an admin, such as an x/group policy, so a council grants and revokes it. Grants can expire. A module that restricts an action calls HasRole(ctx, account, role), taking the identity keeper as an optional depinject input; blockchain-token does this for its creator_role parameter.
 
-**Will include:**
+**Includes:**
 
-- Roles defined by governance or by a group.
-- Grant and revoke roles, with an optional expiry.
-- One keeper interface for every module: HasRole(account, role).
-- Optional public profile per account.
+- v0.1.0 on Cosmos SDK v0.55
+- Roles with admins, grants with expiry, profiles, HasRole for other modules
+- Used by blockchain-token for the creator_role parameter
 
-**API (planned names):**
+**API:**
 
 | Member | What it does |
 |---|---|
-| `MsgGrantRole{authority, account, role, expires}` | Planned: gives an account a role. |
-| `keeper.HasRole(ctx, account, role)` | Planned: the check other modules call. |
+| `MsgSetRole{authority, role{name, description, admin}}` | Creates or changes a role; governance only. |
+| `MsgGrantRole{granter, role, account, expires}` | Gives an account a role; the role admin or governance. |
+| `MsgRevokeRole, MsgRenounceRole, MsgDeleteRole` | Take a role away, give it up, or remove a role with all its grants. |
+| `keeper.HasRole(ctx, account, role)` | The check other modules call; expired grants do not count. |
+| `MsgSetProfile, MsgDeleteProfile` | The account's own public profile. |
+| `Query/HasRole, Query/RoleMembers, Query/AccountRoles` | Who holds which role now. |
+
+**Example:**
+
+```sh
+# governance defines the role, a council administers it
+demod tx gov submit-proposal set-issuer-role.json --from alice
+
+demod tx identity grant-role issuer demo1bob... --expires 2027-01-01T00:00:00Z --from council
+demod query identity has-role demo1bob... issuer
+```
 
 **Install:**
 
@@ -383,7 +396,7 @@ go get github.com/IT-Kamianets/blockchain-identity@latest
 
 Requirements:
 
-- A Cosmos SDK chain built with blockchain-core
+- Cosmos SDK v0.55 and blockchain-core v0.2.0
 
 ### blockchain-ibc
 
@@ -523,7 +536,7 @@ Testing for chains and modules: keeper fixtures, in-process test networks, funde
 | | |
 |---|---|
 | Go module | `github.com/IT-Kamianets/blockchain-testing` |
-| Status | v0.1.0, first release |
+| Status | v0.1.1, first release |
 | Depends on | [`blockchain-core`](#blockchain-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/blockchain-testing |
@@ -540,9 +553,9 @@ Testing for chains and modules: keeper fixtures, in-process test networks, funde
 
 **Includes:**
 
-- v0.1.0 on Cosmos SDK v0.55
+- v0.1.1 on Cosmos SDK v0.55
 - In-memory app, chain spec, genesis round trip, upgrade rehearsal and in-process networks
-- Used by the integration tests of blockchain-token
+- Used by the tests of blockchain-token and blockchain-identity
 
 **API:**
 
