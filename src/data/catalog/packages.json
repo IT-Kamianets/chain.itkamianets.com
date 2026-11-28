@@ -93,7 +93,7 @@
 		"dependencies": [
 			"blockchain-core"
 		],
-		"version": "0.2.0",
+		"version": "0.3.0",
 		"license": "MIT",
 		"moduleId": "github.com/IT-Kamianets/blockchain-chain",
 		"requirements": [
@@ -103,8 +103,8 @@
 		],
 		"usage": "Describe the chain in chain.yaml at the root of its repository. Run blockchain-chain validate in CI and blockchain-chain ignite to write config.yml and the Go constants in app/chainspec. The CLI is downloaded from the GitHub releases for Linux, macOS and Windows; go get adds the spec, ignite and gen packages to your own tools.",
 		"current": [
-			"v0.2.0 on blockchain-core v0.2.0 and Cosmos SDK v0.55",
-			"validate, ignite and version commands",
+			"v0.3.0 on blockchain-core v0.2.0 and Cosmos SDK v0.55",
+			"validate, ignite, site and version commands",
 			"Binaries for Linux, macOS and Windows on amd64 and arm64, with checksums",
 			"Checked against a chain scaffolded by Ignite v30: it builds, starts and produces blocks"
 		],
@@ -122,6 +122,7 @@
 			"Chain spec format, version 1 (v0.1.0)",
 			"validate and ignite commands (v0.1.0)",
 			"Constants in their own package, Cosmos SDK v0.55 (v0.2.0)",
+			"site command for the chain website (v0.3.0)",
 			"genesis command for testnets and mainnets",
 			"Module parameters per network"
 		],
@@ -137,6 +138,10 @@
 			{
 				"name": "blockchain-chain ignite --network local",
 				"text": "Writes the Ignite config.yml (accounts, validators, coin metadata, module parameters) and app/chainspec/chainspec.go. It never overwrites a file it did not generate unless you pass -force."
+			},
+			{
+				"name": "blockchain-chain site -rpc ... -rest ...",
+				"text": "Writes docs/chain.json, the settings of the chain's website, from chain.yaml."
 			},
 			{
 				"name": "blockchain-chain version",

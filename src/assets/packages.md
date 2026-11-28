@@ -80,16 +80,16 @@ A constructor is a starter repository, not a visual builder. Ignite CLI does the
 
 ### Sovereign chain
 
-The starter repository for an independent Cosmos SDK chain: the chain code with CometBFT consensus, a native coin and standard modules, blockchain-token for additional tokens and a chain spec. The same repository holds the chain's website in /docs, with a block explorer, and a kit for running validator nodes. Binaries are released on GitHub, the way Unity projects are.
+The starter repository for an independent Cosmos SDK chain: the chain code with CometBFT consensus and a native coin, with blockchain-token, blockchain-identity and blockchain-rewards wired in, and chain.yaml as the one description of the chain. The same repository holds the chain's website in /docs with a block explorer, and a kit for running validator nodes. Binaries are released on GitHub for every version tag.
 
 | | |
 |---|---|
 | Kind | An independent Cosmos SDK blockchain with its own coin |
-| Status | planned |
+| Status | released |
 | Built with it | UAG, wCoin |
-| Starts with | [`blockchain-core`](#blockchain-core), [`blockchain-chain`](#blockchain-chain), [`blockchain-token`](#blockchain-token), [`blockchain-testing`](#blockchain-testing) |
-| Adds when needed | [`blockchain-client`](#blockchain-client), [`blockchain-rewards`](#blockchain-rewards), [`blockchain-identity`](#blockchain-identity), [`blockchain-ibc`](#blockchain-ibc) |
-| Cosmos SDK modules | auth, bank, staking, distribution, slashing, mint, gov, upgrade, consensus, authz, feegrant |
+| Starts with | [`blockchain-core`](#blockchain-core), [`blockchain-chain`](#blockchain-chain), [`blockchain-token`](#blockchain-token), [`blockchain-identity`](#blockchain-identity), [`blockchain-rewards`](#blockchain-rewards), [`blockchain-testing`](#blockchain-testing) |
+| Adds when needed | [`blockchain-client`](#blockchain-client), [`blockchain-ibc`](#blockchain-ibc) |
+| Cosmos SDK modules | auth, bank, staking, distribution, slashing, mint, gov, upgrade, consensus, authz, feegrant, evidence, epochs |
 | From 3D ITKP | - |
 | Starter repository | https://github.com/IT-Kamianets/blockchain-constructor-chain |
 | Page | https://chain.itkamianets.com/constructors/chain |
@@ -483,7 +483,7 @@ Chain creation and configuration: one chain spec file for the chain ID, address 
 | | |
 |---|---|
 | Go module | `github.com/IT-Kamianets/blockchain-chain` |
-| Status | v0.2.0, first release |
+| Status | v0.3.0, first release |
 | Depends on | [`blockchain-core`](#blockchain-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/blockchain-chain |
@@ -500,8 +500,8 @@ Chain creation and configuration: one chain spec file for the chain ID, address 
 
 **Includes:**
 
-- v0.2.0 on blockchain-core v0.2.0 and Cosmos SDK v0.55
-- validate, ignite and version commands
+- v0.3.0 on blockchain-core v0.2.0 and Cosmos SDK v0.55
+- validate, ignite, site and version commands
 - Binaries for Linux, macOS and Windows on amd64 and arm64, with checksums
 - Checked against a chain scaffolded by Ignite v30: it builds, starts and produces blocks
 
@@ -511,6 +511,7 @@ Chain creation and configuration: one chain spec file for the chain ID, address 
 |---|---|
 | `blockchain-chain validate` | Checks chain.yaml and every network in it, and reports every problem at once with the field to fix. |
 | `blockchain-chain ignite --network local` | Writes the Ignite config.yml (accounts, validators, coin metadata, module parameters) and app/chainspec/chainspec.go. It never overwrites a file it did not generate unless you pass -force. |
+| `blockchain-chain site -rpc ... -rest ...` | Writes docs/chain.json, the settings of the chain's website, from chain.yaml. |
 | `blockchain-chain version` | Prints the version. |
 | `spec.Load(path), ignite.Build(r), gen.Constants(r, pkg)` | The same steps in Go, for tests and custom tools. |
 

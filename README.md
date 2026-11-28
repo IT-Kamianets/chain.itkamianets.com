@@ -6,7 +6,7 @@ Website: `chain.itkamianets.com`
 
 This repository is the website: the docs, the package catalog, the constructors and the chains built with the framework. Each package has its own repository in the [IT-Kamianets GitHub organization](https://github.com/IT-Kamianets).
 
-Status: we're building it. `blockchain-core` and `blockchain-chain` (v0.2.0), `blockchain-token` (v0.2.0), `blockchain-testing` (v0.1.2), `blockchain-identity`, `blockchain-rewards` and `blockchain-ibc` (v0.1.0) are released, and `blockchain-client` v0.1.1 is on GitHub before npm, on Cosmos SDK v0.55. The other packages, the constructors and the chains are planned; their repositories exist but are empty, and names, commands and APIs can change.
+Status: we're building it. `blockchain-core` and `blockchain-chain` (v0.2.0), `blockchain-token` (v0.2.0), `blockchain-testing` (v0.1.2), `blockchain-identity`, `blockchain-rewards` and `blockchain-ibc` (v0.1) and the Sovereign chain constructor (v0.1.1) are released, and `blockchain-client` v0.1.1 is on GitHub before npm, on Cosmos SDK v0.55. The other packages, the constructors and the chains are planned; their repositories exist but are empty, and names, commands and APIs can change.
 
 ## Why it exists
 

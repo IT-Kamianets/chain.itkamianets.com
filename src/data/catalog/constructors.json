@@ -4,9 +4,9 @@
 		"name": "Sovereign chain",
 		"icon": "layers",
 		"tagline": "An independent Cosmos SDK blockchain with its own coin",
-		"status": "planned",
+		"status": "released",
 		"repo": "blockchain-constructor-chain",
-		"description": "The starter repository for an independent Cosmos SDK chain: the chain code with CometBFT consensus, a native coin and standard modules, blockchain-token for additional tokens and a chain spec. The same repository holds the chain's website in /docs, with a block explorer, and a kit for running validator nodes. Binaries are released on GitHub, the way Unity projects are.",
+		"description": "The starter repository for an independent Cosmos SDK chain: the chain code with CometBFT consensus and a native coin, with blockchain-token, blockchain-identity and blockchain-rewards wired in, and chain.yaml as the one description of the chain. The same repository holds the chain's website in /docs with a block explorer, and a kit for running validator nodes. Binaries are released on GitHub for every version tag.",
 		"useCases": [
 			"A new public chain with its own validators and native coin",
 			"A chain for one product or community that issues its own tokens",
@@ -20,12 +20,12 @@
 			"blockchain-core",
 			"blockchain-chain",
 			"blockchain-token",
+			"blockchain-identity",
+			"blockchain-rewards",
 			"blockchain-testing"
 		],
 		"optional": [
 			"blockchain-client",
-			"blockchain-rewards",
-			"blockchain-identity",
 			"blockchain-ibc"
 		],
 		"sdkModules": [
@@ -39,67 +39,69 @@
 			"upgrade",
 			"consensus",
 			"authz",
-			"feegrant"
+			"feegrant",
+			"evidence",
+			"epochs"
 		],
 		"features": [
-			"Chain ID, address prefix and native coin from chain.yaml",
-			"Local single-validator chain through Ignite, and a multi-validator network in Docker",
-			"Module parameters per network: local, testnet, mainnet",
+			"Chain ID, address prefix and native coin from chain.yaml, written into config.yml and the binary by blockchain-chain",
+			"scripts/rename.sh turns the demo template into your chain in one step",
+			"A local chain through Ignite, and a local network of several validators launched like a real one",
 			"Upgrade handlers registered through blockchain-core",
-			"The chain's website on GitHub Pages: network endpoints, genesis, how to run a node, and a block explorer",
-			"A validator kit: node and sentry in Docker, Cosmovisor for upgrades, Prometheus and Grafana for monitoring",
-			"Binaries for Linux, macOS and Windows built on every version tag and attached to a GitHub Release",
-			"CI that runs the tests and validates the chain spec"
+			"The chain's website on GitHub Pages: status, blocks, transactions, accounts, validators, tokens, endpoints and Add to Keplr",
+			"A validator kit: join a network, become a validator, launch one, Cosmovisor, systemd, Docker, Prometheus and Grafana",
+			"Binaries for Linux, macOS and Windows on every version tag, an installer that checks checksums, and upgrade info for Cosmovisor",
+			"CI that runs the tests, checks the generated files and starts the chain to test every framework module"
 		],
 		"contents": [
 			{
 				"path": "app/",
-				"text": "the Cosmos SDK application: module wiring, address prefix, native coin and upgrades"
+				"text": "the Cosmos SDK application: module wiring, framework modules and upgrades"
 			},
 			{
 				"path": "cmd/<chain>d/",
 				"text": "the chain binary: node, CLI and key management"
 			},
 			{
-				"path": "proto/, x/",
-				"text": "the chain's own modules and their protobuf files, scaffolded with Ignite; empty at the start"
-			},
-			{
 				"path": "chain.yaml",
-				"text": "the chain spec read by blockchain-chain"
+				"text": "the chain spec: chain ID, prefix, native coin, accounts and module parameters"
 			},
 			{
-				"path": "config.yml",
-				"text": "the Ignite config, written from chain.yaml"
+				"path": "config.yml, app/chainspec/",
+				"text": "written from chain.yaml by go tool blockchain-chain"
 			},
 			{
 				"path": "docs/",
-				"text": "the chain's website for GitHub Pages: landing, endpoints, genesis, node guide and block explorer"
+				"text": "the chain's website for GitHub Pages, with docs/chain.json from chain.yaml"
 			},
 			{
 				"path": "deploy/",
-				"text": "the validator kit: Docker Compose for the node and sentry, Cosmovisor, Prometheus and Grafana"
+				"text": "the validator kit: scripts, Cosmovisor, systemd, Docker and monitoring"
+			},
+			{
+				"path": "scripts/",
+				"text": "rename, smoke test, local network, install and upgrade info"
 			},
 			{
 				"path": ".github/workflows/",
-				"text": "tests, chain spec validation, the website, and binaries for each GitHub Release"
+				"text": "CI with a smoke test on a real chain, and binaries for each GitHub Release"
 			},
 			{
 				"path": "AGENTS.md",
-				"text": "the guide for you and your AI agent: what to decide first and the framework's rules"
+				"text": "the guide for your AI agent: what to decide first and the framework's rules"
 			},
 			{
 				"path": "README.md",
-				"text": "a short start for people"
+				"text": "how to start your chain, everyday commands, releases and upgrades"
 			}
 		],
 		"steps": [
-			"Clone the starter repository under your chain's name and follow its AGENTS.md.",
-			"Rename the module path and the binary, then set the chain ID, address prefix and native coin in chain.yaml.",
-			"Write config.yml with blockchain-chain ignite and start the local chain with ignite cosmos chain serve.",
-			"Create a test token with blockchain-token and run the tests.",
-			"Fill in the website in docs/ and write the testnet config with blockchain-chain ignite --network testnet when the parameters are reviewed.",
-			"Tag a version: CI builds the binaries, and validators run them with the kit in deploy/."
+			"Clone the starter repository under your chain's name and point origin at your repository.",
+			"Run scripts/rename.sh with your module path, name, address prefix and coin, and commit.",
+			"Start the local chain with make serve and try a token with demod tx token create-denom.",
+			"Run make smoke-test, then set the public endpoints with make site and turn on GitHub Pages for docs/.",
+			"Add the testnet accounts and validators to chain.yaml and launch with the kit in deploy/.",
+			"Tag a version: CI builds the binaries, and validators install them with scripts/install.sh."
 		],
 		"externalPackages": []
 	},
