@@ -239,7 +239,7 @@ A Cosmos SDK module for additional tokens on an existing chain: create a denom, 
 | | |
 |---|---|
 | Go module | `github.com/IT-Kamianets/blockchain-token` |
-| Status | v0.1.0, first release |
+| Status | v0.1.1, first release |
 | Depends on | [`blockchain-core`](#blockchain-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/blockchain-token |
@@ -256,9 +256,9 @@ A Cosmos SDK module for additional tokens on an existing chain: create a denom, 
 
 **Includes:**
 
-- v0.1.0 on Cosmos SDK v0.55
+- v0.1.1 on Cosmos SDK v0.55
 - Create, mint, burn, metadata, supply cap, hand over and renounce control
-- Keeper tests for every message, plus real transactions and the Cosmos SDK simulation in a chain scaffolded by Ignite v30
+- Keeper tests, integration tests on blockchain-testing with the real bank module, and the Cosmos SDK simulation in a chain scaffolded by Ignite v30
 
 **API:**
 
@@ -523,7 +523,7 @@ Testing for chains and modules: keeper fixtures, in-process test networks, funde
 | | |
 |---|---|
 | Go module | `github.com/IT-Kamianets/blockchain-testing` |
-| Status | planned, first release |
+| Status | v0.1.0, first release |
 | Depends on | [`blockchain-core`](#blockchain-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/blockchain-testing |
@@ -536,37 +536,40 @@ Testing for chains and modules: keeper fixtures, in-process test networks, funde
 - Cosmos SDK testutil: the integration test framework and testutil/network
 - Go's testing package
 
-**Usage.** Use it from Go tests in a chain or module repository. NewApp builds the application in memory with the modules you list, Fund gives test accounts coins, and Network starts validators in the test process. For upgrades, UpgradeTest starts the chain from the old version, passes the upgrade proposal and checks the state after the migration.
+**Usage.** Use it from Go tests in a module or chain repository. chaintest.NewApp builds an in-memory app with the real auth and bank keepers and the modules under test, optionally from chain.yaml; Deliver runs messages and returns their events. GenesisRoundTrip checks export and import, RehearseUpgrade runs a blockchain-core upgrade registry through x/upgrade, and Network starts validators in the test process.
 
-**Will include:**
+**Includes:**
 
-- Keeper fixtures: one module with its real dependencies, in memory.
-- Application tests: the full app from the chain spec, funded accounts, sending messages and reading events.
-- In-process networks with several validators for CLI and gRPC tests.
-- Genesis checks: export, validate and import the chain state.
-- Upgrade rehearsal: from the old version through a governance proposal to the new handler.
-- A local multi-validator network in Docker for manual testing.
+- v0.1.0 on Cosmos SDK v0.55
+- In-memory app, chain spec, genesis round trip, upgrade rehearsal and in-process networks
+- Used by the integration tests of blockchain-token
 
-**API (planned names):**
+**API:**
 
 | Member | What it does |
 |---|---|
-| `NewApp(t, Options{Spec, Modules})` | Builds the application in memory for one test. |
-| `app.Fund(address, coins)` | Gives a test account coins through the bank module. |
-| `app.Deliver(msgs...)` | Runs messages in a block and returns the result and events. |
-| `Network(t, validators)` | Starts an in-process network with RPC, REST and gRPC. |
-| `UpgradeTest(t, From, To, UpgradeName)` | Rehearses a software upgrade and returns the migrated state. |
+| `chaintest.NewApp(t, Options{Spec, StoreKeys, ModuleAccounts, Codecs, Modules, Upgrade})` | Builds the app for one test; Modules creates your keepers from the real auth and bank keepers. |
+| `app.Account(name), app.Fund(addr, coins), app.Balance(addr, denom)` | Stable test addresses, coins through the bank module, balances. |
+| `app.Deliver(msg), app.QueryConn(), app.NextBlock()` | Runs a message and returns its response and events; a gRPC connection for query clients; the next block with its blockers. |
+| `chaintest.GenesisRoundTrip(t, build, fill)` | Checks that the state survives export and import. |
+| `chaintest.RehearseUpgrade(t, app, UpgradeRehearsal{Registry, Name, FromVersions, Before, After})` | Runs a software upgrade and checks the migrated state. |
+| `chaintest.Network(t, NetworkOptions{AppConfig, Validators, Spec})` | Starts an in-process network with RPC, REST and gRPC. |
 
 **Example:**
 
 ```go
 func TestMintRespectsCap(t *testing.T) {
-	app := chaintest.NewApp(t, chaintest.Options{Spec: "../chain.yaml"})
+	app, _ := newApp(t) // chaintest.NewApp with the token module and chain.yaml
 	alice := app.Account("alice")
 
-	app.Deliver(token.NewMsgCreateDenom(alice, "points", 100))
-	_, err := app.Deliver(token.NewMsgMint(alice, "101factory/"+alice.String()+"/points", alice))
-	require.ErrorIs(t, err, token.ErrSupplyCap)
+	res := app.MustDeliver(&types.MsgCreateDenom{Creator: app.Address(alice), Subdenom: "points", MaxSupply: math.NewInt(100)})
+	var created types.MsgCreateDenomResponse
+	app.Unpack(res, &created)
+
+	_, err := app.Deliver(&types.MsgMint{Admin: app.Address(alice), Amount: sdk.NewInt64Coin(created.Denom, 101)})
+	if !types.IsErr(err, types.ErrSupplyCap) {
+		t.Fatal(err)
+	}
 }
 ```
 
@@ -578,8 +581,8 @@ go get github.com/IT-Kamianets/blockchain-testing@latest
 
 Requirements:
 
-- Go 1.27 or later
-- Docker, only for the multi-validator local network
+- Go 1.27 and Cosmos SDK v0.55
+- blockchain-core and blockchain-chain v0.2.0
 
 ## Clients
 

@@ -165,7 +165,7 @@
 		"dependencies": [
 			"blockchain-core"
 		],
-		"version": "0.1.0",
+		"version": "0.1.1",
 		"license": "MIT",
 		"moduleId": "github.com/IT-Kamianets/blockchain-token",
 		"requirements": [
@@ -174,9 +174,9 @@
 		],
 		"usage": "Add the module to the chain's app config with a module account that may mint and burn; the chain constructor will do it for you. Governance or genesis sets the creation fee and, if needed, the accounts allowed to create denoms. An account sends MsgCreateDenom and becomes the admin; the admin mints within the cap, burns from its own balance, sets the bank metadata, and can pass control to another account or renounce it to fix the supply forever.",
 		"current": [
-			"v0.1.0 on Cosmos SDK v0.55",
+			"v0.1.1 on Cosmos SDK v0.55",
 			"Create, mint, burn, metadata, supply cap, hand over and renounce control",
-			"Keeper tests for every message, plus real transactions and the Cosmos SDK simulation in a chain scaffolded by Ignite v30"
+			"Keeper tests, integration tests on blockchain-testing with the real bank module, and the Cosmos SDK simulation in a chain scaffolded by Ignite v30"
 		],
 		"features": [
 			"Create a denom named factory/{creator}/{subdenom}; the creator becomes its admin and minimal bank metadata is set.",
@@ -193,7 +193,7 @@
 		"roadmap": [
 			"Decision recorded: an own module on the tokenfactory design (v0.1.0)",
 			"Messages, queries, CLI, events and simulation (v0.1.0)",
-			"Tests on the shared fixtures of blockchain-testing",
+			"Integration tests on blockchain-testing (v0.1.1)",
 			"TypeScript messages in blockchain-client",
 			"Security review before the first public testnet"
 		],
@@ -234,7 +234,7 @@
 		"slug": "blockchain-testing",
 		"name": "blockchain-testing",
 		"group": "Tooling",
-		"status": "planned",
+		"status": "released",
 		"milestone": "MVP",
 		"language": "go",
 		"summary": "Testing for chains and modules: keeper fixtures, in-process test networks, funded accounts, genesis checks and upgrade tests.",
@@ -246,34 +246,36 @@
 		"dependencies": [
 			"blockchain-core"
 		],
-		"version": "",
+		"version": "0.1.0",
 		"license": "MIT",
 		"moduleId": "github.com/IT-Kamianets/blockchain-testing",
 		"requirements": [
-			"Go 1.27 or later",
-			"Docker, only for the multi-validator local network"
+			"Go 1.27 and Cosmos SDK v0.55",
+			"blockchain-core and blockchain-chain v0.2.0"
 		],
-		"usage": "Use it from Go tests in a chain or module repository. NewApp builds the application in memory with the modules you list, Fund gives test accounts coins, and Network starts validators in the test process. For upgrades, UpgradeTest starts the chain from the old version, passes the upgrade proposal and checks the state after the migration.",
-		"current": [],
+		"usage": "Use it from Go tests in a module or chain repository. chaintest.NewApp builds an in-memory app with the real auth and bank keepers and the modules under test, optionally from chain.yaml; Deliver runs messages and returns their events. GenesisRoundTrip checks export and import, RehearseUpgrade runs a blockchain-core upgrade registry through x/upgrade, and Network starts validators in the test process.",
+		"current": [
+			"v0.1.0 on Cosmos SDK v0.55",
+			"In-memory app, chain spec, genesis round trip, upgrade rehearsal and in-process networks",
+			"Used by the integration tests of blockchain-token"
+		],
 		"features": [
-			"Keeper fixtures: one module with its real dependencies, in memory.",
-			"Application tests: the full app from the chain spec, funded accounts, sending messages and reading events.",
-			"In-process networks with several validators for CLI and gRPC tests.",
-			"Genesis checks: export, validate and import the chain state.",
-			"Upgrade rehearsal: from the old version through a governance proposal to the new handler.",
-			"A local multi-validator network in Docker for manual testing."
+			"Application tests: the real auth and bank keepers with the modules under test, funded accounts, messages with their events, gRPC queries.",
+			"The chain spec: prefix, native coin metadata and funded accounts from chain.yaml.",
+			"Genesis checks: export, validate, import into a fresh app and compare.",
+			"Upgrade rehearsal: a blockchain-core upgrade registry through the real x/upgrade keeper, from chosen module versions.",
+			"In-process networks with several validators, RPC, REST and gRPC, from a depinject app config."
 		],
 		"examples": [
-			"blockchain-token tests that minting above the supply cap fails.",
-			"UAG rehearses every upgrade in CI before it is proposed on the testnet."
+			"blockchain-token tests that minting above the supply cap fails, with the real bank module.",
+			"A chain rehearses every upgrade in CI before it is proposed on the testnet."
 		],
 		"roadmap": [
-			"Keeper fixtures",
-			"Application tests from the chain spec",
-			"In-process networks",
-			"Genesis export and import checks",
-			"Upgrade rehearsal",
-			"Local multi-validator network"
+			"Application tests from the chain spec (v0.1.0)",
+			"Genesis round trip and upgrade rehearsal (v0.1.0)",
+			"In-process networks (v0.1.0)",
+			"Signed transactions with fees on networks",
+			"Local multi-validator network in Docker"
 		],
 		"related": [
 			"blockchain-core",
@@ -282,27 +284,31 @@
 		],
 		"api": [
 			{
-				"name": "NewApp(t, Options{Spec, Modules})",
-				"text": "Builds the application in memory for one test."
+				"name": "chaintest.NewApp(t, Options{Spec, StoreKeys, ModuleAccounts, Codecs, Modules, Upgrade})",
+				"text": "Builds the app for one test; Modules creates your keepers from the real auth and bank keepers."
 			},
 			{
-				"name": "app.Fund(address, coins)",
-				"text": "Gives a test account coins through the bank module."
+				"name": "app.Account(name), app.Fund(addr, coins), app.Balance(addr, denom)",
+				"text": "Stable test addresses, coins through the bank module, balances."
 			},
 			{
-				"name": "app.Deliver(msgs...)",
-				"text": "Runs messages in a block and returns the result and events."
+				"name": "app.Deliver(msg), app.QueryConn(), app.NextBlock()",
+				"text": "Runs a message and returns its response and events; a gRPC connection for query clients; the next block with its blockers."
 			},
 			{
-				"name": "Network(t, validators)",
+				"name": "chaintest.GenesisRoundTrip(t, build, fill)",
+				"text": "Checks that the state survives export and import."
+			},
+			{
+				"name": "chaintest.RehearseUpgrade(t, app, UpgradeRehearsal{Registry, Name, FromVersions, Before, After})",
+				"text": "Runs a software upgrade and checks the migrated state."
+			},
+			{
+				"name": "chaintest.Network(t, NetworkOptions{AppConfig, Validators, Spec})",
 				"text": "Starts an in-process network with RPC, REST and gRPC."
-			},
-			{
-				"name": "UpgradeTest(t, From, To, UpgradeName)",
-				"text": "Rehearses a software upgrade and returns the migrated state."
 			}
 		],
-		"example": "func TestMintRespectsCap(t *testing.T) {\n\tapp := chaintest.NewApp(t, chaintest.Options{Spec: \"../chain.yaml\"})\n\talice := app.Account(\"alice\")\n\n\tapp.Deliver(token.NewMsgCreateDenom(alice, \"points\", 100))\n\t_, err := app.Deliver(token.NewMsgMint(alice, \"101factory/\"+alice.String()+\"/points\", alice))\n\trequire.ErrorIs(t, err, token.ErrSupplyCap)\n}"
+		"example": "func TestMintRespectsCap(t *testing.T) {\n\tapp, _ := newApp(t) // chaintest.NewApp with the token module and chain.yaml\n\talice := app.Account(\"alice\")\n\n\tres := app.MustDeliver(&types.MsgCreateDenom{Creator: app.Address(alice), Subdenom: \"points\", MaxSupply: math.NewInt(100)})\n\tvar created types.MsgCreateDenomResponse\n\tapp.Unpack(res, &created)\n\n\t_, err := app.Deliver(&types.MsgMint{Admin: app.Address(alice), Amount: sdk.NewInt64Coin(created.Denom, 101)})\n\tif !types.IsErr(err, types.ErrSupplyCap) {\n\t\tt.Fatal(err)\n\t}\n}"
 	},
 	{
 		"slug": "blockchain-client",
