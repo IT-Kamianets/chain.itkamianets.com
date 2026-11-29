@@ -7,7 +7,13 @@
 		"status": "planned",
 		"description": "UAG is a separate product: an independent blockchain with its own validators and native coin, built on Cosmos SDK and CometBFT from the Sovereign chain constructor. Accounts on UAG can issue additional tokens with blockchain-token, and applications connect to it through blockchain-client.",
 		"constructorSlug": "chain",
-		"packages": ["blockchain-core", "blockchain-chain", "blockchain-token", "blockchain-testing", "blockchain-client"],
+		"packages": [
+			"blockchain-core",
+			"blockchain-chain",
+			"blockchain-token",
+			"blockchain-testing",
+			"blockchain-client"
+		],
 		"parts": [
 			{
 				"name": "uag-chain",
@@ -38,32 +44,47 @@
 		"slug": "wcoin",
 		"name": "wCoin",
 		"icon": "transfer-horizontal",
-		"tagline": "An independent Cosmos SDK blockchain",
-		"status": "planned",
-		"description": "wCoin is a separate product: an independent blockchain with its own validators and native coin, built on Cosmos SDK and CometBFT from the Sovereign chain constructor. Accounts on wCoin can issue additional tokens with blockchain-token, and applications connect to it through blockchain-client.",
+		"tagline": "One currency for the WAW ecosystem (coin.webart.work)",
+		"status": "in-progress",
+		"description": "wCoin is one currency for the WAW ecosystem: games first, then apps and services. Players earn it, top it up, spend it in every participating product and trade game items with each other. The chain is generated from the Sovereign chain constructor and lives in the WebArtWork/wCoin repository, with its website at webartwork.github.io/wCoin and development builds of wcoind. There is no public network yet: supply, validators, custody, items and fees are still open decisions.",
 		"constructorSlug": "chain",
-		"packages": ["blockchain-core", "blockchain-chain", "blockchain-token", "blockchain-testing", "blockchain-client"],
+		"packages": [
+			"blockchain-core",
+			"blockchain-chain",
+			"blockchain-token",
+			"blockchain-identity",
+			"blockchain-rewards",
+			"blockchain-testing",
+			"blockchain-client"
+		],
 		"parts": [
 			{
-				"name": "wcoin-chain",
-				"text": "The chain itself: the Cosmos SDK application, its chain spec and the wcoind binary."
+				"name": "WebArtWork/wCoin",
+				"text": "The chain: the Cosmos SDK application, chain.yaml, the wcoind binary, the website in /docs and the validator kit."
+			},
+			{
+				"name": "WAW services",
+				"text": "Wallet and account mapping, top-up payments, cashback and refunds: WAW products outside the chain."
 			}
 		],
 		"features": [
-			"Its own native coin for fees and staking.",
-			"Additional tokens issued by accounts on the chain.",
-			"Applications connect through the TypeScript client SDK.",
-			"Upgrades through governance proposals, rehearsed in CI."
+			"Native coin wCoin (WCOIN), base unit uwcoin with 6 decimals, addresses wcoin1...",
+			"Rewards for gameplay and campaigns through blockchain-rewards programs.",
+			"Only approved games and products issue rewards and items, through blockchain-identity roles.",
+			"Bonus wCoin is tracked by the wallet service; the chain holds one coin."
 		],
 		"openDecisions": [
-			"Native coin name, units and initial supply",
-			"Validator set and staking parameters",
-			"Who may create tokens and the creation fee",
-			"Launch date of the public testnet"
+			"Initial supply, its accounts and inflation",
+			"Validators and staking parameters",
+			"Custody: user keys, WAW-held keys or both",
+			"Which game items go on chain, fungible or unique",
+			"Token creation policy, gas price and marketplace fee",
+			"Legal review of top-up, refunds, exchange and cash-out"
 		],
 		"roadmap": [
-			"Chain spec and repository from the Sovereign chain constructor",
-			"Local network with additional tokens",
+			"Requirements from coin.webart.work and the first decisions (name, prefix, coin)",
+			"Chain repository, website and development builds (v0.1.0)",
+			"Marketplace module for game items (blockchain-market)",
 			"Public testnet",
 			"Security review",
 			"Mainnet genesis"
