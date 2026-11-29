@@ -20,7 +20,7 @@ const STATUSES = ['planned', 'in-progress', 'released'];
 const GROUPS = ['Core', 'Modules', 'Tooling', 'Clients'];
 const MILESTONES = ['MVP', 'Later'];
 const GO_MODULE = (slug) => `github.com/IT-Kamianets/${slug}`;
-const NPM_NAME = (slug) => `@itkamianets/${slug}`;
+const NPM_NAME = (slug) => `@wawjs/${slug}`;
 const bySlug = new Map(packages.map((item) => [item.slug, item]));
 
 assert.equal(bySlug.size, packages.length, 'Duplicate package slug');

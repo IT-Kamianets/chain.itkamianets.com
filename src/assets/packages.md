@@ -32,7 +32,7 @@ Each layer uses only the layers above it. A chain's own decisions, such as its c
 
 **Start a chain from a starter repository.** Clone the Sovereign chain constructor under your chain's name; its AGENTS.md walks you or your AI agent through the first decisions. Full flow: https://chain.itkamianets.com/docs/create-a-chain
 
-**Add a package.** Chain packages: `go get <module path>@latest`. The client: `npm install @itkamianets/blockchain-client`.
+**Add a package.** Chain packages: `go get <module path>@latest`. The client: `npm install @wawjs/blockchain-client`.
 
 **Name your own repositories** `<chain>-<part>`, such as `uag-chain`. A module that a second chain needs moves to the framework as `blockchain-<name>`.
 
@@ -720,7 +720,7 @@ The TypeScript client SDK for applications: connect to a chain, read balances an
 
 | | |
 |---|---|
-| npm | `@itkamianets/blockchain-client` |
+| npm | `@wawjs/blockchain-client` |
 | Status | in progress, first release |
 | Depends on | nothing in the framework |
 | Used by | nothing in the framework |
@@ -738,7 +738,7 @@ The TypeScript client SDK for applications: connect to a chain, read balances an
 
 **Includes:**
 
-- v0.1.1 released on GitHub, on CosmJS 0.39; publishing to npm as @itkamianets/blockchain-client is the next step
+- v0.1.1 released on GitHub, on CosmJS 0.39; publishing to npm as @wawjs/blockchain-client is the next step
 - Queries, signing, token helpers, display amounts, chain info from chain.yaml and for wallets
 - Unit tests and an integration test against a real chain with the token module
 - On master, not yet released: identity and rewards helpers, Amino JSON converters for Ledger signing, and the gasAdjustment option
@@ -760,7 +760,7 @@ The TypeScript client SDK for applications: connect to a chain, read balances an
 **Example:**
 
 ```ts
-import { chainInfoFromSpec, createChainClient, signerFromMnemonic } from '@itkamianets/blockchain-client';
+import { chainInfoFromSpec, createChainClient, signerFromMnemonic } from '@wawjs/blockchain-client';
 
 const chain = chainInfoFromSpec(chainYaml, { rpc: 'http://localhost:26657', gasPrice: '0.025' });
 const client = await createChainClient({ chain, signer: await signerFromMnemonic(mnemonic, chain) });
@@ -773,7 +773,7 @@ await client.balances('demo1bob...'); // [{ denom, amount: '1000', display: ... 
 **Install:**
 
 ```text
-npm install @itkamianets/blockchain-client
+npm install @wawjs/blockchain-client
 ```
 
 Requirements:

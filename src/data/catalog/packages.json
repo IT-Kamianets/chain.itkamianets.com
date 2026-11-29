@@ -350,14 +350,14 @@
 		"dependencies": [],
 		"version": "",
 		"license": "MIT",
-		"moduleId": "@itkamianets/blockchain-client",
+		"moduleId": "@wawjs/blockchain-client",
 		"requirements": [
 			"Node.js 22 or later, or a modern browser",
 			"A wallet or a signer from CosmJS for transactions"
 		],
 		"usage": "Read the chain info from the chain's chain.yaml with chainInfoFromSpec, or write it yourself, and connect with createChainClient. Queries work without a signer; for transactions pass the user's wallet in a browser or a signer from a mnemonic on a server. client.token builds, signs and broadcasts the token messages with a fee estimated from a simulation.",
 		"current": [
-			"v0.1.1 released on GitHub, on CosmJS 0.39; publishing to npm as @itkamianets/blockchain-client is the next step",
+			"v0.1.1 released on GitHub, on CosmJS 0.39; publishing to npm as @wawjs/blockchain-client is the next step",
 			"Queries, signing, token helpers, display amounts, chain info from chain.yaml and for wallets",
 			"Unit tests and an integration test against a real chain with the token module",
 			"On master, not yet released: identity and rewards helpers, Amino JSON converters for Ledger signing, and the gasAdjustment option"
@@ -431,7 +431,7 @@
 				"text": "Returns the chain info a wallet needs to add the chain."
 			}
 		],
-		"example": "import { chainInfoFromSpec, createChainClient, signerFromMnemonic } from '@itkamianets/blockchain-client';\n\nconst chain = chainInfoFromSpec(chainYaml, { rpc: 'http://localhost:26657', gasPrice: '0.025' });\nconst client = await createChainClient({ chain, signer: await signerFromMnemonic(mnemonic, chain) });\n\nconst { denom } = await client.token.createDenom({ subdenom: 'points', maxSupply: '1000000' });\nawait client.token.mint({ amount: { denom, amount: '1000' }, recipient: 'demo1bob...' });\nawait client.balances('demo1bob...'); // [{ denom, amount: '1000', display: ... }]"
+		"example": "import { chainInfoFromSpec, createChainClient, signerFromMnemonic } from '@wawjs/blockchain-client';\n\nconst chain = chainInfoFromSpec(chainYaml, { rpc: 'http://localhost:26657', gasPrice: '0.025' });\nconst client = await createChainClient({ chain, signer: await signerFromMnemonic(mnemonic, chain) });\n\nconst { denom } = await client.token.createDenom({ subdenom: 'points', maxSupply: '1000000' });\nawait client.token.mint({ amount: { denom, amount: '1000' }, recipient: 'demo1bob...' });\nawait client.balances('demo1bob...'); // [{ denom, amount: '1000', display: ... }]"
 	},
 	{
 		"slug": "blockchain-rewards",

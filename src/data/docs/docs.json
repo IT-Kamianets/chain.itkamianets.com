@@ -750,11 +750,11 @@
 					},
 					{
 						"type": "code",
-						"code": "import { chainInfoFromSpec, createChainClient } from '@itkamianets/blockchain-client';\n\nconst chain = chainInfoFromSpec(chainYaml, { rpc: 'http://localhost:26657' });\nconst client = await createChainClient({ chain });\n\nconst balances = await client.balances('demo1...');\n// [{ denom: 'udemo', amount: '1500000', display: '1.5 demo' }, ...]"
+						"code": "import { chainInfoFromSpec, createChainClient } from '@wawjs/blockchain-client';\n\nconst chain = chainInfoFromSpec(chainYaml, { rpc: 'http://localhost:26657' });\nconst client = await createChainClient({ chain });\n\nconst balances = await client.balances('demo1...');\n// [{ denom: 'udemo', amount: '1500000', display: '1.5 demo' }, ...]"
 					},
 					{
 						"type": "p",
-						"text": "`chainInfoFromSpec` reads the chain ID, the address prefix and the native coin from the chain's own `chain.yaml`. The client is released on GitHub (v0.1.0) and will be published on npm as `@itkamianets/blockchain-client`; the full API is in its [README](https://github.com/IT-Kamianets/blockchain-client#readme)."
+						"text": "`chainInfoFromSpec` reads the chain ID, the address prefix and the native coin from the chain's own `chain.yaml`. The client is released on GitHub (v0.1.0) and will be published on npm as `@wawjs/blockchain-client`; the full API is in its [README](https://github.com/IT-Kamianets/blockchain-client#readme)."
 					}
 				]
 			},

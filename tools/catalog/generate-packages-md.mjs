@@ -159,7 +159,7 @@ Each layer uses only the layers above it. A chain's own decisions, such as its c
 
 **Start a chain from a starter repository.** Clone the Sovereign chain constructor under your chain's name; its AGENTS.md walks you or your AI agent through the first decisions. Full flow: ${siteUrl}/docs/create-a-chain
 
-**Add a package.** Chain packages: \`go get <module path>@latest\`. The client: \`npm install @itkamianets/blockchain-client\`.
+**Add a package.** Chain packages: \`go get <module path>@latest\`. The client: \`npm install @wawjs/blockchain-client\`.
 
 **Name your own repositories** \`<chain>-<part>\`, such as \`uag-chain\`. A module that a second chain needs moves to the framework as \`blockchain-<name>\`.
 
