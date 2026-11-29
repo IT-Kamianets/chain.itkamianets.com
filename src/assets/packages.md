@@ -145,15 +145,15 @@ UAG is a separate product: an independent blockchain with its own validators and
 
 ### wCoin
 
-wCoin is a separate product: an independent blockchain with its own validators and native coin, built on Cosmos SDK and CometBFT from the Sovereign chain constructor. Accounts on wCoin can issue additional tokens with blockchain-token, and applications connect to it through blockchain-client.
+wCoin is one currency for the WAW ecosystem: games first, then apps and services. Players earn it, top it up, spend it in every participating product and trade game items with each other. The chain is generated from the Sovereign chain constructor and lives in the WebArtWork/wCoin repository, with its website at webartwork.github.io/wCoin and development builds of wcoind. There is no public network yet: supply, validators, custody, items and fees are still open decisions.
 
 | | |
 |---|---|
-| Status | planned |
+| Status | in progress |
 | Constructor | Sovereign chain |
-| Framework packages | [`blockchain-core`](#blockchain-core), [`blockchain-chain`](#blockchain-chain), [`blockchain-token`](#blockchain-token), [`blockchain-testing`](#blockchain-testing), [`blockchain-client`](#blockchain-client) |
-| Own repositories (planned names) | `wcoin-chain` |
-| Decided by the chain | Native coin name, units and initial supply; Validator set and staking parameters; Who may create tokens and the creation fee; Launch date of the public testnet |
+| Framework packages | [`blockchain-core`](#blockchain-core), [`blockchain-chain`](#blockchain-chain), [`blockchain-token`](#blockchain-token), [`blockchain-identity`](#blockchain-identity), [`blockchain-rewards`](#blockchain-rewards), [`blockchain-testing`](#blockchain-testing), [`blockchain-client`](#blockchain-client) |
+| Own repositories (planned names) | `wcoin-chain`, `wcoin-services` |
+| Decided by the chain | Initial supply, its accounts and inflation; Validators and staking parameters; Custody: user keys, WAW-held keys or both; Which game items go on chain, fungible or unique; Token creation policy, gas price and marketplace fee; Legal review of top-up, refunds, exchange and cash-out |
 | Page | https://chain.itkamianets.com/chains/wcoin |
 
 ## Core

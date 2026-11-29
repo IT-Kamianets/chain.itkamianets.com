@@ -59,11 +59,11 @@
 		],
 		"parts": [
 			{
-				"name": "WebArtWork/wCoin",
+				"name": "wcoin-chain",
 				"text": "The chain: the Cosmos SDK application, chain.yaml, the wcoind binary, the website in /docs and the validator kit."
 			},
 			{
-				"name": "WAW services",
+				"name": "wcoin-services",
 				"text": "Wallet and account mapping, top-up payments, cashback and refunds: WAW products outside the chain."
 			}
 		],
