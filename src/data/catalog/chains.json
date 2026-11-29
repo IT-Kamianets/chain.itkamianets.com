@@ -46,7 +46,7 @@
 		"icon": "transfer-horizontal",
 		"tagline": "One currency for the WAW ecosystem (coin.webart.work)",
 		"status": "in-progress",
-		"description": "wCoin is one currency for the WAW ecosystem: games first, then apps and services. Players earn it, top it up, spend it in every participating product and trade game items with each other. The chain is generated from the Sovereign chain constructor and lives in the WebArtWork/wCoin repository, with its website at webartwork.github.io/wCoin and development builds of wcoind. There is no public network yet: supply, validators, custody, items and fees are still open decisions.",
+		"description": "wCoin is one currency for the WAW ecosystem: games first, then apps and services. Players earn it, top it up, spend it in every participating product and trade game items with each other. The chain is generated from the Sovereign chain constructor and lives in the WebArtWork/wCoin repository, with its website at webartwork.github.io/wCoin and a development pre-release of wcoind (v0.1.0) only. There is no public network yet: supply, validators, custody, items and fees are still open decisions.",
 		"constructorSlug": "chain",
 		"packages": [
 			"blockchain-core",
@@ -78,13 +78,14 @@
 			"Validators and staking parameters",
 			"Custody: user keys, WAW-held keys or both",
 			"Which game items go on chain, fungible or unique",
-			"Token creation policy, gas price and marketplace fee",
+			"Token creation policy",
+			"Gas price and marketplace fee",
 			"Legal review of top-up, refunds, exchange and cash-out"
 		],
 		"roadmap": [
 			"Requirements from coin.webart.work and the first decisions (name, prefix, coin)",
 			"Chain repository, website and development builds (v0.1.0)",
-			"Marketplace module for game items (blockchain-market)",
+			"Marketplace module for game items (blockchain-market: built, not yet in wCoin)",
 			"Public testnet",
 			"Security review",
 			"Mainnet genesis"

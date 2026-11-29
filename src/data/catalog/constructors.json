@@ -26,7 +26,8 @@
 		],
 		"optional": [
 			"blockchain-client",
-			"blockchain-ibc"
+			"blockchain-ibc",
+			"blockchain-market"
 		],
 		"sdkModules": [
 			"auth",
@@ -51,7 +52,8 @@
 			"The chain's website on GitHub Pages: status, blocks, transactions, accounts, validators, tokens, endpoints and Add to Keplr",
 			"A validator kit: join a network, become a validator, launch one, Cosmovisor, systemd, Docker, Prometheus and Grafana",
 			"Binaries for Linux, macOS and Windows on every version tag, an installer that checks checksums, and upgrade info for Cosmovisor",
-			"CI that runs the tests, checks the generated files and starts the chain to test every framework module"
+			"CI that runs the tests, checks the generated files and starts the chain to test every framework module",
+			"blockchain-market, the marketplace module, is being added as an optional module with its parameters in chain.yaml"
 		],
 		"contents": [
 			{

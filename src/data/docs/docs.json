@@ -117,7 +117,7 @@
 						"type": "ul",
 						"items": [
 							"**Core** (1): `blockchain-core`, the shared conventions every package uses.",
-							"**Modules** (4): `blockchain-token` for additional tokens in the first release; `blockchain-rewards`, `blockchain-identity` and `blockchain-ibc` later.",
+							"**Modules** (5): `blockchain-token` for additional tokens in the first release; `blockchain-rewards`, `blockchain-identity` and `blockchain-ibc` later; `blockchain-market`, a marketplace for items, in progress.",
 							"**Tooling** (2): `blockchain-chain` for the chain spec and `blockchain-testing` for tests.",
 							"**Clients** (1): `blockchain-client`, the TypeScript SDK for applications.",
 							"**Constructors** (3): Sovereign chain for the chain itself, with its website and validator kit; dApp for an Angular app on a chain; Unity dApp for a game on a chain, built on 3D ITKP.",
@@ -131,7 +131,7 @@
 				"blocks": [
 					{
 						"type": "p",
-						"text": "The framework is being built. **Released** on Cosmos SDK v0.55: `blockchain-core` (v0.2.0), `blockchain-chain` (v0.3.0), `blockchain-token` (v0.2.0), `blockchain-testing` (v0.1.2), `blockchain-identity`, `blockchain-rewards` and `blockchain-ibc` (v0.1), and the Sovereign chain constructor (v0.1.1); `blockchain-client` v0.1.1 is on GitHub and comes to npm next. The dApp and Unity constructors and the chains are still **planned**. The framework roadmap is on [Contributing](/docs/contributing); the live backlog, with votes and requests, is on [Development](/development)."
+						"text": "The framework is being built. **Released** on Cosmos SDK v0.55: `blockchain-core` (v0.2.0), `blockchain-chain` (v0.3.0), `blockchain-token` (v0.2.0), `blockchain-testing` (v0.1.2), `blockchain-identity`, `blockchain-rewards` and `blockchain-ibc` (v0.1), and the Sovereign chain constructor (v0.1.1); `blockchain-client` v0.1.1 is on GitHub and comes to npm next. `blockchain-market` is **in progress** and not on GitHub yet; work on `master` that is not released yet is marked on each package's page. The dApp and Unity constructors and UAG are still **planned**; wCoin is in progress. The framework roadmap is on [Contributing](/docs/contributing); the live backlog, with votes and requests, is on [Development](/development)."
 					}
 				]
 			},
@@ -817,7 +817,7 @@
 				"blocks": [
 					{
 						"type": "p",
-						"text": "Consensus, slashing and upgrades behave differently with more than one validator. `blockchain-testing` provides a local network of several validators in Docker, built from the same chain spec, for testing these by hand."
+						"text": "Consensus, slashing and upgrades behave differently with more than one validator. On `master` (not yet released), `blockchain-testing` has `localnet/`: N validators of a chain binary in Docker, driven by `localnet.sh build`, `init`, `up`, `status`, `logs`, `down` and `clean`. Its Docker run is not verified yet."
 					}
 				]
 			},
@@ -828,7 +828,7 @@
 						"type": "ol",
 						"items": [
 							"Review the testnet values in `chain.yaml`: chain ID, accounts, voting periods, staking parameters.",
-							"Write the testnet config with `blockchain-chain ignite --network testnet` and create the genesis from it with `ignite cosmos chain init --config config.testnet.yml`.",
+							"Write the testnet config with `blockchain-chain ignite --network testnet` and create the genesis from it with `ignite cosmos chain init --config config.testnet.yml`. On `master` (not yet released), `blockchain-chain genesis -network testnet -binary demod` writes the genesis directly from `chain.yaml`, with `genesis_time`, per network `modules` and validators by `gentx` or `pubkey`, and prints its sha256; `-check` guards it in CI.",
 							"Each validator creates its key and a genesis transaction with `demod genesis gentx`; the coordinator adds them with `demod genesis collect-gentxs` and publishes the final genesis.",
 							"Validators start their nodes with the published genesis, seed nodes and persistent peers.",
 							"Open the RPC, REST and gRPC endpoints, a faucet and an explorer for developers."
@@ -870,7 +870,7 @@
 							[
 								"Network",
 								"several validators, CLI, RPC and gRPC",
-								"`chaintest.Network`"
+								"`chaintest.Network`; signed transactions with fees through `chaintest.NewTxClient` (on `master`)"
 							],
 							[
 								"Upgrade",
@@ -909,7 +909,8 @@
 							"All Go tests with the race detector.",
 							"Protobuf lint and breaking change checks.",
 							"Genesis export and import.",
-							"The upgrade rehearsal for every pending upgrade."
+							"The upgrade rehearsal for every pending upgrade.",
+							"For a network with a committed genesis: `blockchain-chain genesis -check` (on `master`)."
 						]
 					}
 				]
@@ -1109,7 +1110,7 @@
 							"One repository per package, named after it, such as `blockchain-token`.",
 							"One repository per constructor: `blockchain-constructor-<kind>`.",
 							"Each chain has its own repositories, named `<chain>-<part>`. Chains are separate products and are not part of the framework.",
-							"Everything lives in the [IT-Kamianets GitHub organization](https://github.com/IT-Kamianets). Every package and the Sovereign chain constructor have releases; the dApp and Unity constructor repositories are still empty."
+							"Everything lives in the [IT-Kamianets GitHub organization](https://github.com/IT-Kamianets). The packages and the Sovereign chain constructor have releases, except `blockchain-market`, which is not on GitHub yet; the dApp and Unity constructor repositories are still empty."
 						]
 					}
 				]

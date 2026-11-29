@@ -101,30 +101,34 @@
 			"Ignite CLI v30 for local development",
 			"A chain created from the chain constructor, or an existing Cosmos SDK chain"
 		],
-		"usage": "Describe the chain in chain.yaml at the root of its repository. Run blockchain-chain validate in CI and blockchain-chain ignite to write config.yml and the Go constants in app/chainspec. The CLI is downloaded from the GitHub releases for Linux, macOS and Windows; go get adds the spec, ignite and gen packages to your own tools.",
+		"usage": "Describe the chain in chain.yaml at the root of its repository. Run blockchain-chain validate in CI and blockchain-chain ignite to write config.yml and the Go constants in app/chainspec. The CLI is downloaded from the GitHub releases for Linux, macOS and Windows; go get adds the spec, ignite and gen packages to your own tools. On master, blockchain-chain genesis writes the genesis of a testnet or mainnet.",
 		"current": [
 			"v0.3.0 on blockchain-core v0.2.0 and Cosmos SDK v0.55",
 			"validate, ignite, site and version commands",
 			"Binaries for Linux, macOS and Windows on amd64 and arm64, with checksums",
-			"Checked against a chain scaffolded by Ignite v30: it builds, starts and produces blocks"
+			"Checked against a chain scaffolded by Ignite v30: it builds, starts and produces blocks",
+			"On master, not yet released: the genesis command and module parameters per network"
 		],
 		"features": [
 			"One chain spec: chain ID, name, address prefix, native coin, genesis accounts, validators and module parameters.",
 			"Validation that reports every problem at once, with the rules of blockchain-core for the prefix and the coin.",
 			"Networks: local plus named networks such as testnet, each with its own chain ID, accounts and validators. Real networks never get generated keys.",
-			"Writes the Ignite config.yml and the consensus critical constants compiled into the chain binary."
+			"Writes the Ignite config.yml and the consensus critical constants compiled into the chain binary.",
+			"genesis: the genesis.json of a testnet or mainnet from chain.yaml and the chain binary's default genesis, with genesis_time, total_supply and validators by gentx or consensus pubkey. The output is deterministic, the sha256 is printed, -check guards a committed file in CI, and no chain is ever run (on master, not yet released).",
+			"Module parameters per network: networks.<name>.modules merge over the top level modules, for genesis and for ignite --network (on master, not yet released)."
 		],
 		"examples": [
 			"A chain keeps its chain ID, prefix and native coin in chain.yaml, and CI runs blockchain-chain validate on every pull request.",
-			"A testnet config is written with blockchain-chain ignite --network testnet and started with ignite cosmos chain init --config config.testnet.yml."
+			"A testnet config is written with blockchain-chain ignite --network testnet and started with ignite cosmos chain init --config config.testnet.yml.",
+			"CI checks the committed testnet genesis with blockchain-chain genesis -network testnet -base base-genesis.json -check, and node operators compare the printed sha256."
 		],
 		"roadmap": [
 			"Chain spec format, version 1 (v0.1.0)",
 			"validate and ignite commands (v0.1.0)",
 			"Constants in their own package, Cosmos SDK v0.55 (v0.2.0)",
 			"site command for the chain website (v0.3.0)",
-			"genesis command for testnets and mainnets",
-			"Module parameters per network"
+			"genesis command for testnets and mainnets (on master, not yet released)",
+			"Module parameters per network (on master, not yet released)"
 		],
 		"related": [
 			"blockchain-core",
@@ -144,6 +148,10 @@
 				"text": "Writes docs/chain.json, the settings of the chain's website, from chain.yaml."
 			},
 			{
+				"name": "blockchain-chain genesis -network <name> (-base FILE | -binary BIN) [-o FILE] [-prelaunch] [-check]",
+				"text": "On master, not yet released: writes genesis.<network>.json from chain.yaml (chain ID, genesis time, coin, module parameters, accounts, validators by gentx or pubkey, supply) and prints its sha256. -prelaunch leaves the validators out for their gentxs; -check writes nothing and fails when the committed file is stale. It never runs a chain."
+			},
+			{
 				"name": "blockchain-chain version",
 				"text": "Prints the version."
 			},
@@ -152,7 +160,7 @@
 				"text": "The same steps in Go, for tests and custom tools."
 			}
 		],
-		"example": "# chain.yaml\nversion: 1\n\nchain:\n  id: demo-local-1\n  name: Demo Chain\n  prefix: demo\n\ncoin:\n  name: Demo Coin\n  symbol: DEMO\n  display: demo\n  exponent: 6          # 1 demo = 10^6 udemo\n\naccounts:              # balances in display units\n  - name: alice\n    balance: \"1000000\"\nvalidators:\n  - name: alice\n    bonded: \"100000\"\n\nmodules:\n  staking:\n    unbonding_time: 1814400s\n\nnetworks:\n  testnet:\n    chain_id: demo-test-1\n    accounts:\n      - { name: founder, address: demo1..., balance: \"10000000\" }\n    validators:\n      - { name: founder, bonded: \"1000000\" }"
+		"example": "# chain.yaml\nversion: 1\n\nchain:\n  id: demo-local-1\n  name: Demo Chain\n  prefix: demo\n\ncoin:\n  name: Demo Coin\n  symbol: DEMO\n  display: demo\n  exponent: 6          # 1 demo = 10^6 udemo\n\naccounts:              # balances in display units\n  - name: alice\n    balance: \"1000000\"\nvalidators:\n  - name: alice\n    bonded: \"100000\"\n\nmodules:\n  staking:\n    unbonding_time: 1814400s\n\nnetworks:\n  testnet:\n    chain_id: demo-test-1\n    genesis_time: \"2027-01-15T12:00:00Z\"   # for blockchain-chain genesis (on master)\n    total_supply: \"10000000\"\n    accounts:\n      - { name: founder, address: demo1..., balance: \"10000000\" }\n    validators:\n      - { name: founder, bonded: \"1000000\", gentx: gentx/founder.json }\n      # or: pubkey: <base64 ed25519>, moniker, commission\n    modules:            # merged over the top level modules (on master)\n      gov:\n        voting_period: 172800s"
 	},
 	{
 		"slug": "blockchain-token",
@@ -262,14 +270,17 @@
 		"current": [
 			"v0.1.2 on Cosmos SDK v0.55",
 			"In-memory app, chain spec, genesis round trip, upgrade rehearsal and in-process networks",
-			"Used by the tests of blockchain-token, blockchain-identity and blockchain-rewards"
+			"Used by the tests of blockchain-token, blockchain-identity and blockchain-rewards",
+			"On master, not yet released: signed transactions with fees on in-process networks, and localnet/ for N validators in Docker, whose Docker run is not verified yet"
 		],
 		"features": [
 			"Application tests: the real auth and bank keepers with the modules under test, funded accounts, messages with their events, gRPC queries.",
 			"The chain spec: prefix, native coin metadata and funded accounts from chain.yaml.",
 			"Genesis checks: export, validate, import into a fresh app and compare.",
 			"Upgrade rehearsal: a blockchain-core upgrade registry through the real x/upgrade keeper, from chosen module versions.",
-			"In-process networks with several validators, RPC, REST and gRPC, from a depinject app config."
+			"In-process networks with several validators, RPC, REST and gRPC, from a depinject app config.",
+			"Signed transactions with fees on in-process networks: NewTxClient with Broadcast, MustBroadcast, Send and WaitForTx, direct or Amino JSON signing, simulated gas, accounts funded through NetworkOptions.Accounts, the validators' MinGasPrices, and a *TxError that matches SDK errors (on master, not yet released).",
+			"localnet/: a Dockerfile template and localnet.sh (build, init, up, status, logs, down, clean, start) for N validators of a chain binary in Docker (on master, not yet released; the Docker run is not verified yet)."
 		],
 		"examples": [
 			"blockchain-token tests that minting above the supply cap fails, with the real bank module.",
@@ -279,8 +290,8 @@
 			"Application tests from the chain spec (v0.1.0)",
 			"Genesis round trip and upgrade rehearsal (v0.1.0)",
 			"In-process networks (v0.1.0)",
-			"Signed transactions with fees on networks",
-			"Local multi-validator network in Docker"
+			"Signed transactions with fees on networks (on master, not yet released)",
+			"Local multi-validator network in Docker (on master, not yet released; not yet run in Docker)"
 		],
 		"related": [
 			"blockchain-core",
@@ -311,6 +322,14 @@
 			{
 				"name": "chaintest.Network(t, NetworkOptions{AppConfig, Validators, Spec})",
 				"text": "Starts an in-process network with RPC, REST and gRPC."
+			},
+			{
+				"name": "chaintest.NewTxClient(t, n): Broadcast(from, opts, msgs...), MustBroadcast, Send(from, to, coins, opts), WaitForTx(hash)",
+				"text": "On master, not yet released: signs with fees and simulated gas, broadcasts, waits for the block and returns a *TxError that errors.Is matches with SDK errors. NetworkOptions gains Accounts and MinGasPrices."
+			},
+			{
+				"name": "localnet/localnet.sh build|init|up|status|logs|down|clean|start",
+				"text": "On master, not yet released: N validators of a chain binary in Docker, built from a Dockerfile template. Not yet run in Docker."
 			}
 		],
 		"example": "func TestMintRespectsCap(t *testing.T) {\n\tapp, _ := newApp(t) // chaintest.NewApp with the token module and chain.yaml\n\talice := app.Account(\"alice\")\n\n\tres := app.MustDeliver(&types.MsgCreateDenom{Creator: app.Address(alice), Subdenom: \"points\", MaxSupply: math.NewInt(100)})\n\tvar created types.MsgCreateDenomResponse\n\tapp.Unpack(res, &created)\n\n\t_, err := app.Deliver(&types.MsgMint{Admin: app.Address(alice), Amount: sdk.NewInt64Coin(created.Denom, 101)})\n\tif !types.IsErr(err, types.ErrSupplyCap) {\n\t\tt.Fatal(err)\n\t}\n}"
@@ -338,9 +357,10 @@
 		],
 		"usage": "Read the chain info from the chain's chain.yaml with chainInfoFromSpec, or write it yourself, and connect with createChainClient. Queries work without a signer; for transactions pass the user's wallet in a browser or a signer from a mnemonic on a server. client.token builds, signs and broadcasts the token messages with a fee estimated from a simulation.",
 		"current": [
-			"v0.1.0 released on GitHub, on CosmJS 0.39; publishing to npm as @itkamianets/blockchain-client is the next step",
+			"v0.1.1 released on GitHub, on CosmJS 0.39; publishing to npm as @itkamianets/blockchain-client is the next step",
 			"Queries, signing, token helpers, display amounts, chain info from chain.yaml and for wallets",
-			"Unit tests and an integration test against a real chain with the token module"
+			"Unit tests and an integration test against a real chain with the token module",
+			"On master, not yet released: identity and rewards helpers, Amino JSON converters for Ledger signing, and the gasAdjustment option"
 		],
 		"features": [
 			"Connect over CometBFT RPC; the client checks that the node is the expected chain.",
@@ -348,7 +368,11 @@
 			"Token helpers: create (with metadata in the same transaction), mint, burn, hand over and renounce control, metadata, queries.",
 			"Amounts: exact conversion between base and display units, no floating point.",
 			"Chain info from the same chain.yaml as the chain, and the chain info wallets such as Keplr accept.",
-			"ESM with types, for browsers and Node.js."
+			"ESM with types, for browsers and Node.js.",
+			"Identity helpers: setProfile, deleteProfile, grantRole, revokeRole, renounceRole, setRoleMsg and deleteRoleMsg for governance proposals, and the queries params, roles, role, roleMembers, accountRoles, hasRole and profile (on master, not yet released).",
+			"Rewards helpers: createProgram with an interval or an epochIdentifier, fundProgram, reportWeights, cancelProgram, and the queries params, program, programs and weights (on master, not yet released).",
+			"Amino JSON converters for the token, identity and rewards messages, so a Ledger can sign: createAminoTypes, frameworkAminoConverters, and aminoSignerFromMnemonic for tests (on master, not yet released).",
+			"A gasAdjustment option for the simulated gas, 1.6 by default (on master, not yet released)."
 		],
 		"examples": [
 			"A web wallet shows balances in display units, not in base units.",
@@ -358,13 +382,16 @@
 			"Generated types for blockchain-token (v0.1.0)",
 			"Queries, signing and token helpers (v0.1.0)",
 			"Chain info for wallets (v0.1.0)",
+			"Identity and rewards helpers (on master, not yet released)",
 			"Publishing on npm",
-			"Amino signing for Ledger",
+			"Amino signing for Ledger (on master, not yet released)",
 			"Types for the later framework modules"
 		],
 		"related": [
 			"blockchain-token",
-			"blockchain-chain"
+			"blockchain-chain",
+			"blockchain-identity",
+			"blockchain-rewards"
 		],
 		"api": [
 			{
@@ -382,6 +409,18 @@
 			{
 				"name": "client.token.createDenom({ subdenom, maxSupply?, metadata? })",
 				"text": "Creates a denom and returns its full name; mint, burn, changeAdmin, renounceAdmin and setMetadata work the same way."
+			},
+			{
+				"name": "client.identity.grantRole({ role, account, expires? }), client.identity.hasRole(account, role)",
+				"text": "On master: the identity messages and queries; setProfile, deleteProfile, revokeRole and renounceRole work the same way."
+			},
+			{
+				"name": "client.rewards.createProgram({ ..., interval | epochIdentifier })",
+				"text": "On master: creates a reward program and returns its id; fundProgram, reportWeights and cancelProgram work the same way."
+			},
+			{
+				"name": "createAminoTypes(), frameworkAminoConverters(), aminoSignerFromMnemonic(mnemonic, chain)",
+				"text": "On master: Amino JSON converters for the framework messages, so a Ledger can sign, and an Amino-only signer for tests."
 			},
 			{
 				"name": "toDisplay(amount, unit) / toBase(amount, unit)",
@@ -405,12 +444,13 @@
 		"purpose": "Staking rewards already come from the Cosmos SDK distribution module, and blockchain-rewards does not touch them. It is for application rewards: paying users for activity, liquidity or participation from a funded budget. Each program has a budget, a schedule and weights that decide who receives how much, and pays through the bank module.",
 		"buildsOn": [
 			"Cosmos SDK x/bank and module accounts",
-			"The end blocker and the block time for the schedule"
+			"The end blocker and the block time for the schedule",
+			"Cosmos SDK x/epochs hooks, where a chain has x/epochs (on master)"
 		],
 		"dependencies": [
 			"blockchain-core"
 		],
-		"version": "0.1.0",
+		"version": "0.1.1",
 		"license": "MIT",
 		"moduleId": "github.com/IT-Kamianets/blockchain-rewards",
 		"requirements": [
@@ -418,16 +458,18 @@
 		],
 		"usage": "An account creates a program with a budget, an amount per payout, a start, an end and an interval; the budget moves into the module account. The reporter, or another module through Keeper.SetWeights, reports the weights. The end blocker pays each due program in proportion to the weights, and the rest of the budget returns to the creator when the program ends.",
 		"current": [
-			"v0.1.0 on Cosmos SDK v0.55",
+			"v0.1.1 on Cosmos SDK v0.55; v0.1.1 fixed the report-weights CLI",
 			"Programs, weighted scheduled payouts, refunds, keeper interface for other modules",
-			"Tested over many blocks with the real bank module, and on an in-process network"
+			"Tested over many blocks with the real bank module, and on an in-process network",
+			"On master, not yet released: payouts on x/epochs, wired automatically by depinject when the app has x/epochs"
 		],
 		"features": [
 			"Reward programs with a budget, a start, an end and a payout interval.",
 			"Budgets in the native coin or in tokens from blockchain-token.",
 			"Weights reported by an account or by another module through Keeper.SetWeights.",
 			"Payouts in the end blocker, in proportion to the weights; rounding dust stays in the budget.",
-			"Unspent budget returned to the creator when a program ends or is cancelled."
+			"Unspent budget returned to the creator when a program ends or is cancelled.",
+			"Programs on x/epochs: with epoch_identifier instead of an interval, a program pays at the end of each epoch of the chain, such as day or week (on master, not yet released)."
 		],
 		"examples": [
 			"A chain rewards the most active applications each week from a community budget.",
@@ -435,8 +477,9 @@
 		],
 		"roadmap": [
 			"Programs, weights and scheduled payouts (v0.1.0)",
-			"TypeScript helpers in blockchain-client",
-			"Payouts on x/epochs where a chain uses it",
+			"Fixed report-weights CLI (v0.1.1)",
+			"TypeScript helpers in blockchain-client (on master, not yet released)",
+			"Payouts on x/epochs where a chain uses it (on master, not yet released)",
 			"Requirements from the first chains"
 		],
 		"related": [
@@ -445,8 +488,8 @@
 		],
 		"api": [
 			{
-				"name": "MsgCreateProgram{creator, name, reporter, budget, amount_per_payout, start_time, end_time, interval}",
-				"text": "Creates a program and moves its budget to the module."
+				"name": "MsgCreateProgram{creator, name, reporter, budget, amount_per_payout, start_time, end_time, interval, epoch_identifier}",
+				"text": "Creates a program and moves its budget to the module; on master, an epoch_identifier of x/epochs can replace the interval."
 			},
 			{
 				"name": "MsgReportWeights{reporter, program_id, weights}",
@@ -463,9 +506,13 @@
 			{
 				"name": "Query/Program, Query/Programs, Query/Weights",
 				"text": "Programs with their remaining budget and schedule, and their weights."
+			},
+			{
+				"name": "rewardskeeper.WithEpochsKeeper(&epochsKeeper), epochsKeeper.SetHooks(...rewardsKeeper.EpochHooks())",
+				"text": "On master: wires x/epochs by hand in a chain without depinject; with depinject the hooks are wired when the app has x/epochs."
 			}
 		],
-		"example": "demod tx rewards create-program \"weekly activity\" 1000000udemo 10000udemo \\\n  2027-01-01T00:00:00Z 2027-12-31T00:00:00Z 604800s --from alice\n\ndemod tx rewards report-weights 1 '[{\"address\":\"demo1bob...\",\"weight\":\"3\"},{\"address\":\"demo1carol...\",\"weight\":\"1\"}]' --from alice\ndemod query rewards program 1"
+		"example": "demod tx rewards create-program \"weekly activity\" 1000000udemo 10000udemo \\\n  2027-01-01T00:00:00Z 2027-12-31T00:00:00Z 604800s --from alice\n\ndemod tx rewards report-weights 1 '[{\"address\":\"demo1bob...\",\"weight\":\"3\"},{\"address\":\"demo1carol...\",\"weight\":\"1\"}]' --from alice\ndemod query rewards program 1\n\n# on master: pay at the end of each x/epochs week\ndemod tx rewards create-program \"weekly activity\" 1000000udemo 10000udemo \\\n  2027-01-01T00:00:00Z 2027-12-31T00:00:00Z --epoch-identifier week --from alice"
 	},
 	{
 		"slug": "blockchain-identity",
@@ -617,5 +664,85 @@
 			}
 		],
 		"example": "blockchain-ibc hermes -a demo/chain.yaml -b wcoin/chain.yaml \\\n  -a-rpc http://127.0.0.1:26657 -a-grpc http://127.0.0.1:9090 \\\n  -b-rpc http://127.0.0.1:26667 -b-grpc http://127.0.0.1:9092 -o hermes.toml\n\nhermes --config hermes.toml create channel --a-chain demo-local-1 --b-chain wcoin-local-1 \\\n  --a-port transfer --b-port transfer --new-client-connection --yes\n\nblockchain-ibc denom transfer/channel-0/factory/demo1.../points"
+	},
+	{
+		"slug": "blockchain-market",
+		"name": "blockchain-market",
+		"group": "Modules",
+		"status": "in-progress",
+		"milestone": "Later",
+		"language": "go",
+		"repository": false,
+		"summary": "A player-to-player marketplace: sellers list items in escrow at a unit price, buyers pay and receive them, and an optional fee goes to a fee account.",
+		"purpose": "Games and apps on a chain need players to trade items without trusting each other, and the Cosmos SDK has no marketplace module. blockchain-market holds the items of each listing in escrow in its module account and swaps them for the price in one transaction. An item is any bank denom: a fungible token made with blockchain-token, or a denom with a supply of 1 for a unique item. What items are and what the fee is stay decisions of each chain, set in its parameters.",
+		"buildsOn": [
+			"Cosmos SDK x/bank and module accounts",
+			"The end blocker for expired listings",
+			"The fee collector account of x/auth, paid out by x/distribution"
+		],
+		"dependencies": [
+			"blockchain-core"
+		],
+		"version": "",
+		"license": "MIT",
+		"moduleId": "github.com/IT-Kamianets/blockchain-market",
+		"requirements": [
+			"Cosmos SDK v0.55 and blockchain-core v0.2.0"
+		],
+		"usage": "A seller creates a listing with an amount of an item denom and a price per unit in another denom; the items move into the module account. A buyer buys any quantity up to what is left and pays the price times the quantity: the fee goes to the fee recipient, the rest to the seller, and the items to the buyer. The seller can cancel and get the rest back; with max_listing_duration set, the end blocker returns the items of expired listings.",
+		"current": [
+			"Built and tested on Cosmos SDK v0.55; the GitHub repository is not created yet and nothing is released",
+			"Listings, partial buys, cancel, expiry, fee parameters, events and an escrow invariant"
+		],
+		"features": [
+			"Items are any bank denom: fungible blockchain-token denoms, or unique items as a denom with a supply of 1.",
+			"A listing escrows the items at a unit price in a different denom; buyers take any quantity up to what is left.",
+			"A fee in basis points (fee_bps, 0 by default, at most 1000) to fee_recipient, or to the fee collector when it is empty.",
+			"allowed_price_denoms limits the price denoms (empty: any); max_listing_duration makes listings expire in the end blocker (0: never).",
+			"Events for every listing, sale, cancel and expiry, and an escrow invariant that checks the module account holds exactly the items of the open listings.",
+			"Parameters changed through governance with MsgUpdateParams; a chain sets its item model and fee in chain.yaml."
+		],
+		"examples": [
+			"Players of a game sell swords made with blockchain-token for the chain's coin.",
+			"A chain sells unique items, each a denom with a supply of 1, with a 2.5% fee to the fee collector."
+		],
+		"roadmap": [
+			"Listings, partial buys, cancel, expiry, fees and events (built, not yet released)",
+			"A public GitHub repository",
+			"In the Sovereign chain constructor, with its parameters in chain.yaml (being added)",
+			"wCoin's item model and fee in its chain.yaml, once decided",
+			"TypeScript helpers in blockchain-client"
+		],
+		"related": [
+			"blockchain-token",
+			"blockchain-rewards"
+		],
+		"api": [
+			{
+				"name": "MsgCreateListing{seller, item, price_per_unit}",
+				"text": "Escrows the items and returns the listing id; the price denom differs from the item and must be allowed."
+			},
+			{
+				"name": "MsgBuy{buyer, listing_id, quantity}",
+				"text": "Buys part or all of what is left; returns what was paid and the fee."
+			},
+			{
+				"name": "MsgCancelListing{seller, listing_id}",
+				"text": "Returns the items still in escrow to the seller."
+			},
+			{
+				"name": "MsgUpdateParams{authority, params}",
+				"text": "Changes fee_bps, fee_recipient, allowed_price_denoms and max_listing_duration through governance."
+			},
+			{
+				"name": "Query/Params, Query/Listing, Query/Listings{seller, denom}",
+				"text": "The parameters, one listing, and listings filtered by seller or item denom, paginated."
+			},
+			{
+				"name": "keeper.EscrowInvariant, Keeper.CheckEscrow",
+				"text": "Checks that the module account holds exactly the items of the open listings."
+			}
+		],
+		"example": "demod tx market create-listing 10factory/demo1.../sword 5000udemo --from alice\ndemod tx market buy 1 3 --from bob\ndemod tx market cancel-listing 1 --from alice\ndemod query market listings --seller demo1...\ndemod query market listing 1"
 	}
 ]

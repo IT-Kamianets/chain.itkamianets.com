@@ -60,6 +60,11 @@
 			"description": "Міжланцюгова взаємодія для ланцюгів Chain ITKP: підключення IBC, перекази токенів і налаштування релеєрів. Заплановано після перших тестнетів.",
 			"image": "/social/packages-blockchain-ibc.jpg"
 		},
+		"/packages/blockchain-market": {
+			"title": "blockchain-market",
+			"description": "Маркетплейс між гравцями для ланцюгів на Cosmos SDK: предмети на ескроу, ціна за одиницю, часткові покупки й комісія. У роботі, ще не випущено.",
+			"image": "/social/packages.jpg"
+		},
 		"/constructors": {
 			"title": "Конструктори",
 			"description": "Заплановані стартові репозиторії Chain ITKP: сам ланцюг на Cosmos SDK, застосунок на Angular, що ним користується, і гра на Unity на основі 3D ITKP.",

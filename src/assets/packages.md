@@ -6,7 +6,7 @@ Every package of the IT Kamianets Chain Framework (also called Chain ITKP): what
 - Source: https://github.com/IT-Kamianets
 - This file: https://chain.itkamianets.com/packages.md (generated from the website catalog on every build)
 
-8 packages: 1 core, 4 modules, 2 tooling, 1 clients. 3 constructors, 2 chains.
+9 packages: 1 core, 5 modules, 2 tooling, 1 clients. 3 constructors, 2 chains.
 
 **Status: the framework is being designed.** Nothing is published yet: no repositories, Go modules or npm packages. Names, commands and APIs may still change.
 
@@ -56,6 +56,7 @@ Cosmos SDK modules compiled into a chain binary.
 | [`blockchain-rewards`](#blockchain-rewards) | Reusable reward programs: pools funded with any coin or token and paid out to recipients by rules, on a schedule. | after the first release | `blockchain-core` |
 | [`blockchain-identity`](#blockchain-identity) | Identity and permissions: named roles for accounts that other modules check, such as who may create tokens on a chain. | after the first release | `blockchain-core` |
 | [`blockchain-ibc`](#blockchain-ibc) | Interchain communication: IBC wiring for chains built with the framework, token transfers to other chains and relayer configuration. | after the first release | `blockchain-core` |
+| [`blockchain-market`](#blockchain-market) | A player-to-player marketplace: sellers list items in escrow at a unit price, buyers pay and receive them, and an optional fee goes to a fee account. | after the first release | `blockchain-core` |
 
 ### Tooling
 
@@ -88,7 +89,7 @@ The starter repository for an independent Cosmos SDK chain: the chain code with 
 | Status | released |
 | Built with it | UAG, wCoin |
 | Starts with | [`blockchain-core`](#blockchain-core), [`blockchain-chain`](#blockchain-chain), [`blockchain-token`](#blockchain-token), [`blockchain-identity`](#blockchain-identity), [`blockchain-rewards`](#blockchain-rewards), [`blockchain-testing`](#blockchain-testing) |
-| Adds when needed | [`blockchain-client`](#blockchain-client), [`blockchain-ibc`](#blockchain-ibc) |
+| Adds when needed | [`blockchain-client`](#blockchain-client), [`blockchain-ibc`](#blockchain-ibc), [`blockchain-market`](#blockchain-market) |
 | Cosmos SDK modules | auth, bank, staking, distribution, slashing, mint, gov, upgrade, consensus, authz, feegrant, evidence, epochs |
 | From 3D ITKP | - |
 | Starter repository | https://github.com/IT-Kamianets/blockchain-constructor-chain |
@@ -145,7 +146,7 @@ UAG is a separate product: an independent blockchain with its own validators and
 
 ### wCoin
 
-wCoin is one currency for the WAW ecosystem: games first, then apps and services. Players earn it, top it up, spend it in every participating product and trade game items with each other. The chain is generated from the Sovereign chain constructor and lives in the WebArtWork/wCoin repository, with its website at webartwork.github.io/wCoin and development builds of wcoind. There is no public network yet: supply, validators, custody, items and fees are still open decisions.
+wCoin is one currency for the WAW ecosystem: games first, then apps and services. Players earn it, top it up, spend it in every participating product and trade game items with each other. The chain is generated from the Sovereign chain constructor and lives in the WebArtWork/wCoin repository, with its website at webartwork.github.io/wCoin and a development pre-release of wcoind (v0.1.0) only. There is no public network yet: supply, validators, custody, items and fees are still open decisions.
 
 | | |
 |---|---|
@@ -153,7 +154,7 @@ wCoin is one currency for the WAW ecosystem: games first, then apps and services
 | Constructor | Sovereign chain |
 | Framework packages | [`blockchain-core`](#blockchain-core), [`blockchain-chain`](#blockchain-chain), [`blockchain-token`](#blockchain-token), [`blockchain-identity`](#blockchain-identity), [`blockchain-rewards`](#blockchain-rewards), [`blockchain-testing`](#blockchain-testing), [`blockchain-client`](#blockchain-client) |
 | Own repositories (planned names) | `wcoin-chain`, `wcoin-services` |
-| Decided by the chain | Initial supply, its accounts and inflation; Validators and staking parameters; Custody: user keys, WAW-held keys or both; Which game items go on chain, fungible or unique; Token creation policy, gas price and marketplace fee; Legal review of top-up, refunds, exchange and cash-out |
+| Decided by the chain | Initial supply, its accounts and inflation; Validators and staking parameters; Custody: user keys, WAW-held keys or both; Which game items go on chain, fungible or unique; Token creation policy; Gas price and marketplace fee; Legal review of top-up, refunds, exchange and cash-out |
 | Page | https://chain.itkamianets.com/chains/wcoin |
 
 ## Core
@@ -169,7 +170,7 @@ Shared conventions for every chain and module: address prefixes, native coin met
 | Go module | `github.com/IT-Kamianets/blockchain-core` |
 | Status | v0.2.0, first release |
 | Depends on | nothing in the framework |
-| Used by | [`blockchain-chain`](#blockchain-chain), [`blockchain-token`](#blockchain-token), [`blockchain-testing`](#blockchain-testing), [`blockchain-rewards`](#blockchain-rewards), [`blockchain-identity`](#blockchain-identity), [`blockchain-ibc`](#blockchain-ibc) |
+| Used by | [`blockchain-chain`](#blockchain-chain), [`blockchain-token`](#blockchain-token), [`blockchain-testing`](#blockchain-testing), [`blockchain-rewards`](#blockchain-rewards), [`blockchain-identity`](#blockchain-identity), [`blockchain-ibc`](#blockchain-ibc), [`blockchain-market`](#blockchain-market) |
 | Repository | https://github.com/IT-Kamianets/blockchain-core |
 | Page | https://chain.itkamianets.com/packages/blockchain-core |
 
@@ -300,7 +301,7 @@ Reusable reward programs: pools funded with any coin or token and paid out to re
 | | |
 |---|---|
 | Go module | `github.com/IT-Kamianets/blockchain-rewards` |
-| Status | v0.1.0, after the first release |
+| Status | v0.1.1, after the first release |
 | Depends on | [`blockchain-core`](#blockchain-core) |
 | Used by | nothing in the framework |
 | Repository | https://github.com/IT-Kamianets/blockchain-rewards |
@@ -312,24 +313,27 @@ Reusable reward programs: pools funded with any coin or token and paid out to re
 
 - Cosmos SDK x/bank and module accounts
 - The end blocker and the block time for the schedule
+- Cosmos SDK x/epochs hooks, where a chain has x/epochs (on master)
 
 **Usage.** An account creates a program with a budget, an amount per payout, a start, an end and an interval; the budget moves into the module account. The reporter, or another module through Keeper.SetWeights, reports the weights. The end blocker pays each due program in proportion to the weights, and the rest of the budget returns to the creator when the program ends.
 
 **Includes:**
 
-- v0.1.0 on Cosmos SDK v0.55
+- v0.1.1 on Cosmos SDK v0.55; v0.1.1 fixed the report-weights CLI
 - Programs, weighted scheduled payouts, refunds, keeper interface for other modules
 - Tested over many blocks with the real bank module, and on an in-process network
+- On master, not yet released: payouts on x/epochs, wired automatically by depinject when the app has x/epochs
 
 **API:**
 
 | Member | What it does |
 |---|---|
-| `MsgCreateProgram{creator, name, reporter, budget, amount_per_payout, start_time, end_time, interval}` | Creates a program and moves its budget to the module. |
+| `MsgCreateProgram{creator, name, reporter, budget, amount_per_payout, start_time, end_time, interval, epoch_identifier}` | Creates a program and moves its budget to the module; on master, an epoch_identifier of x/epochs can replace the interval. |
 | `MsgReportWeights{reporter, program_id, weights}` | Replaces who receives which share of the next payouts. |
 | `MsgFundProgram, MsgCancelProgram` | Add to the budget, or end the program and get the rest back. |
 | `keeper.SetWeights(ctx, programID, weights)` | The same report from another module. |
 | `Query/Program, Query/Programs, Query/Weights` | Programs with their remaining budget and schedule, and their weights. |
+| `rewardskeeper.WithEpochsKeeper(&epochsKeeper), epochsKeeper.SetHooks(...rewardsKeeper.EpochHooks())` | On master: wires x/epochs by hand in a chain without depinject; with depinject the hooks are wired when the app has x/epochs. |
 
 **Example:**
 
@@ -339,6 +343,10 @@ demod tx rewards create-program "weekly activity" 1000000udemo 10000udemo \
 
 demod tx rewards report-weights 1 '[{"address":"demo1bob...","weight":"3"},{"address":"demo1carol...","weight":"1"}]' --from alice
 demod query rewards program 1
+
+# on master: pay at the end of each x/epochs week
+demod tx rewards create-program "weekly activity" 1000000udemo 10000udemo \
+  2027-01-01T00:00:00Z 2027-12-31T00:00:00Z --epoch-identifier week --from alice
 ```
 
 **Install:**
@@ -472,6 +480,65 @@ Requirements:
 - Chains with ibc-go v11 and the transfer module, as Ignite v30 scaffolds them
 - The Hermes relayer v1.13 to relay packets
 
+### blockchain-market
+
+A player-to-player marketplace: sellers list items in escrow at a unit price, buyers pay and receive them, and an optional fee goes to a fee account.
+
+| | |
+|---|---|
+| Go module | `github.com/IT-Kamianets/blockchain-market` |
+| Status | in progress, after the first release |
+| Depends on | [`blockchain-core`](#blockchain-core) |
+| Used by | nothing in the framework |
+| Repository | not on GitHub yet |
+| Page | https://chain.itkamianets.com/packages/blockchain-market |
+
+**Purpose.** Games and apps on a chain need players to trade items without trusting each other, and the Cosmos SDK has no marketplace module. blockchain-market holds the items of each listing in escrow in its module account and swaps them for the price in one transaction. An item is any bank denom: a fungible token made with blockchain-token, or a denom with a supply of 1 for a unique item. What items are and what the fee is stay decisions of each chain, set in its parameters.
+
+**Builds on:**
+
+- Cosmos SDK x/bank and module accounts
+- The end blocker for expired listings
+- The fee collector account of x/auth, paid out by x/distribution
+
+**Usage.** A seller creates a listing with an amount of an item denom and a price per unit in another denom; the items move into the module account. A buyer buys any quantity up to what is left and pays the price times the quantity: the fee goes to the fee recipient, the rest to the seller, and the items to the buyer. The seller can cancel and get the rest back; with max_listing_duration set, the end blocker returns the items of expired listings.
+
+**Includes:**
+
+- Built and tested on Cosmos SDK v0.55; the GitHub repository is not created yet and nothing is released
+- Listings, partial buys, cancel, expiry, fee parameters, events and an escrow invariant
+
+**API:**
+
+| Member | What it does |
+|---|---|
+| `MsgCreateListing{seller, item, price_per_unit}` | Escrows the items and returns the listing id; the price denom differs from the item and must be allowed. |
+| `MsgBuy{buyer, listing_id, quantity}` | Buys part or all of what is left; returns what was paid and the fee. |
+| `MsgCancelListing{seller, listing_id}` | Returns the items still in escrow to the seller. |
+| `MsgUpdateParams{authority, params}` | Changes fee_bps, fee_recipient, allowed_price_denoms and max_listing_duration through governance. |
+| `Query/Params, Query/Listing, Query/Listings{seller, denom}` | The parameters, one listing, and listings filtered by seller or item denom, paginated. |
+| `keeper.EscrowInvariant, Keeper.CheckEscrow` | Checks that the module account holds exactly the items of the open listings. |
+
+**Example:**
+
+```go
+demod tx market create-listing 10factory/demo1.../sword 5000udemo --from alice
+demod tx market buy 1 3 --from bob
+demod tx market cancel-listing 1 --from alice
+demod query market listings --seller demo1...
+demod query market listing 1
+```
+
+**Install:**
+
+```text
+go get github.com/IT-Kamianets/blockchain-market@latest
+```
+
+Requirements:
+
+- Cosmos SDK v0.55 and blockchain-core v0.2.0
+
 ## Tooling
 
 Chain configuration and testing for developers. Never part of a running node.
@@ -496,7 +563,7 @@ Chain creation and configuration: one chain spec file for the chain ID, address 
 - Ignite CLI: scaffolding, config.yml and chain serve
 - Cosmos SDK genesis of the auth, bank, staking, mint and gov modules
 
-**Usage.** Describe the chain in chain.yaml at the root of its repository. Run blockchain-chain validate in CI and blockchain-chain ignite to write config.yml and the Go constants in app/chainspec. The CLI is downloaded from the GitHub releases for Linux, macOS and Windows; go get adds the spec, ignite and gen packages to your own tools.
+**Usage.** Describe the chain in chain.yaml at the root of its repository. Run blockchain-chain validate in CI and blockchain-chain ignite to write config.yml and the Go constants in app/chainspec. The CLI is downloaded from the GitHub releases for Linux, macOS and Windows; go get adds the spec, ignite and gen packages to your own tools. On master, blockchain-chain genesis writes the genesis of a testnet or mainnet.
 
 **Includes:**
 
@@ -504,6 +571,7 @@ Chain creation and configuration: one chain spec file for the chain ID, address 
 - validate, ignite, site and version commands
 - Binaries for Linux, macOS and Windows on amd64 and arm64, with checksums
 - Checked against a chain scaffolded by Ignite v30: it builds, starts and produces blocks
+- On master, not yet released: the genesis command and module parameters per network
 
 **API:**
 
@@ -512,6 +580,7 @@ Chain creation and configuration: one chain spec file for the chain ID, address 
 | `blockchain-chain validate` | Checks chain.yaml and every network in it, and reports every problem at once with the field to fix. |
 | `blockchain-chain ignite --network local` | Writes the Ignite config.yml (accounts, validators, coin metadata, module parameters) and app/chainspec/chainspec.go. It never overwrites a file it did not generate unless you pass -force. |
 | `blockchain-chain site -rpc ... -rest ...` | Writes docs/chain.json, the settings of the chain's website, from chain.yaml. |
+| `blockchain-chain genesis -network <name> (-base FILE \| -binary BIN) [-o FILE] [-prelaunch] [-check]` | On master, not yet released: writes genesis.<network>.json from chain.yaml (chain ID, genesis time, coin, module parameters, accounts, validators by gentx or pubkey, supply) and prints its sha256. -prelaunch leaves the validators out for their gentxs; -check writes nothing and fails when the committed file is stale. It never runs a chain. |
 | `blockchain-chain version` | Prints the version. |
 | `spec.Load(path), ignite.Build(r), gen.Constants(r, pkg)` | The same steps in Go, for tests and custom tools. |
 
@@ -546,10 +615,16 @@ modules:
 networks:
   testnet:
     chain_id: demo-test-1
+    genesis_time: "2027-01-15T12:00:00Z"   # for blockchain-chain genesis (on master)
+    total_supply: "10000000"
     accounts:
       - { name: founder, address: demo1..., balance: "10000000" }
     validators:
-      - { name: founder, bonded: "1000000" }
+      - { name: founder, bonded: "1000000", gentx: gentx/founder.json }
+      # or: pubkey: <base64 ed25519>, moniker, commission
+    modules:            # merged over the top level modules (on master)
+      gov:
+        voting_period: 172800s
 ```
 
 **Install:**
@@ -591,6 +666,7 @@ Testing for chains and modules: keeper fixtures, in-process test networks, funde
 - v0.1.2 on Cosmos SDK v0.55
 - In-memory app, chain spec, genesis round trip, upgrade rehearsal and in-process networks
 - Used by the tests of blockchain-token, blockchain-identity and blockchain-rewards
+- On master, not yet released: signed transactions with fees on in-process networks, and localnet/ for N validators in Docker, whose Docker run is not verified yet
 
 **API:**
 
@@ -602,6 +678,8 @@ Testing for chains and modules: keeper fixtures, in-process test networks, funde
 | `chaintest.GenesisRoundTrip(t, build, fill)` | Checks that the state survives export and import. |
 | `chaintest.RehearseUpgrade(t, app, UpgradeRehearsal{Registry, Name, FromVersions, Before, After})` | Runs a software upgrade and checks the migrated state. |
 | `chaintest.Network(t, NetworkOptions{AppConfig, Validators, Spec})` | Starts an in-process network with RPC, REST and gRPC. |
+| `chaintest.NewTxClient(t, n): Broadcast(from, opts, msgs...), MustBroadcast, Send(from, to, coins, opts), WaitForTx(hash)` | On master, not yet released: signs with fees and simulated gas, broadcasts, waits for the block and returns a *TxError that errors.Is matches with SDK errors. NetworkOptions gains Accounts and MinGasPrices. |
+| `localnet/localnet.sh build\|init\|up\|status\|logs\|down\|clean\|start` | On master, not yet released: N validators of a chain binary in Docker, built from a Dockerfile template. Not yet run in Docker. |
 
 **Example:**
 
@@ -660,9 +738,10 @@ The TypeScript client SDK for applications: connect to a chain, read balances an
 
 **Includes:**
 
-- v0.1.0 released on GitHub, on CosmJS 0.39; publishing to npm as @itkamianets/blockchain-client is the next step
+- v0.1.1 released on GitHub, on CosmJS 0.39; publishing to npm as @itkamianets/blockchain-client is the next step
 - Queries, signing, token helpers, display amounts, chain info from chain.yaml and for wallets
 - Unit tests and an integration test against a real chain with the token module
+- On master, not yet released: identity and rewards helpers, Amino JSON converters for Ledger signing, and the gasAdjustment option
 
 **API:**
 
@@ -672,6 +751,9 @@ The TypeScript client SDK for applications: connect to a chain, read balances an
 | `chainInfoFromSpec(yamlText, { network?, rpc?, gasPrice? })` | Reads the chain ID, prefix and native coin from chain.yaml. |
 | `client.balances(address)` | Every balance of an address, with display amounts from the bank metadata. |
 | `client.token.createDenom({ subdenom, maxSupply?, metadata? })` | Creates a denom and returns its full name; mint, burn, changeAdmin, renounceAdmin and setMetadata work the same way. |
+| `client.identity.grantRole({ role, account, expires? }), client.identity.hasRole(account, role)` | On master: the identity messages and queries; setProfile, deleteProfile, revokeRole and renounceRole work the same way. |
+| `client.rewards.createProgram({ ..., interval \| epochIdentifier })` | On master: creates a reward program and returns its id; fundProgram, reportWeights and cancelProgram work the same way. |
+| `createAminoTypes(), frameworkAminoConverters(), aminoSignerFromMnemonic(mnemonic, chain)` | On master: Amino JSON converters for the framework messages, so a Ledger can sign, and an Amino-only signer for tests. |
 | `toDisplay(amount, unit) / toBase(amount, unit)` | Converts between base units such as udemo and display units such as demo. |
 | `walletChainInfo(chain)` | Returns the chain info a wallet needs to add the chain. |
 

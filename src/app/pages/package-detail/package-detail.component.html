@@ -7,8 +7,8 @@
 			{{ item.version ? 'v' + item.version : (status | tr) }},
 			{{ (item.milestone === 'MVP' ? 'first release' : 'after the first release') | tr }}
 		</p>
-		<!-- A planned package has no repository yet. -->
-		@if (item.status !== 'planned') {
+		<!-- A planned package, or one whose repository is not created yet, links no repository. -->
+		@if (item.status !== 'planned' && item.repository !== false) {
 			<div class="mt-4 flex flex-wrap items-center gap-2">
 				<a
 					class="ds-btn ds-btn-ghost ds-btn-sm"
@@ -31,6 +31,10 @@
 		@if (item.status === 'planned') {
 			<p class="ds-supporting mt-3 max-w-[60ch]">
 				{{ 'Planned: not published yet. This is how it will be installed.' | tr }}
+			</p>
+		} @else if (item.repository === false) {
+			<p class="ds-supporting mt-3 max-w-[60ch]">
+				{{ 'In progress: the repository is not on GitHub yet. This is how it will be installed.' | tr }}
 			</p>
 		}
 		<div class="mt-3"><app-code-block [code]="install" /></div>

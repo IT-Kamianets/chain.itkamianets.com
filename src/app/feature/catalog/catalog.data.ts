@@ -31,6 +31,8 @@ export interface CatalogPackage {
 	license: string;
 	/** The Go module path or the npm package name. */
 	moduleId: string;
+	/** false while the package's GitHub repository is not created yet: the page then links no repository. */
+	repository?: boolean;
 	requirements: string[];
 	usage: string;
 	/** What the package does today; empty while it is planned. */

@@ -73,7 +73,7 @@ ${item.summary}
 | Status | ${item.version ? `v${item.version}` : STATUS[item.status]}, ${MILESTONE[item.milestone]} |
 | Depends on | ${item.dependencies.length ? item.dependencies.map(link).join(', ') : 'nothing in the framework'} |
 | Used by | ${users.length ? users.map(link).join(', ') : 'nothing in the framework'} |
-| Repository | ${orgUrl}/${item.slug} |
+| Repository | ${item.repository === false ? 'not on GitHub yet' : `${orgUrl}/${item.slug}`} |
 | Page | ${siteUrl}/packages/${item.slug} |
 
 **Purpose.** ${item.purpose}
