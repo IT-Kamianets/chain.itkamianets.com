@@ -11,7 +11,7 @@ import {
 } from '@wawjs/ngx-default';
 import { provideNgxCore } from '@wawjs/ngx-core';
 import { provideTranslate } from '@wawjs/ngx-translate';
-import { provideNgxUi } from '@wawjs/ngx-ui';
+import { provideNgxUi, provideStartup } from '@wawjs/ngx-ui';
 import { environment } from '../environments/environment';
 import uaTranslations from '../i18n/ua.json';
 import { routes } from './app.routes';
@@ -60,5 +60,9 @@ export const appConfig: ApplicationConfig = {
 			// the keys, so English needs no dictionary.
 			translations: { ua: uaTranslations, en: {} },
 		}),
+		// Startup screen: shown only when the saved language differs from the prerendered one (see
+		// index.html), so a reload in English never shows the Ukrainian page first. It is released
+		// after the first render, which already has the saved language.
+		provideStartup(),
 	],
 };
