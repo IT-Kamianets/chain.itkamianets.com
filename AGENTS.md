@@ -31,16 +31,21 @@ APIs must be imported from `@wawjs/ngx-default`.
   blockchains. It never replaces them: a chain built with it is an ordinary Cosmos SDK application.
   Never present their functionality as the framework's own.
 - Chain packages are Go modules (`github.com/IT-Kamianets/blockchain-*`); the client is an npm package
-  (`@itkamianets/blockchain-client`, the scope follows AI ITKP). One repository each in the
+  (`@wawjs/blockchain-client`, the scope every framework npm package uses). One repository each in the
   IT-Kamianets GitHub organization. This repository only documents them; it contains no package code.
 - Layers, from generic to specific: core (`blockchain-core`), modules (`blockchain-<module>`), tooling
   (`blockchain-chain`, `blockchain-testing`), clients (`blockchain-client`), constructors
   (`blockchain-constructor-*` starter repositories), chains (`<chain>-*`, outside the catalog).
   UAG and wCoin are the first chains; they are separate products, not framework packages.
-- Status: `blockchain-core`, `blockchain-chain` (v0.2.0), `blockchain-token` (v0.2.0), `blockchain-testing` (v0.1.2), `blockchain-identity`, `blockchain-rewards` and `blockchain-ibc` (v0.1) and the Sovereign chain constructor (v0.1.1) are released, `blockchain-client` (v0.1.1, GitHub only, catalog `in-progress` until npm) (Cosmos SDK v0.55; catalog
-  `status: released` with their real API). Everything else is planned: no code, Go modules, npm
-  packages or releases yet. Keep planned, existing and conceptual clearly apart; never invent
-  versions or releases. When a package ships, copy its API from its repository README.
+- Status: `blockchain-core` (v0.2.0), `blockchain-chain` (v0.3.0), `blockchain-token` (v0.2.0),
+  `blockchain-testing` (v0.1.2), `blockchain-identity` (v0.1.0), `blockchain-rewards` (v0.1.1),
+  `blockchain-ibc` (v0.1.0) and the Sovereign chain constructor (v0.1.1) are released (Cosmos SDK
+  v0.55; catalog `status: released` with their real API). Unreleased work on `master` (such as
+  `blockchain-chain genesis`) is marked "on master, not yet released". `blockchain-client` (v0.1.1,
+  GitHub only) is catalog `in-progress` until npm; `blockchain-market` is built but not on GitHub
+  yet (`in-progress`, no repository link); wCoin is `in-progress`. The dApp and Unity
+  constructors and UAG are planned: no code or releases yet. Keep planned, existing and conceptual clearly apart;
+  never invent versions or releases. When a package ships, copy its API from its repository README.
 - A chain's own parameters (coin name, supply, validators) are open decisions of that chain. Code
   samples use the neutral `demo` chain (`demod`, `udemo`).
 - Each package has a `milestone`: `MVP` (first release) or `Later` (rewards, identity, IBC).

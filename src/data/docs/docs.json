@@ -66,7 +66,7 @@
 							{
 								"label": "IBC",
 								"path": "/docs/ibc",
-								"text": "interchain communication, planned after the first testnets."
+								"text": "interchain communication: token names across chains and the relayer configuration."
 							}
 						]
 					},
@@ -117,7 +117,7 @@
 						"type": "ul",
 						"items": [
 							"**Core** (1): `blockchain-core`, the shared conventions every package uses.",
-							"**Modules** (5): `blockchain-token` for additional tokens in the first release; `blockchain-rewards`, `blockchain-identity` and `blockchain-ibc` later; `blockchain-market`, a marketplace for items, in progress.",
+							"**Modules** (5): `blockchain-token` for additional tokens, `blockchain-identity` for roles, `blockchain-rewards` for reward programs and `blockchain-ibc` for interchain transfers, all released; `blockchain-market`, a marketplace for items, in progress.",
 							"**Tooling** (2): `blockchain-chain` for the chain spec and `blockchain-testing` for tests.",
 							"**Clients** (1): `blockchain-client`, the TypeScript SDK for applications.",
 							"**Constructors** (3): Sovereign chain for the chain itself, with its website and validator kit; dApp for an Angular app on a chain; Unity dApp for a game on a chain, built on 3D ITKP.",
@@ -155,7 +155,7 @@
 				"blocks": [
 					{
 						"type": "code",
-						"code": "dependencies       Cosmos SDK, CometBFT, Ignite CLI, CosmJS\ncore               blockchain-core          conventions\nmodules            blockchain-<module>      token, later rewards, identity, ibc\ntooling            blockchain-chain, blockchain-testing\nclients            blockchain-client        TypeScript\nconstructors       blockchain-constructor-* starter repositories\nchains             <chain>-*                owned by each chain; outside this catalog"
+						"code": "dependencies       Cosmos SDK, CometBFT, Ignite CLI, CosmJS\ncore               blockchain-core          conventions\nmodules            blockchain-<module>      token, identity, rewards, ibc, market\ntooling            blockchain-chain, blockchain-testing\nclients            blockchain-client        TypeScript\nconstructors       blockchain-constructor-* starter repositories\nchains             <chain>-*                owned by each chain; outside this catalog"
 					},
 					{
 						"type": "p",
@@ -654,7 +654,7 @@
 				"blocks": [
 					{
 						"type": "p",
-						"text": "`blockchain-token` is in the constructor from the start. `blockchain-rewards`, `blockchain-identity` and `blockchain-ibc` are planned for later. Each is added to a chain the same way:"
+						"text": "The Sovereign chain constructor wires `blockchain-token`, `blockchain-identity` and `blockchain-rewards` from the start. `blockchain-ibc` is a Go package and a tool, not a module, and `blockchain-market` is in progress as an optional module. A framework module is added to a chain this way:"
 					},
 					{
 						"type": "ol",
@@ -754,7 +754,7 @@
 					},
 					{
 						"type": "p",
-						"text": "`chainInfoFromSpec` reads the chain ID, the address prefix and the native coin from the chain's own `chain.yaml`. The client is released on GitHub (v0.1.0) and will be published on npm as `@wawjs/blockchain-client`; the full API is in its [README](https://github.com/IT-Kamianets/blockchain-client#readme)."
+						"text": "`chainInfoFromSpec` reads the chain ID, the address prefix and the native coin from the chain's own `chain.yaml`. The client is released on GitHub (v0.1.1) and will be published on npm as `@wawjs/blockchain-client`; the full API is in its [README](https://github.com/IT-Kamianets/blockchain-client#readme)."
 					}
 				]
 			},
@@ -1039,7 +1039,7 @@
 	},
 	"ibc": {
 		"title": "IBC",
-		"lead": "Interchain communication is planned for after UAG and wCoin run their own testnets.",
+		"lead": "Interchain communication: blockchain-ibc is released, and transfer channels between the framework's chains come after UAG and wCoin run their own testnets.",
 		"sections": [
 			{
 				"title": "What IBC is",
@@ -1078,8 +1078,9 @@
 					{
 						"type": "ol",
 						"items": [
-							"Two local chains built from the constructor, connected with ibc-go and a relayer in tests.",
-							"`blockchain-ibc` with the tested wiring and relayer configuration from two chain specs.",
+							"Done: two chains connected with ibc-go in tests, with a token transfer between them.",
+							"Done: `blockchain-ibc` v0.1.0 with token names across chains and the Hermes relayer config from two chain specs.",
+							"Next: the Hermes relayer between two running local chains, then in CI.",
 							"A transfer channel between the UAG and wCoin testnets.",
 							"A security review before any mainnet channel."
 						]
@@ -1169,48 +1170,79 @@
 						"type": "phases",
 						"items": [
 							{
-								"title": "Documentation and architecture",
-								"status": "in-progress",
+								"title": "Toolchain and documentation",
+								"status": "released",
 								"items": [
+									"Stack fixed: Cosmos SDK v0.55, CometBFT v0.40, ibc-go v11 and Ignite CLI v30",
 									"This site: architecture, package catalog, constructors and documentation",
 									"Conventions written into blockchain-core"
 								]
 							},
 							{
-								"title": "First release",
-								"status": "planned",
+								"title": "Framework packages",
+								"status": "in-progress",
 								"items": [
-									"blockchain-core, blockchain-chain, blockchain-token, blockchain-testing",
-									"blockchain-client with token helpers",
-									"Sovereign chain and dApp constructors",
-									"UAG and wCoin local networks with additional tokens"
+									"blockchain-core v0.2.0, blockchain-chain v0.3.0, blockchain-token v0.2.0 and blockchain-testing v0.1.2, released",
+									"blockchain-identity v0.1.0, blockchain-rewards v0.1.1 and blockchain-ibc v0.1.0, released",
+									"blockchain-client v0.1.1 on GitHub; next on npm as @wawjs/blockchain-client",
+									"blockchain-market, a marketplace for items: built and tested, its GitHub repository comes next",
+									"A Hermes relayer test between two running local chains"
 								]
 							},
 							{
-								"title": "Public testnets",
-								"status": "planned",
+								"title": "Sovereign chain constructor",
+								"status": "released",
 								"items": [
-									"UAG and wCoin testnets",
-									"A rehearsed software upgrade on each",
-									"Unity dApp constructor, built on 3D ITKP",
-									"Security review of the framework modules"
+									"v0.1.1: framework modules, chain.yaml, validator kit, binaries for five platforms and the chain website",
+									"blockchain-market as an optional module",
+									"Docker files for validators, not verified yet"
 								]
 							},
 							{
-								"title": "More modules",
-								"status": "planned",
+								"title": "Additions on master, not released yet",
+								"status": "in-progress",
 								"items": [
-									"blockchain-rewards",
-									"blockchain-identity",
-									"More governance tooling when chains need it"
+									"blockchain-chain: the genesis command and module parameters per network",
+									"blockchain-testing: signed transactions with fees and a local multi-validator network",
+									"blockchain-client: identity and rewards helpers and Amino signing for Ledger",
+									"blockchain-rewards: payouts on x/epochs"
 								]
 							},
 							{
-								"title": "Interchain",
+								"title": "wCoin",
+								"status": "in-progress",
+								"items": [
+									"Requirements and the first decisions: name, address prefix and coin",
+									"Chain repository, website and development builds",
+									"Decisions on supply, validators, custody, items and fees",
+									"Marketplace for game items with blockchain-market",
+									"Public testnet"
+								]
+							},
+							{
+								"title": "Other constructors",
 								"status": "planned",
 								"items": [
-									"blockchain-ibc",
-									"A transfer channel between the UAG and wCoin testnets"
+									"dApp constructor: an Angular app on blockchain-client with a Keplr wallet",
+									"Unity dApp constructor, built on 3D ITKP"
+								]
+							},
+							{
+								"title": "Networks",
+								"status": "planned",
+								"items": [
+									"UAG chain from the Sovereign chain constructor and its public testnet",
+									"A rehearsed software upgrade on each testnet",
+									"A transfer channel between the UAG and wCoin testnets",
+									"Security review of the framework modules and the IBC setup",
+									"Mainnet genesis for each chain that launches"
+								]
+							},
+							{
+								"title": "Maintenance",
+								"status": "planned",
+								"items": [
+									"Stable Ignite CLI and ibc-go releases, then later Cosmos SDK, CometBFT and Go releases"
 								]
 							}
 						]

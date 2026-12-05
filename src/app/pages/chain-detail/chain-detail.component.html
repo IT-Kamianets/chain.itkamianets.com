@@ -35,10 +35,14 @@
 		<section>
 			<h2 class="ds-section-title text-[1.25rem]">{{ 'Repositories of the chain' | tr }}</h2>
 			<p class="ds-supporting mt-2 lg:min-h-[3em]">
-				{{
-					'Owned by the chain and kept outside the framework catalog. Planned names; not published yet.'
-						| tr
-				}}
+				@if (item.status === 'planned') {
+					{{
+						'Owned by the chain and kept outside the framework catalog. Planned names; not published yet.'
+							| tr
+					}}
+				} @else {
+					{{ 'Owned by the chain and kept outside the framework catalog.' | tr }}
+				}
 			</p>
 			<dl class="m-0 mt-3 flex flex-col gap-3">
 				@for (part of item.parts; track part.name) {

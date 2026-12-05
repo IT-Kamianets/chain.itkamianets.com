@@ -53,6 +53,6 @@ $ cd demo-chain
 $ blockchain-chain validate
 chain.yaml: demo-local-1, prefix demo, native coin udemo (1 demo = 10^6 udemo)
 $ blockchain-chain ignite --network local
-$ ignite chain serve
+$ ignite cosmos chain serve
 # the local chain is running, RPC on http://localhost:26657`;
 }
